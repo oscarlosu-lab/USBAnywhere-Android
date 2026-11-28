@@ -102,12 +102,14 @@ curl.exe http://<IP_DE_TU_ANDROID_TV>:3242/api/status
 
 ---
 
-## 🔒 Autenticación Opcional por Token en Webhook (`v3.4.0`)
+## 🔒 Handoff Multi-Proveedor, Emparejamiento `UA2:` y Token Webhook (`v3.5.0`)
 
-Si configuras un token de webhook en **USBAnywhere Android**, `SunshineHandoffServer` aplica límites estrictos de tamaño de cabecera HTTP y exige autenticación en el puerto `3242` mediante cualquiera de estas cabeceras:
+- **Soporte Multi-Proveedor (`?provider=...`)**: `SunshineHandoffServer` (`puerto 3242`) y `SunshineHandoffManager` reconocen **Sunshine, Apollo, Vibeshine, Vibepollo, Parsec y Steam Remote Play**, aplicando la política por dispositivo `DeviceHandoffPolicy` (`Local` / `Stream Only` / `Always PC`).
+- **Emparejamiento `UA2:` y TLS Pinning**: Vincula desde clientes Windows/Linux mediante código de 6 dígitos o QR `UA2:`.
+- **Autenticación por Token en Webhook**: Si configuras un token de webhook en **USBAnywhere Android**, `SunshineHandoffServer` aplica límites estrictos de tamaño de cabecera HTTP y exige autenticación en el puerto `3242` mediante cualquiera de estas cabeceras:
 
 ```powershell
-curl.exe -s --connect-timeout 2 -m 3 -X POST -H "X-USBAnywhere-Token: <token>" "http://%SUNSHINE_CLIENT_IP%:3242/api/stream/start"
+curl.exe -s --connect-timeout 2 -m 3 -X POST -H "X-USBAnywhere-Token: <token>" "http://%SUNSHINE_CLIENT_IP%:3242/api/stream/start?provider=apollo"
 # o bien:
 curl.exe -s --connect-timeout 2 -m 3 -X POST -H "Authorization: Bearer <token>" "http://%SUNSHINE_CLIENT_IP%:3242/api/stream/start"
 ```
