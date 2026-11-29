@@ -1,5 +1,6 @@
 package com.usbanywhere.ui.settings
 
+import com.usbanywhere.BuildConfig
 import com.usbanywhere.ui.components.TvSwitch
 import com.usbanywhere.ui.components.tvFocusRing
 import androidx.compose.foundation.background
@@ -533,7 +534,7 @@ fun SettingsTab(viewModel: SettingsViewModel) {
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 Text(
-                    text = "USBAnywhere Android v1.0.0 • Open Source",
+                    text = "USBAnywhere Android v${BuildConfig.VERSION_NAME} • Open Source",
                     color = Color.Gray,
                     fontSize = 12.sp,
                     fontWeight = FontWeight.Medium

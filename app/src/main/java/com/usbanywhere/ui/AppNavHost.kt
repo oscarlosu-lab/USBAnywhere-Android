@@ -1,5 +1,6 @@
 package com.usbanywhere.ui
 
+import com.usbanywhere.BuildConfig
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
@@ -78,7 +79,7 @@ fun AppNavHost(
                 title = {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(
-                            text = "USBAnywhere",
+                            text = "USBAnywhere v${BuildConfig.VERSION_NAME}",
                             color = Color.White,
                             fontSize = 18.sp,
                             fontWeight = FontWeight.Bold

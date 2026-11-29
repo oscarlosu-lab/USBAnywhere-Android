@@ -1,5 +1,6 @@
 package com.usbanywhere.ui.settings
 
+import com.usbanywhere.BuildConfig
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
@@ -169,7 +170,7 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
     fun checkForUpdates() {
         val currentVersion = try {
             @Suppress("DEPRECATION")
-            context.packageManager.getPackageInfo(context.packageName, 0).versionName ?: "3.4.1"
+            context.packageManager.getPackageInfo(context.packageName, 0).versionName ?: BuildConfig.VERSION_NAME
         } catch (_: Exception) {
             "3.4.1"
         }
