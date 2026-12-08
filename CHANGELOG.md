@@ -1,5 +1,13 @@
 # CHANGELOG - USBAnywhere Android
 
+## [3.5.1] - 2026-12-08
+
+### Added
+- **1-Click Detailed Diagnostic Log Export & Clipboard Copy (`AndroidDiagnosticsExporter`, `SettingsTab`, `SettingsViewModel`)**:
+  - Added an **`Export`** button in *Settings → Live Diagnostic Log* that packages `summary.txt`, `app_logs.txt`, own-PID `logcat.txt`, and live `UsbManager` attached device summaries into a `.zip` shared via `FileProvider` (`cache/diagnostics/`).
+  - Added a 1-tap **Copy** button to copy the diagnostic summary directly to the clipboard on Android TV / Meta Quest.
+- **Verification**: `58/58` JVM unit tests passing (`gradlew testDebugUnitTest`).
+
 ## [3.5.0] - 2026-11-27
 
 ### Added

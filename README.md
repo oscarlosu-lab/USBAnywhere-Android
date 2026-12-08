@@ -2,7 +2,7 @@
 
 🌐 **Language / Idioma:** **English** | [Español](README_ES.md)
 
-**v3.5.0** | **Part of the [USBAnywhere Ecosystem](https://github.com/oscarlosu-lab/USBAnywhere)**  
+**v3.5.1** | **Part of the [USBAnywhere Ecosystem](https://github.com/oscarlosu-lab/USBAnywhere)**  
 [🌍 Official Website](https://oscarlosu-lab.github.io/USBAnywhere/) | [📦 Releases & APK](https://github.com/oscarlosu-lab/USBAnywhere-Android/releases/latest) | [🔗 USBAnywhere Windows Client](https://github.com/oscarlosu-lab/USBAnywhere) | [🖥️ USBAnywhere Windows Server](https://github.com/oscarlosu-lab/USBAnywhere-Server) | [💬 Reddit Community](https://www.reddit.com/r/UsbAnywhere/) | [☀️ Sunshine & Moonlight Setup](docs/SUNSHINE_MOONLIGHT_INTEGRATION_EN.md) | [📖 Strategic Roadmap](ROADMAP.md) | [🔄 Engineering Workflow](WORKFLOW.md)
 
 [![Android CI](https://github.com/oscarlosu-lab/USBAnywhere-Android/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/oscarlosu-lab/USBAnywhere-Android/actions/workflows/ci.yml)
@@ -20,7 +20,7 @@
 [![UI](https://img.shields.io/badge/UI-Jetpack%20Compose%20Material%203-purple.svg)](https://developer.android.com/jetpack/compose)
 [![Protocol](https://img.shields.io/badge/Protocol-USB%2FIP%20(RFC%20Draft)-orange.svg)](https://docs.kernel.org/usb/usbip_protocol.html)
 [![License](https://img.shields.io/badge/License-GPL--3.0-red.svg)](LICENSE)
-[![Quality Gate](https://img.shields.io/badge/Tests-45%2F45%20Passing-brightgreen.svg)]()
+[![Quality Gate](https://img.shields.io/badge/Tests-58%2F58%20Passing-brightgreen.svg)]()
 [![Footprint](https://img.shields.io/badge/APK%20Size-2.07%20MB%20(90%25%20Shrunk)-success.svg)]()
 
 > **Why pay $49.00 per server and be restricted to a single USB device?**  
@@ -209,6 +209,9 @@ app/src/main/
 ```
 
 ---
+
+## 🆕 What's New in v3.5.1
+- 🩺 **1-Click Diagnostic Log Export & Clipboard Summary (`AndroidDiagnosticsExporter`, `SettingsTab`)** - Export a `.zip` bundle (`summary.txt`, `app_logs.txt`, own-PID `logcat.txt`, attached USB devices) via `FileProvider` or copy the summary straight to the clipboard on Android TV / Meta Quest.
 
 ## 🆕 What's New in v3.5.0
 - 🔐 **Zero-Config 6-Digit Pairing & `UA2:` Tokens (`WanMeshCard`, `PairingCodeManager`, `TlsSocketFactoryHelper`)** - Ephemeral 6-digit pairing codes (5-min TTL, 5-attempt lockout), `BindAddress` scoping, `PAIR` control command, and SHA-256 TLS certificate pinning.

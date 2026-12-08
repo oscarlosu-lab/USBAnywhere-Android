@@ -1,5 +1,11 @@
 package com.usbanywhere.ui.settings
 
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.content.Context
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.material.icons.filled.Share
+import androidx.compose.ui.platform.LocalContext
 import com.usbanywhere.BuildConfig
 import com.usbanywhere.ui.components.TvSwitch
 import com.usbanywhere.ui.components.tvFocusRing
@@ -93,6 +99,8 @@ fun SettingsTab(viewModel: SettingsViewModel) {
     val bindAddress by viewModel.bindAddress.collectAsStateWithLifecycle()
     val updateState by viewModel.updateState.collectAsStateWithLifecycle()
     val logs by viewModel.logs.collectAsStateWithLifecycle()
+    val diagnosticExportStatus by viewModel.diagnosticExportStatus.collectAsStateWithLifecycle()
+    val context = LocalContext.current
 
     LazyColumn(
         modifier = Modifier
@@ -488,14 +496,56 @@ fun SettingsTab(viewModel: SettingsViewModel) {
                     )
                 }
 
-                IconButton(onClick = { viewModel.clearLogs() }, modifier = Modifier.tvFocusRing(CircleShape)) {
-                    Icon(
-                        imageVector = Icons.Default.Delete,
-                        contentDescription = "Clear",
-                        tint = Color.Gray,
-                        modifier = Modifier.size(18.dp)
-                    )
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Button(
+                        onClick = { viewModel.exportDiagnostics() },
+                        colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF1E293B), contentColor = NeonCyan),
+                        shape = RoundedCornerShape(8.dp),
+                        contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
+                        modifier = Modifier.height(30.dp).tvFocusRing(RoundedCornerShape(8.dp))
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.Share,
+                            contentDescription = "Export Diagnostics",
+                            modifier = Modifier.size(14.dp)
+                        )
+                        Spacer(modifier = Modifier.width(5.dp))
+                        Text(text = "Export", fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                    }
+
+                    IconButton(
+                        onClick = {
+                            val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
+                            cm?.setPrimaryClip(ClipData.newPlainText("USBAnywhere Diagnostics", viewModel.buildClipboardDiagnosticText()))
+                            viewModel.addLog("Diagnostics summary copied to clipboard.")
+                        },
+                        modifier = Modifier.tvFocusRing(CircleShape)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.ContentCopy,
+                            contentDescription = "Copy Diagnostics",
+                            tint = NeonCyan,
+                            modifier = Modifier.size(18.dp)
+                        )
+                    }
+
+                    IconButton(onClick = { viewModel.clearLogs() }, modifier = Modifier.tvFocusRing(CircleShape)) {
+                        Icon(
+                            imageVector = Icons.Default.Delete,
+                            contentDescription = "Clear",
+                            tint = Color.Gray,
+                            modifier = Modifier.size(18.dp)
+                        )
+                    }
                 }
+            }
+            if (diagnosticExportStatus != null) {
+                Spacer(modifier = Modifier.height(4.dp))
+                Text(
+                    text = diagnosticExportStatus!!,
+                    color = NeonCyan,
+                    fontSize = 11.sp
+                )
             }
         }
 
