@@ -32,7 +32,7 @@ Sunshine provides **Command Preparations** both globally and per individual appl
 
 > [!TIP]
 > **Dynamic `%SUNSHINE_CLIENT_IP%` Variable**: Sunshine automatically injects the IP address of the currently connecting Moonlight client. You don't need a static IP; it dynamically targets whatever device initiated the stream.
-> If your Sunshine build doesn't populate this variable, replace `%SUNSHINE_CLIENT_IP%` with your Android TV's local LAN IP (e.g. `192.168.1.150`).
+> If your Sunshine build doesn't populate this variable, replace `%SUNSHINE_CLIENT_IP%` with your Android TV's local LAN IP (e.g. `198.51.100.150`).
 
 ---
 

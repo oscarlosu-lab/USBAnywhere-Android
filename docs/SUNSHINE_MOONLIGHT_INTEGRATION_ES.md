@@ -32,7 +32,7 @@ Sunshine incluye la opción **Command Preparations** tanto a nivel global como p
 
 > [!TIP]
 > **Variable `%SUNSHINE_CLIENT_IP%`**: Sunshine inyecta automáticamente la IP del dispositivo cliente que se acaba de conectar con Moonlight. Por tanto, no necesitas fijar una IP estática; funciona incluso si la tablet o la tele cambian de IP en tu red.
-> Si utilizas una versión antigua de Sunshine donde dicha variable no esté disponible, sustituye `%SUNSHINE_CLIENT_IP%` por la IP local de tu Android TV (ej. `192.168.1.150`).
+> Si utilizas una versión antigua de Sunshine donde dicha variable no esté disponible, sustituye `%SUNSHINE_CLIENT_IP%` por la IP local de tu Android TV (ej. `198.51.100.150`).
 
 ---
 

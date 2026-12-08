@@ -13,7 +13,7 @@
 .EXAMPLE
     .\sunshine_usbanywhere_handoff.ps1 -Action start
     .\sunshine_usbanywhere_handoff.ps1 -Action stop
-    .\sunshine_usbanywhere_handoff.ps1 -Action status -TargetIp 192.168.1.150
+    .\sunshine_usbanywhere_handoff.ps1 -Action status -TargetIp 198.51.100.150
 #>
 [CmdletBinding()]
 param(

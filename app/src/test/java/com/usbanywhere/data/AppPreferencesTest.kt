@@ -55,4 +55,13 @@ class AppPreferencesTest {
         assertEquals(3, policies.size)
         assertTrue(policies.contains(com.usbanywhere.gaming.sunshine.DeviceHandoffPolicy.ONLY_DURING_STREAM))
     }
+
+    @Test
+    fun testOledDimModeDefaultsAndBrightnessCalculation() {
+        assertFalse("OLED dim mode should default to disabled", AppPreferences.DEFAULT_OLED_DIM_MODE)
+        assertEquals("pref_oled_dim_mode", AppPreferences.KEY_OLED_DIM_MODE)
+        assertEquals(0.01f, com.usbanywhere.MainActivity.computeScreenBrightness(keepAwake = true, oledDimMode = true, temporarilyAwake = false), 0.0001f)
+        assertEquals(-1.0f, com.usbanywhere.MainActivity.computeScreenBrightness(keepAwake = false, oledDimMode = true, temporarilyAwake = false), 0.0001f)
+        assertEquals(-1.0f, com.usbanywhere.MainActivity.computeScreenBrightness(keepAwake = true, oledDimMode = true, temporarilyAwake = true), 0.0001f)
+    }
 }

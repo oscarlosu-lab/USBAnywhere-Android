@@ -7,6 +7,7 @@ import android.os.Bundle
 import android.util.Log
 import android.view.KeyEvent
 import android.view.MotionEvent
+import android.view.WindowManager
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -27,6 +28,34 @@ class MainActivity : ComponentActivity() {
 
     companion object {
         private const val TAG = "MainActivity"
+
+        fun computeScreenBrightness(
+            keepAwake: Boolean,
+            oledDimMode: Boolean,
+            temporarilyAwake: Boolean
+        ): Float = if (keepAwake && oledDimMode && !temporarilyAwake) {
+            0.01f
+        } else {
+            WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE
+        }
+    }
+
+    private fun applyScreenDimPolicy() {
+        val keepAwake = com.usbanywhere.data.AppPreferences.isKeepAwake(this)
+        val oledDim = com.usbanywhere.data.AppPreferences.isOledDimMode(this)
+        if (keepAwake) {
+            window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        } else {
+            window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        }
+        val lp = window.attributes
+        lp.screenBrightness = computeScreenBrightness(keepAwake, oledDim, temporarilyAwake = false)
+        window.attributes = lp
+    }
+
+    override fun onResume() {
+        super.onResume()
+        applyScreenDimPolicy()
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -43,6 +72,7 @@ class MainActivity : ComponentActivity() {
         Log.i(TAG, "USBAnywhere initialized. Running on Android TV / 10-foot mode: $isTv")
 
         setContent {
+            applyScreenDimPolicy()
             USBAnywhereTheme {
                 Surface(
                     modifier = Modifier.fillMaxSize(),

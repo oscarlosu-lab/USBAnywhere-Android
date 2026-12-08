@@ -43,6 +43,9 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
     private val _isKeepAwakeEnabled = MutableStateFlow(AppPreferences.isKeepAwake(context))
     val isKeepAwakeEnabled: StateFlow<Boolean> = _isKeepAwakeEnabled.asStateFlow()
 
+    private val _isOledDimModeEnabled = MutableStateFlow(AppPreferences.isOledDimMode(context))
+    val isOledDimModeEnabled: StateFlow<Boolean> = _isOledDimModeEnabled.asStateFlow()
+
     private val _isAutostartOnUsbEnabled = MutableStateFlow(AppPreferences.isAutostartOnUsb(context))
     val isAutostartOnUsbEnabled: StateFlow<Boolean> = _isAutostartOnUsbEnabled.asStateFlow()
 
@@ -140,6 +143,13 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
         _isKeepAwakeEnabled.value = next
         AppPreferences.setKeepAwake(context, next)
         addLog("Keep Screen Awake / WakeLock: ${if (next) "Enabled" else "Disabled"}")
+    }
+
+    fun toggleOledDimMode() {
+        val next = !_isOledDimModeEnabled.value
+        _isOledDimModeEnabled.value = next
+        AppPreferences.setOledDimMode(context, next)
+        addLog("OLED Dim Mode (Burn-in Protection): ${if (next) "Enabled" else "Disabled"}")
     }
 
     fun toggleAutostartOnUsb() {

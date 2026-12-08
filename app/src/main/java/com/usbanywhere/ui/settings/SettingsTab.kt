@@ -1,8 +1,10 @@
 package com.usbanywhere.ui.settings
 
+import android.app.Activity
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
+import android.view.WindowManager
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.ui.platform.LocalContext
@@ -88,6 +90,7 @@ import com.usbanywhere.theme.SurfaceDark
 fun SettingsTab(viewModel: SettingsViewModel) {
     val esports8000Hz by viewModel.isEsports8000HzEnabled.collectAsStateWithLifecycle()
     val keepAwake by viewModel.isKeepAwakeEnabled.collectAsStateWithLifecycle()
+    val oledDimMode by viewModel.isOledDimModeEnabled.collectAsStateWithLifecycle()
     val autostartOnUsb by viewModel.isAutostartOnUsbEnabled.collectAsStateWithLifecycle()
     val autostartOnBoot by viewModel.isAutostartOnBootEnabled.collectAsStateWithLifecycle()
     val kioskMode by viewModel.isKioskModeEnabled.collectAsStateWithLifecycle()
@@ -106,6 +109,22 @@ fun SettingsTab(viewModel: SettingsViewModel) {
 
     LaunchedEffect(Unit) {
         viewModel.refreshRememberedDevices()
+    }
+
+    LaunchedEffect(keepAwake, oledDimMode) {
+        val win = (context as? Activity)?.window ?: return@LaunchedEffect
+        if (keepAwake) {
+            win.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        } else {
+            win.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        }
+        val lp = win.attributes
+        lp.screenBrightness = com.usbanywhere.MainActivity.computeScreenBrightness(
+            keepAwake = keepAwake,
+            oledDimMode = oledDimMode,
+            temporarilyAwake = false
+        )
+        win.attributes = lp
     }
 
     LazyColumn(
@@ -154,6 +173,19 @@ fun SettingsTab(viewModel: SettingsViewModel) {
                         subtitle = "Prevents OS Wi-Fi sleep throttling and background CPU clock drops during gameplay",
                         checked = keepAwake,
                         onCheckedChange = { viewModel.toggleKeepAwake() }
+                    )
+
+                    Spacer(modifier = Modifier.height(14.dp))
+                    Box(modifier = Modifier.fillMaxWidth().height(1.dp).background(CardBorder))
+                    Spacer(modifier = Modifier.height(14.dp))
+
+                    SettingToggleRow(
+                        icon = Icons.Default.Tune,
+                        iconColor = NeonGreen,
+                        title = "OLED Dim Mode (Burn-in Protection)",
+                        subtitle = "Dims screen brightness while keeping USB/IP server awake for long headless sessions",
+                        checked = oledDimMode,
+                        onCheckedChange = { viewModel.toggleOledDimMode() }
                     )
                 }
             }

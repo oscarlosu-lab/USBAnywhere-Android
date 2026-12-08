@@ -30,12 +30,14 @@ object AppPreferences {
     const val KEY_NOTIFICATIONS_ENABLED = "pref_notifications_enabled"
     const val KEY_HAPTIC_FEEDBACK_ENABLED = "pref_haptic_feedback_enabled"
     const val KEY_BIND_ADDRESS = "pref_bind_address"
+    const val KEY_OLED_DIM_MODE = "pref_oled_dim_mode"
 
     // Default values: Strictly Non-Intrusive & Opt-in
     const val DEFAULT_AUTOSTART_ON_BOOT = false
     const val DEFAULT_AUTOSTART_ON_USB = false
     const val DEFAULT_ESPORTS_8000HZ = true
     const val DEFAULT_KEEP_AWAKE = true
+    const val DEFAULT_OLED_DIM_MODE = false
     const val DEFAULT_KIOSK_MODE = false
     const val DEFAULT_SERVER_PORT = 3240
     const val DEFAULT_SUNSHINE_PORT = 3242
@@ -78,6 +80,14 @@ object AppPreferences {
 
     fun setKeepAwake(context: Context, enabled: Boolean) {
         getPrefs(context).edit().putBoolean(KEY_KEEP_AWAKE, enabled).apply()
+    }
+
+    fun isOledDimMode(context: Context): Boolean {
+        return getPrefs(context).getBoolean(KEY_OLED_DIM_MODE, DEFAULT_OLED_DIM_MODE)
+    }
+
+    fun setOledDimMode(context: Context, enabled: Boolean) {
+        getPrefs(context).edit().putBoolean(KEY_OLED_DIM_MODE, enabled).apply()
     }
 
     fun isKioskMode(context: Context): Boolean {
