@@ -15,6 +15,8 @@ import android.hardware.usb.UsbInterface
 import android.hardware.usb.UsbManager
 import android.os.Build
 import android.util.Log
+import com.usbanywhere.data.AppPreferences
+import com.usbanywhere.data.SharedDeviceHistory
 import com.usbanywhere.data.UsbExportedDevice
 import com.usbanywhere.data.UsbInterfaceInfo
 import com.usbanywhere.protocol.UsbIpConstants
@@ -97,6 +99,12 @@ class UsbHostManager private constructor(private val context: Context) {
             }
             return speed
         }
+
+        fun isHubDevice(deviceClass: Int, interfaceClasses: List<Int>): Boolean {
+            if (deviceClass == UsbConstants.USB_CLASS_HUB) return true
+            if (deviceClass != 0 || interfaceClasses.isEmpty()) return false
+            return interfaceClasses.all { it == UsbConstants.USB_CLASS_HUB }
+        }
     }
 
     /** Extra device-descriptor data that is only available once the device is opened. */
@@ -112,8 +120,30 @@ class UsbHostManager private constructor(private val context: Context) {
     private val claimedInterfaces = ConcurrentHashMap<String, MutableList<UsbInterface>>()
     private val sharedStates = ConcurrentHashMap<String, Boolean>()
     private val descriptorCache = ConcurrentHashMap<String, DescriptorInfo>()
+    private val deviceHistory = SharedDeviceHistory(context)
     /** busId -> (interface number -> current alternate setting) */
     private val currentAlt = ConcurrentHashMap<String, ConcurrentHashMap<Int, Int>>()
+
+    fun getDeviceHistory(): SharedDeviceHistory = deviceHistory
+
+    private fun isHub(device: UsbDevice): Boolean {
+        val ifaces = (0 until device.interfaceCount).map { device.getInterface(it).interfaceClass }
+        return isHubDevice(device.deviceClass, ifaces)
+    }
+
+    private fun safeSerial(device: UsbDevice): String =
+        try { device.serialNumber?.trim().orEmpty() } catch (_: Throwable) { "" }
+
+    private fun safeDisplayName(device: UsbDevice): String {
+        val prod = try { device.productName?.trim().orEmpty() } catch (_: Throwable) { "" }
+        val mfg = try { device.manufacturerName?.trim().orEmpty() } catch (_: Throwable) { "" }
+        return when {
+            prod.isNotEmpty() && mfg.isNotEmpty() && !prod.startsWith(mfg, ignoreCase = true) -> "$mfg $prod"
+            prod.isNotEmpty() -> prod
+            mfg.isNotEmpty() -> mfg
+            else -> "%04X:%04X".format(device.vendorId, device.productId)
+        }
+    }
 
     private val usbReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
@@ -127,10 +157,42 @@ class UsbHostManager private constructor(private val context: Context) {
                     }
                     val granted = intent.getBooleanExtra(UsbManager.EXTRA_PERMISSION_GRANTED, false)
                     Log.i(TAG, "USB Permission result for ${device?.deviceName}: granted=$granted")
+                    if (granted && device != null && !isHub(device)) {
+                        val busId = busIdFor(device.deviceName, device.deviceId)
+                        if (sharedStates.getOrDefault(busId, true)) {
+                            deviceHistory.remember(
+                                device.vendorId,
+                                device.productId,
+                                safeSerial(device),
+                                safeDisplayName(device),
+                                autoShare = true
+                            )
+                        }
+                    }
                     refreshDevices()
                 }
-                UsbManager.ACTION_USB_DEVICE_ATTACHED, UsbManager.ACTION_USB_DEVICE_DETACHED -> {
-                    Log.i(TAG, "USB device attach/detach event received")
+                UsbManager.ACTION_USB_DEVICE_ATTACHED -> {
+                    val device: UsbDevice? = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                        intent.getParcelableExtra(UsbManager.EXTRA_DEVICE, UsbDevice::class.java)
+                    } else {
+                        @Suppress("DEPRECATION")
+                        intent.getParcelableExtra(UsbManager.EXTRA_DEVICE)
+                    }
+                    Log.i(TAG, "USB device attach event received: ${device?.deviceName}")
+                    refreshDevices()
+                    if (device != null && !isHub(device)) {
+                        val remembered = deviceHistory.lookupAutoShare(device.vendorId, device.productId, safeSerial(device))
+                        if (remembered == true && !usbManager.hasPermission(device) &&
+                            (AppPreferences.isAutostartOnUsb(this@UsbHostManager.context) || UsbIpServerService.serverStats.value.isRunning)
+                        ) {
+                            val busId = busIdFor(device.deviceName, device.deviceId)
+                            Log.i(TAG, "Auto-requesting USB permission for remembered device $busId")
+                            requestPermission(busId)
+                        }
+                    }
+                }
+                UsbManager.ACTION_USB_DEVICE_DETACHED -> {
+                    Log.i(TAG, "USB device detach event received")
                     refreshDevices()
                 }
             }
@@ -167,9 +229,15 @@ class UsbHostManager private constructor(private val context: Context) {
         val present = mutableSetOf<String>()
 
         for ((_, usbDev) in deviceList) {
+            if (isHub(usbDev)) continue
             val (busNum, devNum) = parseBusDev(usbDev.deviceName, usbDev.deviceId)
             val busId = "$busNum-$devNum"
             present.add(busId)
+            if (!sharedStates.containsKey(busId)) {
+                deviceHistory.lookupAutoShare(usbDev.vendorId, usbDev.productId, safeSerial(usbDev))?.let {
+                    sharedStates[busId] = it
+                }
+            }
 
             // Only alternate setting 0 counts as an interface (Android lists every alt setting)
             val interfaces = mutableListOf<UsbInterfaceInfo>()
@@ -300,6 +368,15 @@ class UsbHostManager private constructor(private val context: Context) {
 
     fun setDeviceShared(busId: String, shared: Boolean) {
         sharedStates[busId] = shared
+        findNativeDevice(busId)?.let { dev ->
+            deviceHistory.remember(
+                dev.vendorId,
+                dev.productId,
+                safeSerial(dev),
+                safeDisplayName(dev),
+                autoShare = shared
+            )
+        }
         if (!shared) {
             closeDevice(busId)
         }
@@ -307,7 +384,7 @@ class UsbHostManager private constructor(private val context: Context) {
     }
 
     fun findNativeDevice(busId: String): UsbDevice? =
-        usbManager.deviceList.values.firstOrNull { busIdFor(it.deviceName, it.deviceId) == busId }
+        usbManager.deviceList.values.firstOrNull { !isHub(it) && busIdFor(it.deviceName, it.deviceId) == busId }
 
     /**
      * Opens USB connection and claims all interfaces (detaching Android's own drivers).

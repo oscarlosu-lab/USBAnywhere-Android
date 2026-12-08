@@ -3,7 +3,10 @@ package com.usbanywhere.server
 import android.hardware.usb.UsbConstants
 import com.usbanywhere.protocol.UsbIpConstants
 import com.usbanywhere.protocol.UsbIpUrb
+import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
@@ -48,12 +51,14 @@ class UsbIpServerLogicTest {
 
     @Test
     fun controlClassification() {
-        fun setup(t: Int, r: Int) = byteArrayOf(t.toByte(), r.toByte(), 1, 0, 0, 0, 0, 0)
+        fun setup(t: Int, r: Int, wValueLo: Int = 1, wValueHi: Int = 0) =
+            byteArrayOf(t.toByte(), r.toByte(), wValueLo.toByte(), wValueHi.toByte(), 0, 0, 0, 0)
         assertEquals(UrbSession.ACTION_SET_CONFIGURATION, UrbSession.classifyControl(setup(0x00, 0x09)))
         assertEquals(UrbSession.ACTION_SET_INTERFACE, UrbSession.classifyControl(setup(0x01, 0x0B)))
+        assertEquals(UrbSession.ACTION_CLEAR_HALT, UrbSession.classifyControl(setup(0x02, 0x01, 0, 0)))
         assertEquals(UrbSession.ACTION_PASSTHROUGH, UrbSession.classifyControl(setup(0x80, 0x06))) // GET_DESCRIPTOR
         assertEquals(UrbSession.ACTION_PASSTHROUGH, UrbSession.classifyControl(setup(0x21, 0x09))) // HID SET_REPORT
-        assertEquals(UrbSession.ACTION_PASSTHROUGH, UrbSession.classifyControl(setup(0x02, 0x01))) // CLEAR_FEATURE(HALT)
+        assertEquals(UrbSession.ACTION_PASSTHROUGH, UrbSession.classifyControl(setup(0x02, 0x01, 1, 0))) // non-zero wValue
     }
 
     @Test
@@ -171,5 +176,87 @@ class UsbIpServerLogicTest {
             android.Manifest.permission.CAMERA,
             UsbHostManager.selectVideoDevicePermission(hasHorizonUsbCameraPermission = false)
         )
+    }
+
+    @Test
+    fun hubDeviceFilterMatchesOnlyPureHubs() {
+        assertTrue(UsbHostManager.isHubDevice(UsbConstants.USB_CLASS_HUB, emptyList()))
+        assertTrue(UsbHostManager.isHubDevice(0, listOf(UsbConstants.USB_CLASS_HUB)))
+        assertFalse(UsbHostManager.isHubDevice(0, listOf(UsbConstants.USB_CLASS_HUB, UsbConstants.USB_CLASS_HID)))
+        assertFalse(UsbHostManager.isHubDevice(0, listOf(UsbConstants.USB_CLASS_HID)))
+        assertFalse(UsbHostManager.isHubDevice(0, emptyList()))
+    }
+
+    @Test
+    fun standardWValueAndIsoPacketCountValidation() {
+        assertTrue(UrbSession.isValidStandardWValue(0x0001))
+        assertTrue(UrbSession.isValidStandardWValue(0x00FF))
+        assertFalse(UrbSession.isValidStandardWValue(0x0100))
+
+        assertTrue(UsbIpServerWorker.isValidIsoPacketCount(0))
+        assertTrue(UsbIpServerWorker.isValidIsoPacketCount(-1))
+        assertTrue(UsbIpServerWorker.isValidIsoPacketCount(1))
+        assertTrue(UsbIpServerWorker.isValidIsoPacketCount(1024))
+        assertFalse(UsbIpServerWorker.isValidIsoPacketCount(-2))
+        assertFalse(UsbIpServerWorker.isValidIsoPacketCount(1025))
+    }
+
+    @Test
+    fun isoDescriptorValidationChecksBoundsAndLimits() {
+        val valid = ByteBuffer.allocate(32)
+            .putInt(0).putInt(128).putInt(0).putInt(0)
+            .putInt(128).putInt(64).putInt(0).putInt(0)
+            .array()
+        assertTrue(UrbSession.validateIsoDescriptors(valid, 2, 192))
+        assertFalse(UrbSession.validateIsoDescriptors(valid, 2, 191)) // overflow offset + len
+        assertFalse(UrbSession.validateIsoDescriptors(valid, 3, 256)) // short descriptor array
+        assertFalse(UrbSession.validateIsoDescriptors(valid, 1025, 192)) // >1024 packets
+
+        val negativeOffset = ByteBuffer.allocate(16)
+            .putInt(-1).putInt(16).putInt(0).putInt(0)
+            .array()
+        assertFalse(UrbSession.validateIsoDescriptors(negativeOffset, 1, 64))
+    }
+
+    @Test
+    fun isoInCompactionPacksActualLengthsContiguously() {
+        val raw = byteArrayOf(
+            1, 2, 99, 99,
+            3, 4, 5, 99,
+            99, 99, 99, 99
+        )
+        val compacted = UrbSession.packIsoInCompact(
+            rawBuffer = raw,
+            packetLengths = intArrayOf(4, 4, 4),
+            packetActualLengths = intArrayOf(2, 3, 0)
+        )
+        assertArrayEquals(byteArrayOf(1, 2, 3, 4, 5), compacted)
+    }
+
+    @Test
+    fun errorRetSubmitCarriesZeroPayload() {
+        val bos = ByteArrayOutputStream()
+        UsbIpUrb.writeRetSubmit(
+            DataOutputStream(bos),
+            seqNum = 42,
+            devId = 0,
+            direction = UsbIpConstants.USBIP_DIR_IN,
+            endpoint = 0,
+            status = UsbIpConstants.EPIPE,
+            actualLength = 0,
+            startFrame = 0,
+            numberOfPackets = 0,
+            errorCount = 0,
+            setup = null,
+            data = null
+        )
+        val bytes = bos.toByteArray()
+        assertEquals(48, bytes.size)
+        val dis = DataInputStream(ByteArrayInputStream(bytes))
+        assertEquals(UsbIpConstants.USBIP_RET_SUBMIT, dis.readInt())
+        assertEquals(42, dis.readInt())
+        repeat(3) { dis.readInt() }
+        assertEquals(UsbIpConstants.EPIPE, dis.readInt())
+        assertEquals(0, dis.readInt())
     }
 }

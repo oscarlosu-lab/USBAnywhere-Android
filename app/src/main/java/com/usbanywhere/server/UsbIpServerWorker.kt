@@ -22,6 +22,9 @@ class UsbIpServerWorker(
     companion object {
         private const val TAG = "UsbIpServerWorker"
         private const val MAX_ISO_PACKETS = 1024
+
+        fun isValidIsoPacketCount(numPackets: Int): Boolean =
+            numPackets == 0 || numPackets == -1 || numPackets in 1..MAX_ISO_PACKETS
     }
 
     @Volatile
@@ -135,6 +138,10 @@ class UsbIpServerWorker(
                         }
                         val startFrame = input.readInt()
                         val numPackets = input.readInt()
+                        if (!isValidIsoPacketCount(numPackets)) {
+                            Log.w(TAG, "URB submit rejected: invalid iso packet count $numPackets")
+                            break
+                        }
                         val interval = input.readInt()
                         val setup = ByteArray(8)
                         input.readFully(setup)

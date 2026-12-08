@@ -51,8 +51,13 @@
 
 # Ensure Foreground Service and Broadcast Receivers remain intact
 -keep class com.usbanywhere.server.UsbIpServerService { *; }
+-keep class com.usbanywhere.server.NativeUsbfsBridge { *; }
 -keep class com.usbanywhere.receiver.BootCompletedReceiver { *; }
 -keep class com.usbanywhere.receiver.UsbAttachedReceiver { *; }
+
+-keepclasseswithmembernames,includedescriptorclasses class * {
+    native <methods>;
+}
 
 # ------------------------------------------------------------------------------
 # Compose & Material 3

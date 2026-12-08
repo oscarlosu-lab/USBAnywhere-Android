@@ -100,7 +100,13 @@ fun SettingsTab(viewModel: SettingsViewModel) {
     val updateState by viewModel.updateState.collectAsStateWithLifecycle()
     val logs by viewModel.logs.collectAsStateWithLifecycle()
     val diagnosticExportStatus by viewModel.diagnosticExportStatus.collectAsStateWithLifecycle()
+    val rememberedDevices by viewModel.rememberedDevices.collectAsStateWithLifecycle()
+    val isNativeUsbfsAvailable by viewModel.isNativeUsbfsAvailable.collectAsStateWithLifecycle()
     val context = LocalContext.current
+
+    LaunchedEffect(Unit) {
+        viewModel.refreshRememberedDevices()
+    }
 
     LazyColumn(
         modifier = Modifier
@@ -458,6 +464,17 @@ fun SettingsTab(viewModel: SettingsViewModel) {
                         fontSize = 12.sp,
                         lineHeight = 17.sp
                     )
+                    Spacer(modifier = Modifier.height(6.dp))
+                    Text(
+                        text = if (isNativeUsbfsAvailable) {
+                            "Native usbfs ISO / CLEAR_HALT: Active"
+                        } else {
+                            "Native usbfs ISO / CLEAR_HALT: Java UsbRequest Fallback"
+                        },
+                        color = if (isNativeUsbfsAvailable) NeonGreen else NeonCyan,
+                        fontSize = 11.sp,
+                        fontWeight = FontWeight.Medium
+                    )
                 }
             }
         }
@@ -470,6 +487,111 @@ fun SettingsTab(viewModel: SettingsViewModel) {
         // Section: UAC2 USB Audio Bridge
         item {
             UsbAudioBridgeCard()
+        }
+
+        // Section: Remembered USB Devices
+        item {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Icon(
+                        imageVector = Icons.Default.Usb,
+                        contentDescription = null,
+                        tint = NeonCyan,
+                        modifier = Modifier.size(18.dp)
+                    )
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Text(
+                        text = "REMEMBERED USB DEVICES",
+                        color = Color.White,
+                        fontSize = 13.sp,
+                        fontWeight = FontWeight.Bold,
+                        letterSpacing = 1.sp
+                    )
+                }
+                if (rememberedDevices.isNotEmpty()) {
+                    Button(
+                        onClick = { viewModel.clearRememberedDevices() },
+                        colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF1E293B), contentColor = Color.LightGray),
+                        contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp)
+                    ) {
+                        Text("Clear All", fontSize = 11.sp)
+                    }
+                }
+            }
+        }
+
+        item {
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(14.dp),
+                colors = CardDefaults.cardColors(containerColor = SurfaceDark),
+                border = androidx.compose.foundation.BorderStroke(1.dp, CardBorder)
+            ) {
+                Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    if (rememberedDevices.isEmpty()) {
+                        Text(
+                            text = "No remembered USB devices yet. Toggling Share on a device saves its auto-share preference across reconnects.",
+                            color = Color.LightGray,
+                            fontSize = 12.sp
+                        )
+                    } else {
+                        rememberedDevices.forEach { dev ->
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Column(modifier = Modifier.weight(1f)) {
+                                    Text(
+                                        text = dev.displayName,
+                                        color = Color.White,
+                                        fontSize = 13.sp,
+                                        fontWeight = FontWeight.SemiBold
+                                    )
+                                    val serialSuffix = if (dev.serial.isNotEmpty()) " • SN: ${dev.serial}" else ""
+                                    Text(
+                                        text = "%04X:%04X%s".format(dev.vendorId, dev.productId, serialSuffix),
+                                        color = Color.Gray,
+                                        fontSize = 11.sp,
+                                        fontFamily = FontFamily.Monospace
+                                    )
+                                }
+                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                    Box(
+                                        modifier = Modifier
+                                            .background(
+                                                if (dev.autoShare) NeonGreen.copy(alpha = 0.18f) else Color(0xFF334155),
+                                                RoundedCornerShape(8.dp)
+                                            )
+                                            .padding(horizontal = 8.dp, vertical = 3.dp)
+                                    ) {
+                                        Text(
+                                            text = if (dev.autoShare) "Auto-Share" else "Blocked",
+                                            color = if (dev.autoShare) NeonGreen else Color.LightGray,
+                                            fontSize = 11.sp,
+                                            fontWeight = FontWeight.Medium
+                                        )
+                                    }
+                                    IconButton(
+                                        onClick = { viewModel.forgetRememberedDevice(dev.vendorId, dev.productId) }
+                                    ) {
+                                        Icon(
+                                            imageVector = Icons.Default.Delete,
+                                            contentDescription = "Forget device",
+                                            tint = Color.LightGray,
+                                            modifier = Modifier.size(18.dp)
+                                        )
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
         }
 
         // Section: Diagnostic Terminal

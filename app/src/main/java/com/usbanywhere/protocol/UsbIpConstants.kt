@@ -26,10 +26,14 @@ object UsbIpConstants {
 
     // URB status codes are negative Linux errno values (what usbip clients expect)
     const val ENOENT = -2
+    const val EIO = -5
     const val EXDEV = -18
     const val ENODEV = -19
+    const val EINVAL = -22
     const val EPIPE = -32
     const val EPROTO = -71
+    const val EOVERFLOW = -75
+    const val EILSEQ = -84
     const val ECONNRESET = -104
     const val ESHUTDOWN = -108
     const val ETIMEDOUT = -110

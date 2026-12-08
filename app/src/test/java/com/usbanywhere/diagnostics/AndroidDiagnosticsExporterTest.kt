@@ -13,8 +13,8 @@ class AndroidDiagnosticsExporterTest {
     fun buildSummaryAndCreateZip_producesValidUtf8Archive() {
         val snapshot = DiagnosticSnapshot(
             appName = "USBAnywhere",
-            appVersion = "3.5.1",
-            versionCode = 11,
+            appVersion = "3.5.2",
+            versionCode = 12,
             deviceModel = "TestDevice",
             androidVersion = "14",
             sdkInt = 34,
@@ -34,7 +34,7 @@ class AndroidDiagnosticsExporterTest {
 
         val summary = AndroidDiagnosticsExporter.buildSummaryText(snapshot)
         assertTrue(summary.contains("USBAnywhere Android Diagnostic Report"))
-        assertTrue(summary.contains("3.5.1"))
+        assertTrue(summary.contains("3.5.2"))
         assertTrue(summary.contains("34A4:0001"))
 
         val tempZip = File.createTempFile("usbanywhere_android_diag_", ".zip")

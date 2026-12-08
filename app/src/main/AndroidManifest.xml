@@ -43,6 +43,8 @@
         <activity
             android:name=".MainActivity"
             android:banner="@drawable/tv_banner"
+            android:launchMode="singleTask"
+            android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenSize|screenLayout|uiMode"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
