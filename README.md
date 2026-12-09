@@ -23,7 +23,7 @@
 [![Quality Gate](https://img.shields.io/badge/Tests-58%2F58%20Passing-brightgreen.svg)]()
 [![Footprint](https://img.shields.io/badge/APK%20Size-2.07%20MB%20(90%25%20Shrunk)-success.svg)]()
 
-> **Why pay $49.00 per server and be restricted to a single USB device?**  
+> **Why settle for a 1-device free limit or pay $49.00 per server?**  
 > **USBAnywhere Android** is the definitive open-source USB-over-IP engine for Android phones, tablets, and **Android TV / Google TV (Nvidia Shield)**. It seamlessly integrates into the **USBAnywhere Suite**, enabling zero-cost, multi-device USB tunneling between your living room TV and remote gaming PCs running Sunshine/Moonlight or the USBAnywhere Windows Client.
 
 ---

@@ -23,7 +23,7 @@
 [![Pruebas](https://img.shields.io/badge/Pruebas-45%2F45%20Superadas-brightgreen.svg)]()
 [![Tamaño APK](https://img.shields.io/badge/Tamaño%20APK-2.07%20MB%20(90%25%20Reducido)-success.svg)]()
 
-> **¿Por qué pagar 49,00 $ por servidor y estar limitado a un único dispositivo USB?**  
+> **¿Por qué conformarte con 1 dispositivo en la edición gratuita o pagar 49,00 $ por servidor?**  
 > **USBAnywhere Android** es el motor USB-over-IP libre y definitivo para móviles, tablets y **Android TV / Google TV (Nvidia Shield)**. Se integra de forma nativa en la **Suite USBAnywhere**, permitiendo tunelizar periféricos USB sin coste alguno entre tu salón y PCs gaming remotos con Sunshine/Moonlight o el cliente Windows de USBAnywhere.
 
 ---
