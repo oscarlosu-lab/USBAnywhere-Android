@@ -61,6 +61,8 @@ static int32_t canonical_neg_errno(int err) {
             return -18;
         case ENODEV:
         case EBADF:
+        case EACCES:
+        case EPERM:
             return -19;
         case EINVAL:
             return -22;
@@ -572,6 +574,10 @@ static jobjectArray JNICALL nativeReapUrb(
 
     if (!node->is_iso) {
         int32_t st = canonical_neg_errno(reaped_urb->status);
+        if (st == -75 && node->is_in && reaped_urb->type == USBDEVFS_URB_TYPE_INTERRUPT && reaped_urb->actual_length > 0) {
+            /* Match native xHCI tolerance for Interrupt IN EOVERFLOW with valid payload */
+            st = 0;
+        }
         int32_t act = 0;
         if (st == 0 && reaped_urb->actual_length > 0 &&
             (uint32_t)reaped_urb->actual_length <= node->buf_len) {

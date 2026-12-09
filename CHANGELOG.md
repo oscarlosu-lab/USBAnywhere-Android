@@ -1,5 +1,11 @@
 # CHANGELOG - USBAnywhere Android
 
+## [3.5.3] - 2026-12-08
+
+### Added & Fixed
+- **Native `usbfs` Error & Device-Gone Hardening (`usbfs_bridge.c`, `UrbSession.kt`, `UsbIpServerLogicTest.kt`)**: Added explicit `EOVERFLOW` (`-75`), `EACCES`, and `EPERM` handling in the native `usbfs` bridge plus `isFatalDeviceGoneError` classification so transient errors do not prematurely drop active sessions.
+- **OLED Keep-Awake Dim Mode**: Added OLED dim mode support for Keep-Awake screen-on sessions.
+
 ## [3.5.2] - 2026-12-08
 
 ### Added

@@ -259,4 +259,12 @@ class UsbIpServerLogicTest {
         assertEquals(UsbIpConstants.EPIPE, dis.readInt())
         assertEquals(0, dis.readInt())
     }
+
+    @Test
+    fun fatalDeviceGoneErrorCodes() {
+        assertTrue(UrbSession.isFatalDeviceGoneError(UsbIpConstants.ENODEV))
+        assertTrue(UrbSession.isFatalDeviceGoneError(UsbIpConstants.ESHUTDOWN))
+        assertTrue(UrbSession.isFatalDeviceGoneError(-13))
+        assertFalse(UrbSession.isFatalDeviceGoneError(UsbIpConstants.EPIPE))
+    }
 }

@@ -2,7 +2,7 @@
 
 🌐 **Idioma / Language:** [English](README.md) | **Español**
 
-**v3.5.2** | **Parte del [Ecosistema USBAnywhere](https://github.com/oscarlosu-lab/USBAnywhere)**  
+**v3.5.3** | **Parte del [Ecosistema USBAnywhere](https://github.com/oscarlosu-lab/USBAnywhere)**  
 [🌍 Web Oficial](https://oscarlosu-lab.github.io/USBAnywhere/) | [📦 Releases y APK](https://github.com/oscarlosu-lab/USBAnywhere-Android/releases/latest) | [🔗 USBAnywhere Cliente Windows](https://github.com/oscarlosu-lab/USBAnywhere) | [🖥️ USBAnywhere Servidor Windows](https://github.com/oscarlosu-lab/USBAnywhere-Server) | [💬 Comunidad Reddit](https://www.reddit.com/r/UsbAnywhere/) | [☀️ Guía Sunshine & Moonlight](docs/SUNSHINE_MOONLIGHT_INTEGRATION_ES.md) | [📖 Roadmap Estratégico](ROADMAP.md) | [🔄 Workflow de Ingeniería](WORKFLOW.md)
 
 [![Android CI](https://github.com/oscarlosu-lab/USBAnywhere-Android/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/oscarlosu-lab/USBAnywhere-Android/actions/workflows/ci.yml)
@@ -171,7 +171,7 @@ La interfaz de usuario está desarrollada íntegramente en **Jetpack Compose Mat
 
 ---
 
-## 🆕 Novedades en v3.5.2
+## 🆕 Novedades en v3.5.3
 - ⚡ **Motor Nativo `usbfs` sin Root para Isochronous y `CLEAR_HALT` (`usbfs_bridge.c`, `NativeUsbfsBridge`, `UrbSession`)** - Streaming isócrono real (Audio USB / UVC) y `USBDEVFS_CLEAR_HALT` en Android sin root (4 ABIs + alineación 16 KB), con resiliencia `DisconnectOnDeviceGone` y *fallback* automático en Java.
 - 🧠 **Historial de Dispositivos Recordados y Filtro de Hubs (`SharedDeviceHistory`, `UsbHostManager`, `SettingsTab`)** - Persiste preferencias `VID:PID:serial` entre reconexiones, filtra hubs USB puros y evita recrear `MainActivity` (`singleTask` + `configChanges`).
 - 🛡️ **Endurecimiento de Protocolo y Concurrencia (`UrbSession`, `UsbIpServerWorker`)** - Rechazo atómico de `seqNum` duplicados, validación estricta de `number_of_packets` ISO y comprobación de `wValue` en peticiones estándar.

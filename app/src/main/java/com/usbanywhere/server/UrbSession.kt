@@ -57,6 +57,10 @@ class UrbSession(
             }
         }
 
+        /** Returns true when a native submit error indicates device removal or revoked USB permission. */
+        fun isFatalDeviceGoneError(rc: Int): Boolean =
+            rc == UsbIpConstants.ENODEV || rc == UsbIpConstants.ESHUTDOWN || rc == -13
+
         /** USB 2.0 §9.4.7 / §9.4.10: standard SET_CONFIGURATION / SET_INTERFACE require high byte of wValue == 0. */
         fun isValidStandardWValue(wValue: Int): Boolean = (wValue ushr 8) == 0
 
@@ -447,7 +451,7 @@ class UrbSession(
         }
 
         if (rc != 0 && pending.remove(cmd.seqNum, p)) {
-            if (rc == UsbIpConstants.ENODEV || hostManager.findNativeDevice(busId) == null) {
+            if (isFatalDeviceGoneError(rc) || hostManager.findNativeDevice(busId) == null) {
                 Log.w(TAG, "Device $busId disappeared during submit (rc=$rc), closing session")
                 reply(cmd, UsbIpConstants.ENODEV, 0, null)
                 onFatal()
