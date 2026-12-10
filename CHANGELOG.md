@@ -1,5 +1,12 @@
 # CHANGELOG - USBAnywhere Android
 
+## [3.5.4] - 2026-12-10
+
+### Added & Fixed
+- **Visible HID / UVC diagnostics (`ServerTab`, `UsbDeviceDiagnostics`, `#1`)**: Each device shows its USB Host permission state, `VID:PID`, interface class breakdown and readable rootless limitations, with a 1-tap **Copy Diagnostic** button for bug reports.
+- **TCP keepAlive on USB/IP sockets**: Dead Wi-Fi peers are detected and their devices released instead of staying captured.
+- **Android TV / Nvidia Shield USB audio notes**: Documented D-pad permission flow, OTG power reset after deep sleep (use Auto-Share) and UAC2 bandwidth limits.
+
 ## [3.5.3] - 2026-12-08
 
 ### Added & Fixed

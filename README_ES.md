@@ -2,7 +2,7 @@
 
 🌐 **Idioma / Language:** [English](README.md) | **Español**
 
-**v3.5.3** | **Parte del [Ecosistema USBAnywhere](https://github.com/oscarlosu-lab/USBAnywhere)**  
+**v3.5.4** | **Parte del [Ecosistema USBAnywhere](https://github.com/oscarlosu-lab/USBAnywhere)**  
 [🌍 Web Oficial](https://oscarlosu-lab.github.io/USBAnywhere/) | [📦 Releases y APK](https://github.com/oscarlosu-lab/USBAnywhere-Android/releases/latest) | [🔗 USBAnywhere Cliente Windows](https://github.com/oscarlosu-lab/USBAnywhere) | [🖥️ USBAnywhere Servidor Windows](https://github.com/oscarlosu-lab/USBAnywhere-Server) | [💬 Comunidad Reddit](https://www.reddit.com/r/UsbAnywhere/) | [☀️ Guía Sunshine & Moonlight](docs/SUNSHINE_MOONLIGHT_INTEGRATION_ES.md) | [📖 Roadmap Estratégico](ROADMAP.md) | [🔄 Workflow de Ingeniería](WORKFLOW.md)
 
 [![Android CI](https://github.com/oscarlosu-lab/USBAnywhere-Android/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/oscarlosu-lab/USBAnywhere-Android/actions/workflows/ci.yml)
@@ -173,6 +173,12 @@ La interfaz de usuario está desarrollada íntegramente en **Jetpack Compose Mat
 ```
 
 ---
+
+## 🆕 Novedades en v3.5.4
+
+- 🩺 **Diagnóstico HID / UVC visible (`ServerTab`, `UsbDeviceDiagnostics`, `#1`)**: Cada dispositivo muestra el estado del permiso USB Host, `VID:PID`, el desglose de clases de interfaz y las limitaciones sin root en lenguaje claro, con un botón **Copiar diagnóstico** para reportar fallos.
+- 📶 **TCP keepAlive en los sockets USB/IP**: Los clientes Wi-Fi caídos se detectan y sus dispositivos se liberan en lugar de quedarse capturados.
+- 🎧 **Notas de audio USB en Android TV / Nvidia Shield**: Documentado el permiso con D-pad, el reinicio de alimentación OTG tras suspensión profunda (usa Auto-Share) y los límites de ancho de banda UAC2.
 
 ## 🆕 Novedades en v3.5.3
 - ⚡ **Motor Nativo `usbfs` sin Root para Isochronous y `CLEAR_HALT` (`usbfs_bridge.c`, `NativeUsbfsBridge`, `UrbSession`)** - Streaming isócrono real (Audio USB / UVC) y `USBDEVFS_CLEAR_HALT` en Android sin root (4 ABIs + alineación 16 KB), con resiliencia `DisconnectOnDeviceGone` y *fallback* automático en Java.
