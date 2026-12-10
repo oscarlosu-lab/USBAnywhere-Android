@@ -162,7 +162,7 @@ La interfaz de usuario está desarrollada íntegramente en **Jetpack Compose Mat
 ## 🛠️ Compilación y Pruebas
 
 ```powershell
-# 1. Ejecutar las 45 pruebas unitarias
+# 1. Ejecutar las 71 pruebas unitarias
 .\gradlew.bat test
 
 # 2. Generar APK Release minificado y firmado (2.07 MB)
