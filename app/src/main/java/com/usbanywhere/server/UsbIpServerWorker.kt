@@ -33,8 +33,9 @@ class UsbIpServerWorker(
 
     override fun run() {
         try {
-            // Low-latency esports tuning: disable Nagle's algorithm & expand socket buffers
+            // Low-latency esports tuning: disable Nagle's algorithm & enable TCP keepalive
             socket.tcpNoDelay = true
+            socket.keepAlive = true
             socket.receiveBufferSize = 65536
             socket.sendBufferSize = 65536
 
