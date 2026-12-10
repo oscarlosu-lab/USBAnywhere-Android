@@ -1,5 +1,7 @@
 # Security Policy — USBAnywhere Android
 
+🌐 **Language / Idioma:** **English** | [Español](SECURITY_ES.md)
+
 ## Supported Versions
 
 | Version | Supported | Status |
