@@ -20,12 +20,17 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.Stop
 import androidx.compose.material.icons.filled.Usb
 import androidx.compose.material.icons.filled.Warning
+import android.os.Build
+import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.text.AnnotatedString
+import com.usbanywhere.server.UsbDeviceDiagnostics
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -79,7 +84,11 @@ fun ServerTab(viewModel: ServerViewModel) {
     val stats by viewModel.serverStats.collectAsStateWithLifecycle()
     val devices by viewModel.connectedDevices.collectAsStateWithLifecycle()
     val isRefreshing by viewModel.isRefreshing.collectAsStateWithLifecycle()
+    val deviceErrors by viewModel.deviceErrors.collectAsStateWithLifecycle()
+    val lastEnumerationError by viewModel.lastEnumerationError.collectAsStateWithLifecycle()
+    val filteredHubCount by viewModel.filteredHubCount.collectAsStateWithLifecycle()
     val context = LocalContext.current
+    val clipboard = LocalClipboardManager.current
     val videoPermission = remember(context) { UsbHostManager.resolveVideoDevicePermission(context) }
     var pendingBusIdForCamera by remember { mutableStateOf<String?>(null) }
 
@@ -89,8 +98,12 @@ fun ServerTab(viewModel: ServerViewModel) {
         val busId = pendingBusIdForCamera
         pendingBusIdForCamera = null
         Log.i("ServerTab", "Video permission ($videoPermission) granted=$granted for busId=$busId")
-        if (granted && busId != null) {
-            viewModel.requestPermission(busId)
+        if (busId != null) {
+            if (granted) {
+                viewModel.requestPermission(busId)
+            } else {
+                viewModel.recordVideoPermissionDenied(busId, videoPermission)
+            }
         }
     }
 
@@ -155,13 +168,35 @@ fun ServerTab(viewModel: ServerViewModel) {
 
         if (devices.isEmpty()) {
             item {
-                EmptyDevicesCard()
+                EmptyDevicesCard(
+                    lastEnumerationError = lastEnumerationError,
+                    filteredHubCount = filteredHubCount,
+                    onCopyDiagnostic = {
+                        val diag = UsbDeviceDiagnostics.buildEnumerationDiagnostic(
+                            deviceCount = 0,
+                            filteredHubCount = filteredHubCount,
+                            lastEnumError = lastEnumerationError,
+                            sdkInt = Build.VERSION.SDK_INT,
+                            appLabel = "USBAnywhere-Android"
+                        )
+                        clipboard.setText(AnnotatedString(diag))
+                    }
+                )
             }
         } else {
             items(devices, key = { it.busId }) { device ->
+                val isUvc = UsbDeviceDiagnostics.isUvcDevice(device.deviceClass, device.interfaces)
+                val videoPermGranted = if (isUvc) {
+                    ContextCompat.checkSelfPermission(context, videoPermission) == PackageManager.PERMISSION_GRANTED
+                } else {
+                    null
+                }
                 OtgDeviceCard(
                     device = device,
                     hasPermission = device.hasPermission,
+                    videoPermissionGranted = videoPermGranted,
+                    lastError = deviceErrors[device.busId],
+                    onCopyDiagnostic = { text -> clipboard.setText(AnnotatedString(text)) },
                     onRequestPermission = {
                         if (viewModel.requiresCameraPermission(device.busId) &&
                             ContextCompat.checkSelfPermission(context, videoPermission) != PackageManager.PERMISSION_GRANTED
@@ -300,9 +335,20 @@ fun MetricColumn(label: String, value: String) {
 fun OtgDeviceCard(
     device: UsbExportedDevice,
     hasPermission: Boolean,
+    videoPermissionGranted: Boolean?,
+    lastError: String?,
+    onCopyDiagnostic: (String) -> Unit,
     onRequestPermission: () -> Unit,
     onToggleShare: () -> Unit
 ) {
+    val diagReport = remember(device, hasPermission, videoPermissionGranted, lastError) {
+        UsbDeviceDiagnostics.analyze(
+            device = device,
+            hasVideoPermission = videoPermissionGranted,
+            lastError = lastError
+        )
+    }
+    var copiedFeedback by remember(device.busId, diagReport.readableStatus) { mutableStateOf(false) }
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(14.dp),
@@ -406,20 +452,110 @@ fun OtgDeviceCard(
                     Text("Grant Android USB Permission", fontWeight = FontWeight.Bold, fontSize = 12.sp)
                 }
             } else {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(
-                        imageVector = Icons.Default.CheckCircle,
-                        contentDescription = "Permission OK",
-                        tint = NeonGreen,
-                        modifier = Modifier.size(14.dp)
-                    )
-                    Spacer(modifier = Modifier.width(6.dp))
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Icon(
+                            imageVector = Icons.Default.CheckCircle,
+                            contentDescription = "Permission OK",
+                            tint = NeonGreen,
+                            modifier = Modifier.size(14.dp)
+                        )
+                        Spacer(modifier = Modifier.width(6.dp))
+                        Text(
+                            text = "UsbManager.hasPermission: true (No-Root)",
+                            color = NeonGreen,
+                            fontSize = 11.sp,
+                            fontWeight = FontWeight.Medium
+                        )
+                    }
+                    OutlinedButton(
+                        onClick = {
+                            onCopyDiagnostic(
+                                UsbDeviceDiagnostics.buildTechnicalReport(
+                                    report = diagReport,
+                                    sdkInt = Build.VERSION.SDK_INT,
+                                    appLabel = "USBAnywhere-Android"
+                                )
+                            )
+                            copiedFeedback = true
+                        },
+                        contentPadding = PaddingValues(horizontal = 8.dp, vertical = 2.dp),
+                        modifier = Modifier.defaultMinSize(minWidth = 1.dp, minHeight = 26.dp)
+                    ) {
+                        Icon(Icons.Default.ContentCopy, contentDescription = null, modifier = Modifier.size(12.dp), tint = NeonCyan)
+                        Spacer(modifier = Modifier.width(4.dp))
+                        Text(if (copiedFeedback) "Copied ✓" else "Copy Diag", fontSize = 10.sp, color = NeonCyan)
+                    }
+                }
+            }
+
+            if (diagReport.hasIssue || diagReport.isCompositeHidKeyboard || diagReport.isUvcCamera) {
+                Spacer(modifier = Modifier.height(10.dp))
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .background(
+                            if (diagReport.hasIssue) Color(0xFF26181A) else Color(0xFF161B22),
+                            RoundedCornerShape(10.dp)
+                        )
+                        .padding(10.dp),
+                    verticalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
                     Text(
-                        text = "USB Host Access Granted (No-Root)",
-                        color = NeonGreen,
+                        text = "UsbManager.hasPermission=${diagReport.hasUsbPermission} • VID:PID ${diagReport.vidPid}",
+                        color = if (diagReport.hasIssue) AccentWarning else NeonCyan,
+                        fontSize = 11.sp,
+                        fontFamily = FontFamily.Monospace,
+                        fontWeight = FontWeight.SemiBold
+                    )
+                    Text(
+                        text = "Interfaces: ${diagReport.interfaceSummary}",
+                        color = Color.LightGray,
+                        fontSize = 10.sp,
+                        fontFamily = FontFamily.Monospace
+                    )
+                    Text(
+                        text = diagReport.readableStatus,
+                        color = if (diagReport.hasIssue) AccentError else NeonGreen,
                         fontSize = 11.sp,
                         fontWeight = FontWeight.Medium
                     )
+                    diagReport.guidance?.let { guide ->
+                        Text(
+                            text = guide,
+                            color = Color(0xFFD0D7DE),
+                            fontSize = 10.sp
+                        )
+                    }
+                    if (!hasPermission) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.End
+                        ) {
+                            OutlinedButton(
+                                onClick = {
+                                    onCopyDiagnostic(
+                                        UsbDeviceDiagnostics.buildTechnicalReport(
+                                            report = diagReport,
+                                            sdkInt = Build.VERSION.SDK_INT,
+                                            appLabel = "USBAnywhere-Android"
+                                        )
+                                    )
+                                    copiedFeedback = true
+                                },
+                                contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
+                                modifier = Modifier.defaultMinSize(minWidth = 1.dp, minHeight = 28.dp)
+                            ) {
+                                Icon(Icons.Default.ContentCopy, contentDescription = null, modifier = Modifier.size(13.dp), tint = NeonCyan)
+                                Spacer(modifier = Modifier.width(5.dp))
+                                Text(if (copiedFeedback) "Copied ✓" else "Copy Diagnostic", fontSize = 11.sp, color = NeonCyan)
+                            }
+                        }
+                    }
                 }
             }
         }
@@ -447,7 +583,12 @@ fun BadgeText(text: String, color: Color) {
 }
 
 @Composable
-fun EmptyDevicesCard() {
+fun EmptyDevicesCard(
+    lastEnumerationError: String? = null,
+    filteredHubCount: Int = 0,
+    onCopyDiagnostic: () -> Unit = {}
+) {
+    var copiedEmptyDiag by remember(lastEnumerationError, filteredHubCount) { mutableStateOf(false) }
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(14.dp),
@@ -480,6 +621,28 @@ fun EmptyDevicesCard() {
                 fontSize = 12.sp,
                 textAlign = androidx.compose.ui.text.style.TextAlign.Center
             )
+            if (!lastEnumerationError.isNullOrBlank() || filteredHubCount > 0) {
+                Spacer(modifier = Modifier.height(12.dp))
+                Text(
+                    text = lastEnumerationError
+                        ?: "Detected $filteredHubCount USB hub(s) only; downstream peripherals did not enumerate.",
+                    color = AccentWarning,
+                    fontSize = 11.sp,
+                    textAlign = androidx.compose.ui.text.style.TextAlign.Center
+                )
+                Spacer(modifier = Modifier.height(8.dp))
+                OutlinedButton(
+                    onClick = {
+                        onCopyDiagnostic()
+                        copiedEmptyDiag = true
+                    },
+                    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp)
+                ) {
+                    Icon(Icons.Default.ContentCopy, contentDescription = null, modifier = Modifier.size(14.dp), tint = NeonCyan)
+                    Spacer(modifier = Modifier.width(6.dp))
+                    Text(if (copiedEmptyDiag) "Copied ✓" else "Copy Diagnostic", fontSize = 11.sp, color = NeonCyan)
+                }
+            }
         }
     }
 }

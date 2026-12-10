@@ -214,7 +214,9 @@ app/src/main/
 ---
 
 ## 🆕 What's New in v3.5.3
+- 🩺 **Visible HID / UVC Permission & Enumeration Diagnostics (`ServerTab`, `UsbDeviceDiagnostics`)** - Displays explicit `UsbManager.hasPermission`, `VID:PID`, interface class/subclass/protocol breakdown, readable rootless errors for composite HID keyboards & UVC cameras, and a 1-tap **Copy Diagnostic** button (sanitized, zero personal data or local paths).
 - ⚡ **Rootless Native `usbfs` Isochronous & `CLEAR_HALT` Engine (`usbfs_bridge.c`, `NativeUsbfsBridge`, `UrbSession`)** - Real Isochronous USB Audio / UVC streaming and kernel `USBDEVFS_CLEAR_HALT` on Android without root (4 ABIs + 16 KB page alignment), with `DisconnectOnDeviceGone` resilience and automatic Java fallback.
+- 🎧 **Android TV / Nvidia Shield USB Audio Troubleshooting**: Grant USB Host permission in the TV dialog; after deep sleep/suspend Android TV may reset OTG power (enable Auto-Share or wake/replug), and high-bandwidth UAC2 headsets remain subject to rootless OS audio-HAL / `usbfs` limits.
 - 🧠 **Remembered USB Devices & Hub Filtering (`SharedDeviceHistory`, `UsbHostManager`, `SettingsTab`)** - Persists `VID:PID:serial` share preferences across reconnects, filters pure USB hubs, and adds `singleTask` + `configChanges` Activity stability.
 - 🛡️ **Protocol & Concurrency Hardening (`UrbSession`, `UsbIpServerWorker`)** - Atomic duplicate `seqNum` rejection, strict ISO packet-count framing validation, and `wValue` checks on standard control transfers.
 

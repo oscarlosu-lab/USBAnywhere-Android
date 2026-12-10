@@ -19,6 +19,9 @@ class ServerViewModel(application: Application) : AndroidViewModel(application) 
     private val hostManager: UsbHostManager = UsbHostManager.get(application)
 
     val connectedDevices: StateFlow<List<UsbExportedDevice>> = hostManager.connectedDevices
+    val deviceErrors: StateFlow<Map<String, String>> = hostManager.deviceErrorsFlow
+    val lastEnumerationError: StateFlow<String?> = hostManager.lastEnumerationError
+    val filteredHubCount: StateFlow<Int> = hostManager.filteredHubCount
 
     private val _isRefreshing = MutableStateFlow(false)
     val isRefreshing: StateFlow<Boolean> = _isRefreshing.asStateFlow()
@@ -46,6 +49,10 @@ class ServerViewModel(application: Application) : AndroidViewModel(application) 
 
     fun requestPermission(busId: String) {
         hostManager.requestPermission(busId)
+    }
+
+    fun recordVideoPermissionDenied(busId: String, permissionName: String) {
+        hostManager.recordVideoPermissionDenied(busId, permissionName)
     }
 
     fun requiresCameraPermission(busId: String): Boolean {
