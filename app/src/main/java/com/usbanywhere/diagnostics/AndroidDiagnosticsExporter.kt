@@ -96,7 +96,7 @@ object AndroidDiagnosticsExporter {
     fun captureOwnLogcat(maxLines: Int = 400): List<String> {
         return try {
             val pid = Process.myPid()
-            val proc = ProcessBuilder("logcat", "-d", "-t", maxLines.toString(), "--pid=$pid")
+            val proc = ProcessBuilder("/system/bin/logcat", "-d", "-t", maxLines.toString(), "--pid=$pid")
                 .redirectErrorStream(true)
                 .start()
             val lines = proc.inputStream.bufferedReader(Charsets.UTF_8).use { reader ->
