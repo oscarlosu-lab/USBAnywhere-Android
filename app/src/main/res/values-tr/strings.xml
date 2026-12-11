@@ -1,0 +1,194 @@
+<resources>
+
+    <!-- Navigation -->
+    <string name="nav_server">Sunucu</string>
+    <string name="nav_client">İstemci</string>
+    <string name="nav_gamepad">Gamepad</string>
+    <string name="nav_settings">Ayarlar</string>
+    <string name="nav_polling_ready">8000 Hz HAZIR</string>
+
+    <!-- Common -->
+    <string name="common_cancel">İptal</string>
+    <string name="common_bus_badge">BUS %1$s</string>
+    <string name="common_category_all">Tümü</string>
+    <string name="common_category_controller">Kontrolcü</string>
+    <string name="common_category_steering_wheel">Direksiyon</string>
+    <string name="common_category_mouse">Fare</string>
+    <string name="common_category_keyboard">Klavye</string>
+    <string name="common_category_camera">Kamera</string>
+    <string name="common_category_printer_3d">3D Yazıcı</string>
+    <string name="common_category_audio">Ses</string>
+    <string name="common_category_storage">Depolama</string>
+    <string name="common_copied">Kopyalandı ✓</string>
+    <string name="common_refresh">Yenile</string>
+
+    <!-- Server tab -->
+    <string name="server_local_devices">YEREL OTG CİHAZLARI (%1$d)</string>
+    <string name="server_status_active">SUNUCU AKTİF</string>
+    <string name="server_status_stopped">SUNUCU DURDURULDU</string>
+    <string name="server_ready_to_share">OTG cihazları paylaşmaya hazır</string>
+    <string name="server_stop">DURDUR</string>
+    <string name="server_start">BAŞLAT</string>
+    <string name="server_metric_clients">İSTEMCİLER</string>
+    <string name="server_metric_polling">YOKLAMA</string>
+    <string name="server_metric_packets">PAKETLER</string>
+    <string name="server_policy_local">Politika: Yerel</string>
+    <string name="server_policy_stream_only">Politika: Yalnızca Akış</string>
+    <string name="server_policy_always_pc">Politika: Her Zaman PC</string>
+    <string name="server_streaming">YAYIN</string>
+    <string name="server_grant_permission">Android USB İzni Ver</string>
+    <string name="server_permission_ok">İzin Tamam</string>
+    <string name="server_copy_diag_short">Tanı Kopyala</string>
+    <string name="server_copy_diagnostic">Tanıyı Kopyala</string>
+    <string name="server_interfaces">Arayüzler: %1$s</string>
+    <string name="server_no_devices_title">USB OTG Cihazları Algılanmadı</string>
+    <string name="server_no_devices_body">OTG adaptörü veya USB-C hub kullanarak bir denetleyici, fare veya USB cihazı takın.</string>
+    <string name="server_hubs_only">Yalnızca %1$d USB hub algılandı; alt cihazlar listelenmedi.</string>
+
+    <!-- Client tab -->
+    <string name="client_status_scanning">Yerel alt ağ taranıyor (mDNS Zeroconf + UDP 3241)...</string>
+    <string name="client_status_scan_complete">Tarama tamamlandı. %1$d sunucu bulundu.</string>
+    <string name="client_status_querying">%1$s:%2$d sorgulanıyor...</string>
+    <string name="client_status_connected">%1$s sunucusuna bağlandı! %2$d cihaz bulundu.</string>
+    <string name="client_status_no_devices">%1$s üzerinde dışa aktarılan cihaz bulunamadı.</string>
+    <string name="client_status_attaching">Uzak cihaz %1$s bağlanıyor...</string>
+    <string name="client_status_attached">%1$s (%2$s) bağlandı!</string>
+    <string name="client_status_attach_failed">Uzak cihaz %1$s bağlanamadı.</string>
+    <string name="client_status_reconnecting">Bağlantı koptu. %1$s sunucusuna yeniden bağlanılıyor (Deneme %2$d/%3$d)...</string>
+    <string name="client_status_reconnected">%1$s sunucusuna yeniden bağlandı!</string>
+    <string name="client_status_reconnect_failed">%2$d denemeden sonra %1$s sunucusuna yeniden bağlanılamadı.</string>
+    <string name="client_status_detached">Cihaz bağlantısı kesildi.</string>
+    <string name="client_connect_header">UZAK ANA BİLGİSAYARA BAĞLAN</string>
+    <string name="client_ip_placeholder">örn. 192.168.1.100</string>
+    <string name="client_connect">Bağlan</string>
+    <string name="client_scanning">Taranıyor (mDNS + UDP)...</string>
+    <string name="client_auto_scan">Yerel Ağı Otomatik Tara (mDNS + UDP 3241)</string>
+    <string name="client_discovered_servers">BULUNAN SUNUCULAR (%1$d)</string>
+    <string name="client_exported_devices_on">%1$s ÜZERİNDEKİ DIŞA AKTARILAN USB CİHAZLARI</string>
+    <string name="client_devices_available">%1$d kullanılabilir</string>
+    <string name="client_category_chip">%1$s %2$s (%3$d)</string>
+    <string name="client_reconnecting_banner">YENİDEN BAĞLANIYOR (DENEME %1$d/%2$d)...</string>
+    <string name="client_active_tunnel">AKTİF USB TÜNEL</string>
+    <string name="client_host_remote">Uzak</string>
+    <string name="client_host_restoring">Ana bilgisayar: %1$s • Wi-Fi bağlantısı geri yükleniyor...</string>
+    <string name="client_host_details">Ana bilgisayar: %1$s • Veri yolu %2$s • %3$s</string>
+    <string name="client_detach">Ayır</string>
+    <string name="client_server_selected">Seçili</string>
+    <string name="client_server_inspect">İncele</string>
+    <string name="client_attached">Bağlı</string>
+    <string name="client_attach">Bağla</string>
+    <string name="client_instructions_title">Uzak USB Sunucusuna Bağlan</string>
+    <string name="client_instructions_body">Aynı ağdaki PC veya Linux ana bilgisayarınızda USBAnywhere\'i başlatın, ardından paylaşılan USB çevre birimlerini görüntülemek ve bağlamak için \'Otomatik Tara\'ya dokunun veya IP adresini girin.</string>
+
+    <!-- Gamepad tab -->
+    <string name="gamepad_stop">Durdur</string>
+    <string name="gamepad_reset">Sıfırla</string>
+    <string name="gamepad_live_polling_rate">CANLI YOKLAMA HIZI</string>
+    <string name="gamepad_stat_average">ORTALAMA</string>
+    <string name="gamepad_stat_peak_max">EN YÜKSEK</string>
+    <string name="gamepad_stat_jitter">GECİKME SAPMASI</string>
+    <string name="gamepad_stat_reports">RAPORLAR</string>
+    <string name="gamepad_visual_tester">GÖRSEL GİRDİ TESTİ</string>
+    <string name="gamepad_left_stick">SOL ÇUBUK</string>
+    <string name="gamepad_right_stick">SAĞ ÇUBUK</string>
+    <string name="gamepad_active_profile">AKTİF ESPOR PROFİLİ</string>
+    <string name="gamepad_hardware_tuned">DONANIM AYARLI</string>
+    <string name="gamepad_sunshine_title">SUNSHINE &amp; MOONLIGHT SİNERJİSİ</string>
+    <string name="gamepad_quick_toggle">Hızlı Değiştir (Guide + Select basılı tut)</string>
+    <string name="gamepad_webhook_label">SUNSHINE WEBHOOK KANCASI:</string>
+    <string name="gamepad_switch_to_pc">PC Yayınuna Geç</string>
+    <string name="gamepad_switch_to_tv">TV Gezinmesine Geç</string>
+    <string name="gamepad_multiplayer_title">ÇOK OYUNCULU MERKEZ (P1 - P4)</string>
+    <string name="gamepad_multiplayer_subtitle">Deterministik Oyuncu Slotları • Sıfır Yeniden Bağlantı Karışıklığı</string>
+    <string name="gamepad_slot_empty">Boş</string>
+    <string name="gamepad_latency">GECİKME: %1$.2f ms</string>
+
+    <!-- Settings tab -->
+    <string name="settings_update_verification_failed">Doğrulama başarısız</string>
+    <string name="settings_diag_exporting">Tanılama paketi dışa aktarılıyor...</string>
+    <string name="settings_diag_ready">Tanılama hazır: %1$s</string>
+    <string name="settings_diag_error">Tanılama dışa aktarma hatası: %1$s</string>
+    <string name="settings_section_esports">ESPOR &amp; DÜŞÜK GECİKME AYARI</string>
+    <string name="settings_esports_title">Esports 8000 Hz / Ultra Düşük Gecikme</string>
+    <string name="settings_esports_subtitle">TCP_NODELAY, 64KB Halka Tamponlar &amp; Doğrudan URB gönderimi (1ms OS zamanlayıcı gruplamasını atlar)</string>
+    <string name="settings_wakelock_title">WakeLock &amp; Yüksek Performanslı Wi-Fi</string>
+    <string name="settings_wakelock_subtitle">Oyun sırasında OS Wi-Fi uyku kısıtlamasını ve arka plan CPU saat düşüşlerini önler</string>
+    <string name="settings_oled_title">OLED Karartma Modu (Ekran Yanığı Önleme)</string>
+    <string name="settings_oled_subtitle">Uzun başsız oturumlar için USB/IP sunucusunu uyanık tutarken ekran parlaklığını azaltır</string>
+    <string name="settings_section_startup">BAŞLANGIÇ &amp; SİSTEM ENTEGRASYONU (İSTEĞE BAĞLI &amp; MÜDAHALESİZ)</string>
+    <string name="settings_zero_intrusion_title">Sıfır Müdahale Politikası</string>
+    <string name="settings_zero_intrusion_body">Tüm otomatik başlatma kancaları varsayılan olarak kesinlikle devre dışıdır. USBAnywhere arka planda sessizce çalışmaz, önyüklemede uyanmaz ve açıkça izin vermedikçe OS açılır pencerelerini tetiklemez.</string>
+    <string name="settings_autostart_boot_title">Cihaz Önyüklendiğinde Otomatik Başlat</string>
+    <string name="settings_autostart_boot_subtitle">Önyüklemede USB/IP sunucu hizmetini arka planda sessizce başlatır (başsız Shield/TV kutuları için ideal)</string>
+    <string name="settings_autostart_usb_title">USB Takıldığında Otomatik Başlat</string>
+    <string name="settings_autostart_usb_subtitle">OTG cihazı USB-C portuna bağlandığında sunucuyu otomatik başlatır</string>
+    <string name="settings_kiosk_title">Kiosk Modu / Adanmış Cihaz</string>
+    <string name="settings_kiosk_subtitle">Adanmış 7/24 oyun kurulumları için gezinmeyi optimize eder ve yanlışlıkla UI çıkışlarını önler</string>
+    <string name="settings_section_ux">KULLANICI DENEYİMİ &amp; GERİ BİLDİRİM</string>
+    <string name="settings_toasts_title">Mod Geçiş HUD Bildirimleri</string>
+    <string name="settings_toasts_subtitle">PC akışı ile yerel TV kontrolü arasında geçiş yaparken müdahale etmeyen Android uyarıları gösterir</string>
+    <string name="settings_haptics_title">Dokunsal Geri Bildirim &amp; Titreşim</string>
+    <string name="settings_haptics_subtitle">Donanım testi ve bağlantı olayları sırasında kontrolcü titreşim motorlarını tetikler</string>
+    <string name="settings_section_network">AĞ PORTLARI &amp; HİZMETLER</string>
+    <string name="settings_usbip_port_title">USB/IP Sunucu Arka Plan Hizmeti Portu</string>
+    <string name="settings_usbip_port_subtitle">İstemci URB aracılığı için RFC standardı USB/IP dinleme soketi</string>
+    <string name="settings_sunshine_port_title">Sunshine Devir Webhook Portu</string>
+    <string name="settings_sunshine_port_subtitle">Moonlight/Sunshine yayınını otomatik devretmek için yerel gömülü HTTP hizmeti</string>
+    <string name="settings_bind_ip_label">BAĞLANILACAK ARAYÜZ IP\'Sİ (BOŞ = TÜMÜ)</string>
+    <string name="settings_bind_ip_placeholder">0.0.0.0 (tüm arayüzler)</string>
+    <string name="settings_save">Kaydet</string>
+    <string name="settings_section_updates">UYGULAMA GÜNCELLEMELERİ (GITHUB RELEASES + SHA-256)</string>
+    <string name="settings_update_check">Güncellemeleri Denetle</string>
+    <string name="settings_update_checking">GitHub Releases denetleniyor...</string>
+    <string name="settings_update_download_install">İndir ve Kur</string>
+    <string name="settings_section_architecture">SİSTEM MİMARİSİ</string>
+    <string name="settings_root_detected">Root Yetkisi Algılandı</string>
+    <string name="settings_root_userspace">Standart Kullanıcı Alanı (Root Gerekmez)</string>
+    <string name="settings_root_detected_body">Çekirdek /dev/vhci_hcd sürücüsüne tam erişim etkin. Yerel sistem düzeyinde USB bağlama kullanılabilir.</string>
+    <string name="settings_root_userspace_body">Android android.hardware.usb.UsbManager Host API üzerinden çalışır. OTG cihazlarını dışa aktarma ve yayınlama %100 root izni olmadan çalışır.</string>
+    <string name="settings_usbfs_active">Yerel usbfs ISO / CLEAR_HALT: Etkin</string>
+    <string name="settings_usbfs_fallback">Yerel usbfs ISO / CLEAR_HALT: Java UsbRequest Yedeği</string>
+    <string name="settings_section_remembered">HATIRLANAN USB CİHAZLARI</string>
+    <string name="settings_clear_all">Tümünü Temizle</string>
+    <string name="settings_remembered_empty">Henüz hatırlanan USB cihazı yok. Bir cihazda Paylaş\'ı açmak, otomatik paylaşım tercihini yeniden bağlanmalarda korur.</string>
+    <string name="settings_auto_share">Otomatik Paylaş</string>
+    <string name="settings_blocked">Engellendi</string>
+    <string name="settings_forget_device">Cihazı unut</string>
+    <string name="settings_section_log">CANLI TANILAMA GÜNLÜĞÜ</string>
+    <string name="settings_export_diagnostics">Tanılamayı Dışa Aktar</string>
+    <string name="settings_export">Dışa Aktar</string>
+    <string name="settings_copy_diagnostics">Tanılamayı Kopyala</string>
+    <string name="settings_clear">Temizle</string>
+    <string name="settings_footer_tagline">Ücretsiz VirtualHere Alternatifi • Yüksek Hızlı USB/IP Motoru</string>
+    <string name="settings_reset_port">Portu sıfırla</string>
+    <string name="settings_wan_title">WAN MESH VE SIFIR YAPILANDIRMALI TAILSCALE</string>
+    <string name="settings_wan_body">Port yönlendirme olmadan Tailscale (100.x.y.z) veya WireGuard üzerinden evin dışından uzaktan oyna.</string>
+    <string name="settings_wan_hide_qr">QR Kodunu Gizle</string>
+    <string name="settings_wan_show_qr">QR Kodunu Göster</string>
+    <string name="settings_wan_new_code">Yeni 6 Haneli Kod</string>
+    <string name="settings_audio_title">UAC2 USB SES VE MİKROFON KÖPRÜSÜ</string>
+    <string name="settings_audio_enabled_desc">48 kHz • 16-bit PCM Stereo / Sesli Sohbet</string>
+    <string name="settings_audio_disabled">Ses Köprüsü Devre Dışı</string>
+    <string name="settings_audio_jitter_label">JITTER ARABELLEĞİ GECİKME HEDEFİ:</string>
+    <string name="settings_update_up_to_date">Güncel (v%1$s) — Yeniden Denetle</string>
+    <string name="settings_update_error_retry">Hata: %1$s — Yeniden Dene</string>
+    <string name="settings_update_available">v%1$s mevcut</string>
+    <string name="settings_update_downloading">İndiriliyor ve SHA-256 doğrulanıyor: %%%1$d</string>
+    <string name="settings_update_ready">v%1$s doğrulandı — yükleyici başlatıldı.</string>
+    <string name="settings_serial_suffix"> • SN: %1$s</string>
+    <string name="settings_footer_version">USBAnywhere Android v%1$s • Açık Kaynak</string>
+    <string name="settings_wan_pairing_code">EŞLEŞTİRME KODU: %1$s  •  UA2 BELİRTECİ:</string>
+
+    <!-- Notifications -->
+    <string name="notif_channel_name">USBAnywhere USB/IP Sunucusu</string>
+    <string name="notif_channel_description">Yerel USB OTG cihazlarını dışa aktarmak için arka plan USB/IP sunucusu</string>
+    <string name="notif_server_active_title">USBAnywhere Sunucusu Etkin</string>
+    <string name="notif_server_active_text">%1$d portunda dinleniyor (OTG USB/IP)</string>
+
+    <!-- Language -->
+    <string name="language_title">Dil</string>
+    <string name="language_using_system">Sistem dili kullanılıyor (%1$s)</string>
+    <string name="language_using_english">İngilizce kullanılıyor</string>
+    <string name="language_switch_to_english">İngilizceye geç</string>
+    <string name="language_switch_to_system">Sistem diline geç</string>
+</resources>

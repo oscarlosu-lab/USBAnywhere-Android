@@ -1,0 +1,194 @@
+<resources>
+
+    <!-- Navigation -->
+    <string name="nav_server">Server</string>
+    <string name="nav_client">Klien</string>
+    <string name="nav_gamepad">Gamepad</string>
+    <string name="nav_settings">Pengaturan</string>
+    <string name="nav_polling_ready">8000 Hz SIAP</string>
+
+    <!-- Common -->
+    <string name="common_cancel">Batal</string>
+    <string name="common_bus_badge">BUS %1$s</string>
+    <string name="common_category_all">Semua</string>
+    <string name="common_category_controller">Kontroler</string>
+    <string name="common_category_steering_wheel">Roda Kemudi</string>
+    <string name="common_category_mouse">Mouse</string>
+    <string name="common_category_keyboard">Keyboard</string>
+    <string name="common_category_camera">Kamera</string>
+    <string name="common_category_printer_3d">Printer 3D</string>
+    <string name="common_category_audio">Audio</string>
+    <string name="common_category_storage">Penyimpanan</string>
+    <string name="common_copied">Disalin ✓</string>
+    <string name="common_refresh">Segarkan</string>
+
+    <!-- Server tab -->
+    <string name="server_local_devices">PERANGKAT OTG LOKAL (%1$d)</string>
+    <string name="server_status_active">SERVER AKTIF</string>
+    <string name="server_status_stopped">SERVER BERHENTI</string>
+    <string name="server_ready_to_share">Siap membagikan perangkat OTG</string>
+    <string name="server_stop">BERHENTI</string>
+    <string name="server_start">MULAI</string>
+    <string name="server_metric_clients">KLIEN</string>
+    <string name="server_metric_polling">POLLING</string>
+    <string name="server_metric_packets">PAKET</string>
+    <string name="server_policy_local">Kebijakan: Lokal</string>
+    <string name="server_policy_stream_only">Kebijakan: Hanya Stream</string>
+    <string name="server_policy_always_pc">Kebijakan: Selalu PC</string>
+    <string name="server_streaming">STREAMING</string>
+    <string name="server_grant_permission">Berikan Izin USB Android</string>
+    <string name="server_permission_ok">Izin OK</string>
+    <string name="server_copy_diag_short">Salin Diag</string>
+    <string name="server_copy_diagnostic">Salin Diagnostik</string>
+    <string name="server_interfaces">Antarmuka: %1$s</string>
+    <string name="server_no_devices_title">Tidak Ada Perangkat USB OTG Terdeteksi</string>
+    <string name="server_no_devices_body">Colokkan pengontrol, mouse, atau perangkat USB menggunakan adaptor OTG atau hub USB-C.</string>
+    <string name="server_hubs_only">Hanya terdeteksi %1$d hub USB; perangkat downstream tidak terenumerasi.</string>
+
+    <!-- Client tab -->
+    <string name="client_status_scanning">Memindai subnet lokal (mDNS Zeroconf + UDP 3241)...</string>
+    <string name="client_status_scan_complete">Pemindaian selesai. Ditemukan %1$d server.</string>
+    <string name="client_status_querying">Meminta %1$s:%2$d...</string>
+    <string name="client_status_connected">Terhubung ke %1$s! Ditemukan %2$d perangkat.</string>
+    <string name="client_status_no_devices">Tidak ada perangkat yang diekspor di %1$s.</string>
+    <string name="client_status_attaching">Menyambungkan perangkat jarak jauh %1$s...</string>
+    <string name="client_status_attached">Tersambung %1$s (%2$s)!</string>
+    <string name="client_status_attach_failed">Gagal menyambungkan perangkat jarak jauh %1$s.</string>
+    <string name="client_status_reconnecting">Koneksi terputus. Menyambung ulang ke %1$s (Percobaan %2$d/%3$d)...</string>
+    <string name="client_status_reconnected">Berhasil menyambung ulang ke %1$s!</string>
+    <string name="client_status_reconnect_failed">Tidak dapat menyambung ulang ke %1$s setelah %2$d percobaan.</string>
+    <string name="client_status_detached">Perangkat dilepas.</string>
+    <string name="client_connect_header">HUBUNGKAN KE HOST JARAK JAUH</string>
+    <string name="client_ip_placeholder">mis. 192.168.1.100</string>
+    <string name="client_connect">Hubungkan</string>
+    <string name="client_scanning">Memindai (mDNS + UDP)...</string>
+    <string name="client_auto_scan">Pindai Otomatis Jaringan Lokal (mDNS + UDP 3241)</string>
+    <string name="client_discovered_servers">SERVER DITEMUKAN (%1$d)</string>
+    <string name="client_exported_devices_on">PERANGKAT USB YANG DIEKSPOR DI %1$s</string>
+    <string name="client_devices_available">%1$d tersedia</string>
+    <string name="client_category_chip">%1$s %2$s (%3$d)</string>
+    <string name="client_reconnecting_banner">MENYAMBUNG ULANG (PERCOBAAN %1$d/%2$d)...</string>
+    <string name="client_active_tunnel">TEROWONGAN USB AKTIF</string>
+    <string name="client_host_remote">Jarak Jauh</string>
+    <string name="client_host_restoring">Host: %1$s • Memulihkan koneksi Wi-Fi...</string>
+    <string name="client_host_details">Host: %1$s • Bus %2$s • %3$s</string>
+    <string name="client_detach">Lepas</string>
+    <string name="client_server_selected">Dipilih</string>
+    <string name="client_server_inspect">Periksa</string>
+    <string name="client_attached">Terpasang</string>
+    <string name="client_attach">Pasang</string>
+    <string name="client_instructions_title">Hubungkan ke Server USB Jarak Jauh</string>
+    <string name="client_instructions_body">Jalankan USBAnywhere di PC atau host Linux pada jaringan yang sama, lalu ketuk \'Auto-Scan\' atau masukkan alamat IP-nya untuk melihat dan memasang perangkat USB bersama.</string>
+
+    <!-- Gamepad tab -->
+    <string name="gamepad_stop">Berhenti</string>
+    <string name="gamepad_reset">Atur Ulang</string>
+    <string name="gamepad_live_polling_rate">LAJU POLLING LANGSUNG</string>
+    <string name="gamepad_stat_average">RATA-RATA</string>
+    <string name="gamepad_stat_peak_max">PUNCAK MAKS</string>
+    <string name="gamepad_stat_jitter">JITTER</string>
+    <string name="gamepad_stat_reports">LAPORAN</string>
+    <string name="gamepad_visual_tester">PENGUJI INPUT VISUAL</string>
+    <string name="gamepad_left_stick">STIK KIRI</string>
+    <string name="gamepad_right_stick">STIK KANAN</string>
+    <string name="gamepad_active_profile">PROFIL ESPORTS AKTIF</string>
+    <string name="gamepad_hardware_tuned">HARDWARE DISESUAIKAN</string>
+    <string name="gamepad_sunshine_title">SINERGI SUNSHINE &amp; MOONLIGHT</string>
+    <string name="gamepad_quick_toggle">Alih Cepat (Tahan Guide + Select)</string>
+    <string name="gamepad_webhook_label">KAIT WEBHOOK SUNSHINE:</string>
+    <string name="gamepad_switch_to_pc">Beralih ke Streaming PC</string>
+    <string name="gamepad_switch_to_tv">Beralih ke Navigasi TV</string>
+    <string name="gamepad_multiplayer_title">HUB MULTIPLAYER (P1 - P4)</string>
+    <string name="gamepad_multiplayer_subtitle">Slot Pemain Deterministik • Tanpa Kekacauan Rekoneksi</string>
+    <string name="gamepad_slot_empty">Kosong</string>
+    <string name="gamepad_latency">LATENSI: %1$.2f ms</string>
+
+    <!-- Settings tab -->
+    <string name="settings_update_verification_failed">Verifikasi gagal</string>
+    <string name="settings_diag_exporting">Mengekspor bundel diagnostik...</string>
+    <string name="settings_diag_ready">Diagnostik siap: %1$s</string>
+    <string name="settings_diag_error">Kesalahan ekspor diagnostik: %1$s</string>
+    <string name="settings_section_esports">ESPORTS &amp; PENYETELAN LATENSI RENDAH</string>
+    <string name="settings_esports_title">Esports 8000 Hz / Latensi Ultra Rendah</string>
+    <string name="settings_esports_subtitle">TCP_NODELAY, Buffer Ring 64KB &amp; Pengiriman URB Langsung (melewati pengelompokan timer OS 1ms)</string>
+    <string name="settings_wakelock_title">WakeLock &amp; Wi-Fi Performa Tinggi</string>
+    <string name="settings_wakelock_subtitle">Mencegah pembatasan tidur Wi-Fi OS dan penurunan clock CPU latar belakang saat bermain</string>
+    <string name="settings_oled_title">Mode Redup OLED (Perlindungan Burn-in)</string>
+    <string name="settings_oled_subtitle">Meredupkan kecerahan layar sambil menjaga server USB/IP tetap aktif untuk sesi headless panjang</string>
+    <string name="settings_section_startup">STARTUP &amp; INTEGRASI SISTEM (OPSIONAL &amp; NON-INTRUSIF)</string>
+    <string name="settings_zero_intrusion_title">Kebijakan Tanpa Intrusi</string>
+    <string name="settings_zero_intrusion_body">Semua hook auto-start dinonaktifkan secara bawaan. USBAnywhere tidak pernah berjalan diam-diam di latar belakang, tidak pernah bangun saat boot, dan tidak pernah memicu popup OS kecuali Anda memilih ikut serta.</string>
+    <string name="settings_autostart_boot_title">Auto-Start saat Perangkat Boot</string>
+    <string name="settings_autostart_boot_subtitle">Memulai layanan server USB/IP diam-diam di latar belakang saat boot (ideal untuk box Shield/TV headless)</string>
+    <string name="settings_autostart_usb_title">Auto-Start saat USB Dicolok</string>
+    <string name="settings_autostart_usb_subtitle">Memulai server otomatis setiap kali perangkat OTG terhubung ke port USB-C</string>
+    <string name="settings_kiosk_title">Mode Kiosk / Perangkat Khusus</string>
+    <string name="settings_kiosk_subtitle">Mengoptimalkan navigasi dan mencegah keluar UI tidak sengaja untuk setup gaming 24/7 khusus</string>
+    <string name="settings_section_ux">PENGALAMAN PENGGUNA &amp; UMPAN BALIK</string>
+    <string name="settings_toasts_title">Toast HUD Transisi Mode</string>
+    <string name="settings_toasts_subtitle">Menampilkan peringatan Android non-intrusif saat beralih antara streaming PC dan kontrol TV lokal</string>
+    <string name="settings_haptics_title">Umpan Balik Haptik &amp; Getar</string>
+    <string name="settings_haptics_subtitle">Memicu motor getar pengontrol saat pengujian perangkat keras dan peristiwa koneksi</string>
+    <string name="settings_section_network">PORT JARINGAN &amp; LAYANAN</string>
+    <string name="settings_usbip_port_title">Port Daemon Server USB/IP</string>
+    <string name="settings_usbip_port_subtitle">Soket pendengar USB/IP standar RFC untuk mediasi URB klien</string>
+    <string name="settings_sunshine_port_title">Port Webhook Penyerahan Sunshine</string>
+    <string name="settings_sunshine_port_subtitle">Daemon HTTP tertanam lokal untuk penyerahan otomatis stream Moonlight/Sunshine</string>
+    <string name="settings_bind_ip_label">IP ANTARMUKA BIND (KOSONG = SEMUA)</string>
+    <string name="settings_bind_ip_placeholder">0.0.0.0 (semua antarmuka)</string>
+    <string name="settings_save">Simpan</string>
+    <string name="settings_section_updates">PEMBAHARUAN APLIKASI (RILIS GITHUB + SHA-256)</string>
+    <string name="settings_update_check">Periksa Pembaruan</string>
+    <string name="settings_update_checking">Memeriksa Rilis GitHub...</string>
+    <string name="settings_update_download_install">Unduh &amp; Pasang</string>
+    <string name="settings_section_architecture">ARSITEKTUR SISTEM</string>
+    <string name="settings_root_detected">Hak Akses Root Terdeteksi</string>
+    <string name="settings_root_userspace">Ruang Pengguna Standar (Tanpa Root)</string>
+    <string name="settings_root_detected_body">Akses penuh ke driver kernel /dev/vhci_hcd diaktifkan. Lampiran USB tingkat sistem native tersedia.</string>
+    <string name="settings_root_userspace_body">Beroperasi melalui Android android.hardware.usb.UsbManager Host API. Mengekspor dan streaming perangkat OTG berjalan 100% tanpa izin root.</string>
+    <string name="settings_usbfs_active">Native usbfs ISO / CLEAR_HALT: Aktif</string>
+    <string name="settings_usbfs_fallback">Native usbfs ISO / CLEAR_HALT: Cadangan Java UsbRequest</string>
+    <string name="settings_section_remembered">PERANGKAT USB YANG DIINGAT</string>
+    <string name="settings_clear_all">Hapus Semua</string>
+    <string name="settings_remembered_empty">Belum ada perangkat USB yang diingat. Mengaktifkan Bagikan pada perangkat menyimpan preferensi auto-share lintas sambungan ulang.</string>
+    <string name="settings_auto_share">Bagikan Otomatis</string>
+    <string name="settings_blocked">Diblokir</string>
+    <string name="settings_forget_device">Lupakan perangkat</string>
+    <string name="settings_section_log">LOG DIAGNOSTIK LANGSUNG</string>
+    <string name="settings_export_diagnostics">Ekspor Diagnostik</string>
+    <string name="settings_export">Ekspor</string>
+    <string name="settings_copy_diagnostics">Salin Diagnostik</string>
+    <string name="settings_clear">Hapus</string>
+    <string name="settings_footer_tagline">Alternatif VirtualHere Gratis • Mesin USB/IP Kecepatan Tinggi</string>
+    <string name="settings_reset_port">Atur ulang port</string>
+    <string name="settings_wan_title">WAN MESH &amp; TAILSCALE ZERO-CONFIG</string>
+    <string name="settings_wan_body">Main jarak jauh dari luar rumah melalui Tailscale (100.x.y.z) atau WireGuard tanpa penerusan port.</string>
+    <string name="settings_wan_hide_qr">Sembunyikan Kode QR</string>
+    <string name="settings_wan_show_qr">Tampilkan Kode QR</string>
+    <string name="settings_wan_new_code">Kode 6 Digit Baru</string>
+    <string name="settings_audio_title">UAC2 USB AUDIO &amp; MIC JEMBATAN</string>
+    <string name="settings_audio_enabled_desc">48 kHz • PCM Stereo 16-bit / Obrolan Suara</string>
+    <string name="settings_audio_disabled">Jembatan Audio Dinonaktifkan</string>
+    <string name="settings_audio_jitter_label">TARGET LATENSI JITTER BUFFER:</string>
+    <string name="settings_update_up_to_date">Sudah terbaru (v%1$s) — Periksa Lagi</string>
+    <string name="settings_update_error_retry">Kesalahan: %1$s — Coba Lagi</string>
+    <string name="settings_update_available">v%1$s tersedia</string>
+    <string name="settings_update_downloading">Mengunduh &amp; memverifikasi SHA-256: %1$d%%</string>
+    <string name="settings_update_ready">Terverifikasi v%1$s — pemasang diluncurkan.</string>
+    <string name="settings_serial_suffix"> • SN: %1$s</string>
+    <string name="settings_footer_version">USBAnywhere Android v%1$s • Sumber Terbuka</string>
+    <string name="settings_wan_pairing_code">KODE PENYANDINGAN: %1$s  •  TOKEN UA2:</string>
+
+    <!-- Notifications -->
+    <string name="notif_channel_name">USBAnywhere USB/IP Server</string>
+    <string name="notif_channel_description">Server USB/IP latar belakang untuk mengekspor perangkat USB OTG lokal</string>
+    <string name="notif_server_active_title">Server USBAnywhere Aktif</string>
+    <string name="notif_server_active_text">Mendengarkan di port %1$d (OTG USB/IP)</string>
+
+    <!-- Language -->
+    <string name="language_title">Bahasa</string>
+    <string name="language_using_system">Menggunakan bahasa sistem (%1$s)</string>
+    <string name="language_using_english">Menggunakan Bahasa Inggris</string>
+    <string name="language_switch_to_english">Ganti ke Bahasa Inggris</string>
+    <string name="language_switch_to_system">Ganti ke bahasa sistem</string>
+</resources>

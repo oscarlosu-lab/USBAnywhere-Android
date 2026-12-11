@@ -1,0 +1,194 @@
+<resources>
+
+    <!-- Navigation -->
+    <string name="nav_server">서버</string>
+    <string name="nav_client">클라이언트</string>
+    <string name="nav_gamepad">게임패드</string>
+    <string name="nav_settings">설정</string>
+    <string name="nav_polling_ready">8000 Hz 준비 완료</string>
+
+    <!-- Common -->
+    <string name="common_cancel">취소</string>
+    <string name="common_bus_badge">버스 %1$s</string>
+    <string name="common_category_all">전체</string>
+    <string name="common_category_controller">컨트롤러</string>
+    <string name="common_category_steering_wheel">스티어링 휠</string>
+    <string name="common_category_mouse">마우스</string>
+    <string name="common_category_keyboard">키보드</string>
+    <string name="common_category_camera">카메라</string>
+    <string name="common_category_printer_3d">3D 프린터</string>
+    <string name="common_category_audio">오디오</string>
+    <string name="common_category_storage">저장소</string>
+    <string name="common_copied">복사됨 ✓</string>
+    <string name="common_refresh">새로고침</string>
+
+    <!-- Server tab -->
+    <string name="server_local_devices">로컬 OTG 장치 (%1$d)</string>
+    <string name="server_status_active">서버 활성</string>
+    <string name="server_status_stopped">서버 중지</string>
+    <string name="server_ready_to_share">OTG 장치 공유 준비됨</string>
+    <string name="server_stop">중지</string>
+    <string name="server_start">시작</string>
+    <string name="server_metric_clients">클라이언트</string>
+    <string name="server_metric_polling">폴링</string>
+    <string name="server_metric_packets">패킷</string>
+    <string name="server_policy_local">정책: 로컬</string>
+    <string name="server_policy_stream_only">정책: 스트림 전용</string>
+    <string name="server_policy_always_pc">정책: 항상 PC</string>
+    <string name="server_streaming">스트리밍</string>
+    <string name="server_grant_permission">Android USB 권한 허용</string>
+    <string name="server_permission_ok">권한 허용됨</string>
+    <string name="server_copy_diag_short">진단 복사</string>
+    <string name="server_copy_diagnostic">진단 정보 복사</string>
+    <string name="server_interfaces">인터페이스: %1$s</string>
+    <string name="server_no_devices_title">USB OTG 장치가 감지되지 않음</string>
+    <string name="server_no_devices_body">OTG 어댑터 또는 USB-C 허브를 사용해 컨트롤러, 마우스 또는 USB 장치를 연결하세요.</string>
+    <string name="server_hubs_only">USB 허브 %1$d개만 감지됨; 하위 주변 장치가 열거되지 않았습니다.</string>
+
+    <!-- Client tab -->
+    <string name="client_status_scanning">로컬 서브넷 스캔 중 (mDNS Zeroconf + UDP 3241)...</string>
+    <string name="client_status_scan_complete">스캔 완료. 서버 %1$d개를 찾았습니다.</string>
+    <string name="client_status_querying">%1$s:%2$d 조회 중...</string>
+    <string name="client_status_connected">%1$s에 연결됨! 장치 %2$d개를 찾았습니다.</string>
+    <string name="client_status_no_devices">%1$s에서 내보낸 장치를 찾을 수 없습니다.</string>
+    <string name="client_status_attaching">원격 장치 %1$s 연결 중...</string>
+    <string name="client_status_attached">%1$s (%2$s) 연결됨!</string>
+    <string name="client_status_attach_failed">원격 장치 %1$s 연결에 실패했습니다.</string>
+    <string name="client_status_reconnecting">연결이 끊어졌습니다. %1$s에 다시 연결 중 (시도 %2$d/%3$d)...</string>
+    <string name="client_status_reconnected">%1$s에 다시 연결되었습니다!</string>
+    <string name="client_status_reconnect_failed">%2$d회 시도 후 %1$s에 다시 연결할 수 없습니다.</string>
+    <string name="client_status_detached">장치 연결이 해제되었습니다.</string>
+    <string name="client_connect_header">원격 호스트에 연결</string>
+    <string name="client_ip_placeholder">예: 192.168.1.100</string>
+    <string name="client_connect">연결</string>
+    <string name="client_scanning">스캔 중 (mDNS + UDP)...</string>
+    <string name="client_auto_scan">로컬 네트워크 자동 스캔 (mDNS + UDP 3241)</string>
+    <string name="client_discovered_servers">발견된 서버 (%1$d)</string>
+    <string name="client_exported_devices_on">%1$s의 내보낸 USB 장치</string>
+    <string name="client_devices_available">%1$d개 사용 가능</string>
+    <string name="client_category_chip">%1$s %2$s (%3$d)</string>
+    <string name="client_reconnecting_banner">재연결 중 (시도 %1$d/%2$d)...</string>
+    <string name="client_active_tunnel">활성 USB 터널</string>
+    <string name="client_host_remote">원격</string>
+    <string name="client_host_restoring">호스트: %1$s • Wi-Fi 연결 복원 중...</string>
+    <string name="client_host_details">호스트: %1$s • 버스 %2$s • %3$s</string>
+    <string name="client_detach">분리</string>
+    <string name="client_server_selected">선택됨</string>
+    <string name="client_server_inspect">검사</string>
+    <string name="client_attached">연결됨</string>
+    <string name="client_attach">연결</string>
+    <string name="client_instructions_title">원격 USB 서버에 연결</string>
+    <string name="client_instructions_body">같은 네트워크의 PC 또는 Linux 호스트에서 USBAnywhere를 실행한 뒤 \'자동 스캔\'을 탭하거나 IP 주소를 입력해 공유 USB 주변기기를 확인하고 연결하세요.</string>
+
+    <!-- Gamepad tab -->
+    <string name="gamepad_stop">중지</string>
+    <string name="gamepad_reset">초기화</string>
+    <string name="gamepad_live_polling_rate">실시간 폴링 속도</string>
+    <string name="gamepad_stat_average">평균</string>
+    <string name="gamepad_stat_peak_max">최대 피크</string>
+    <string name="gamepad_stat_jitter">지터</string>
+    <string name="gamepad_stat_reports">리포트</string>
+    <string name="gamepad_visual_tester">시각 입력 테스터</string>
+    <string name="gamepad_left_stick">왼쪽 스틱</string>
+    <string name="gamepad_right_stick">오른쪽 스틱</string>
+    <string name="gamepad_active_profile">활성 e스포츠 프로필</string>
+    <string name="gamepad_hardware_tuned">하드웨어 튜닝됨</string>
+    <string name="gamepad_sunshine_title">SUNSHINE &amp; MOONLIGHT 시너지</string>
+    <string name="gamepad_quick_toggle">빠른 전환 (가이드 + 선택 길게 누르기)</string>
+    <string name="gamepad_webhook_label">SUNSHINE 웹훅 훅:</string>
+    <string name="gamepad_switch_to_pc">PC 스트리밍으로 전환</string>
+    <string name="gamepad_switch_to_tv">TV 탐색으로 전환</string>
+    <string name="gamepad_multiplayer_title">멀티플레이어 허브 (P1 - P4)</string>
+    <string name="gamepad_multiplayer_subtitle">결정적 플레이어 슬롯 • 재연결 스크램블 없음</string>
+    <string name="gamepad_slot_empty">비어 있음</string>
+    <string name="gamepad_latency">지연 시간: %1$.2f ms</string>
+
+    <!-- Settings tab -->
+    <string name="settings_update_verification_failed">검증 실패</string>
+    <string name="settings_diag_exporting">진단 번들 내보내는 중...</string>
+    <string name="settings_diag_ready">진단 준비됨: %1$s</string>
+    <string name="settings_diag_error">진단 내보내기 오류: %1$s</string>
+    <string name="settings_section_esports">e스포츠 &amp; 저지연 튜닝</string>
+    <string name="settings_esports_title">e스포츠 8000 Hz / 초저지연</string>
+    <string name="settings_esports_subtitle">TCP_NODELAY, 64KB 링 버퍼 &amp; 직접 URB 디스패치 (1ms OS 타이머 배칭 우회)</string>
+    <string name="settings_wakelock_title">WakeLock &amp; 고성능 Wi-Fi</string>
+    <string name="settings_wakelock_subtitle">게임 중 OS Wi-Fi 절전 스로틀링과 백그라운드 CPU 클럭 하락 방지</string>
+    <string name="settings_oled_title">OLED 딤 모드 (번인 보호)</string>
+    <string name="settings_oled_subtitle">긴 헤드리스 세션 동안 USB/IP 서버를 유지하며 화면 밝기 감소</string>
+    <string name="settings_section_startup">시작 및 시스템 통합 (선택 사항 및 비침입형)</string>
+    <string name="settings_zero_intrusion_title">무침입 정책</string>
+    <string name="settings_zero_intrusion_body">모든 자동 시작 훅은 기본적으로 엄격히 비활성화됩니다. USBAnywhere는 백그라운드에서 조용히 실행되지 않으며, 부팅 시 깨어나지 않고, 명시적으로 옵트인하지 않으면 OS 팝업을 트리거하지 않습니다.</string>
+    <string name="settings_autostart_boot_title">기기 부팅 시 자동 시작</string>
+    <string name="settings_autostart_boot_subtitle">부팅 시 백그라운드에서 USB/IP 서버 서비스를 조용히 시작 (헤드리스 Shield/TV 박스에 이상적)</string>
+    <string name="settings_autostart_usb_title">USB 연결 시 자동 시작</string>
+    <string name="settings_autostart_usb_subtitle">OTG 기기가 USB-C 포트에 연결될 때마다 서버를 자동으로 시작</string>
+    <string name="settings_kiosk_title">키오스크 모드 / 전용 어플라이언스</string>
+    <string name="settings_kiosk_subtitle">전용 24/7 게이밍 설정을 위한 탐색 최적화 및 우발적 UI 종료 방지</string>
+    <string name="settings_section_ux">사용자 경험 &amp; 피드백</string>
+    <string name="settings_toasts_title">모드 전환 HUD 토스트</string>
+    <string name="settings_toasts_subtitle">PC 스트리밍과 로컬 TV 제어 전환 시 비침입형 Android 알림 표시</string>
+    <string name="settings_haptics_title">햅틱 피드백 &amp; 럼블</string>
+    <string name="settings_haptics_subtitle">하드웨어 테스트 및 연결 이벤트 중 컨트롤러 진동 모터 작동</string>
+    <string name="settings_section_network">네트워크 포트 &amp; 서비스</string>
+    <string name="settings_usbip_port_title">USB/IP 서버 데몬 포트</string>
+    <string name="settings_usbip_port_subtitle">클라이언트 URB 중재를 위한 RFC 표준 USB/IP 수신 소켓</string>
+    <string name="settings_sunshine_port_title">Sunshine 핸드오프 웹훅 포트</string>
+    <string name="settings_sunshine_port_subtitle">Moonlight/Sunshine 스트림 자동 핸드오프를 위한 로컬 내장 HTTP 데몬</string>
+    <string name="settings_bind_ip_label">바인드 인터페이스 IP (비어 있음 = 전체)</string>
+    <string name="settings_bind_ip_placeholder">0.0.0.0 (모든 인터페이스)</string>
+    <string name="settings_save">저장</string>
+    <string name="settings_section_updates">앱 업데이트 (GITHUB RELEASES + SHA-256)</string>
+    <string name="settings_update_check">업데이트 확인</string>
+    <string name="settings_update_checking">GitHub 릴리스 확인 중...</string>
+    <string name="settings_update_download_install">다운로드 및 설치</string>
+    <string name="settings_section_architecture">시스템 아키텍처</string>
+    <string name="settings_root_detected">Root 권한 감지됨</string>
+    <string name="settings_root_userspace">표준 사용자 공간 (Root 불필요)</string>
+    <string name="settings_root_detected_body">커널 /dev/vhci_hcd 드라이버에 대한 전체 접근이 활성화되었습니다. 네이티브 시스템 수준 USB 연결을 사용할 수 있습니다.</string>
+    <string name="settings_root_userspace_body">Android android.hardware.usb.UsbManager 호스트 API를 통해 동작합니다. OTG 장치 내보내기 및 스트리밍은 root 권한 없이 100% 실행됩니다.</string>
+    <string name="settings_usbfs_active">네이티브 usbfs ISO / CLEAR_HALT: 활성</string>
+    <string name="settings_usbfs_fallback">네이티브 usbfs ISO / CLEAR_HALT: Java UsbRequest 폴백</string>
+    <string name="settings_section_remembered">기억된 USB 장치</string>
+    <string name="settings_clear_all">모두 지우기</string>
+    <string name="settings_remembered_empty">아직 기억된 USB 장치가 없습니다. 장치에서 공유를 켜면 재연결 시 자동 공유 설정이 저장됩니다.</string>
+    <string name="settings_auto_share">자동 공유</string>
+    <string name="settings_blocked">차단됨</string>
+    <string name="settings_forget_device">장치 잊기</string>
+    <string name="settings_section_log">실시간 진단 로그</string>
+    <string name="settings_export_diagnostics">진단 내보내기</string>
+    <string name="settings_export">내보내기</string>
+    <string name="settings_copy_diagnostics">진단 복사</string>
+    <string name="settings_clear">지우기</string>
+    <string name="settings_footer_tagline">무료 VirtualHere 대안 • 고속 USB/IP 엔진</string>
+    <string name="settings_reset_port">포트 재설정</string>
+    <string name="settings_wan_title">WAN 메시 &amp; TAILSCALE 제로 구성</string>
+    <string name="settings_wan_body">집 밖에서 Tailscale (100.x.y.z) 또는 WireGuard로 포트 포워딩 없이 원격 플레이하세요.</string>
+    <string name="settings_wan_hide_qr">QR 코드 숨기기</string>
+    <string name="settings_wan_show_qr">QR 코드 표시</string>
+    <string name="settings_wan_new_code">새 6자리 코드</string>
+    <string name="settings_audio_title">UAC2 USB 오디오 &amp; 마이크 브리지</string>
+    <string name="settings_audio_enabled_desc">48 kHz • 16비트 PCM 스테레오 / 음성 채팅</string>
+    <string name="settings_audio_disabled">오디오 브리지 비활성화</string>
+    <string name="settings_audio_jitter_label">지터 버퍼 지연 목표:</string>
+    <string name="settings_update_up_to_date">최신 버전 (v%1$s) — 다시 확인</string>
+    <string name="settings_update_error_retry">오류: %1$s — 다시 시도</string>
+    <string name="settings_update_available">v%1$s 사용 가능</string>
+    <string name="settings_update_downloading">다운로드 및 SHA-256 검증 중: %1$d%%</string>
+    <string name="settings_update_ready">v%1$s 검증 완료 — 설치 프로그램 실행됨.</string>
+    <string name="settings_serial_suffix"> • 일련번호: %1$s</string>
+    <string name="settings_footer_version">USBAnywhere Android v%1$s • 오픈 소스</string>
+    <string name="settings_wan_pairing_code">페어링 코드: %1$s  •  UA2 토큰:</string>
+
+    <!-- Notifications -->
+    <string name="notif_channel_name">USBAnywhere USB/IP 서버</string>
+    <string name="notif_channel_description">로컬 USB OTG 장치를 내보내는 백그라운드 USB/IP 서버</string>
+    <string name="notif_server_active_title">USBAnywhere 서버 활성</string>
+    <string name="notif_server_active_text">포트 %1$d에서 수신 중 (OTG USB/IP)</string>
+
+    <!-- Language -->
+    <string name="language_title">언어</string>
+    <string name="language_using_system">시스템 언어 사용 (%1$s)</string>
+    <string name="language_using_english">영어 사용</string>
+    <string name="language_switch_to_english">영어로 전환</string>
+    <string name="language_switch_to_system">시스템 언어로 전환</string>
+</resources>

@@ -63,11 +63,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.usbanywhere.R
 import com.usbanywhere.data.ServerRuntimeStats
 import com.usbanywhere.data.UsbExportedDevice
 import com.usbanywhere.theme.AccentError
@@ -144,7 +146,7 @@ fun ServerTab(viewModel: ServerViewModel) {
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
-                        text = "LOCAL OTG DEVICES (${devices.size})",
+                        text = stringResource(R.string.server_local_devices, devices.size),
                         color = Color.White,
                         fontSize = 14.sp,
                         fontWeight = FontWeight.Bold,
@@ -159,7 +161,7 @@ fun ServerTab(viewModel: ServerViewModel) {
                 ) {
                     Icon(
                         imageVector = Icons.Default.Refresh,
-                        contentDescription = "Refresh",
+                        contentDescription = stringResource(R.string.common_refresh),
                         tint = NeonCyan
                     )
                 }
@@ -245,7 +247,7 @@ fun ServerStatusHeroCard(
                         )
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
-                            text = if (stats.isRunning) "SERVER ACTIVE" else "SERVER STOPPED",
+                            text = if (stats.isRunning) stringResource(R.string.server_status_active) else stringResource(R.string.server_status_stopped),
                             color = if (stats.isRunning) NeonGreen else AccentError,
                             fontWeight = FontWeight.Bold,
                             fontSize = 12.sp,
@@ -254,7 +256,7 @@ fun ServerStatusHeroCard(
                     }
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
-                        text = if (stats.isRunning) "${stats.listeningIp}:${stats.listeningPort}" else "Ready to share OTG devices",
+                        text = if (stats.isRunning) "${stats.listeningIp}:${stats.listeningPort}" else stringResource(R.string.server_ready_to_share),
                         color = Color.White,
                         fontSize = 15.sp,
                         fontWeight = FontWeight.Bold,
@@ -283,7 +285,7 @@ fun ServerStatusHeroCard(
                     )
                     Spacer(modifier = Modifier.width(6.dp))
                     Text(
-                        text = if (stats.isRunning) "STOP" else "START",
+                        text = if (stats.isRunning) stringResource(R.string.server_stop) else stringResource(R.string.server_start),
                         fontWeight = FontWeight.Bold,
                         maxLines = 1,
                         softWrap = false
@@ -300,9 +302,9 @@ fun ServerStatusHeroCard(
                         .padding(12.dp),
                     horizontalArrangement = Arrangement.SpaceAround
                 ) {
-                    MetricColumn("CLIENTS", "${stats.activeClientsCount}")
-                    MetricColumn("POLLING", String.format("%.0f Hz", stats.currentPollingRateHz))
-                    MetricColumn("PACKETS", "${stats.totalPacketsSent}")
+                    MetricColumn(stringResource(R.string.server_metric_clients), "${stats.activeClientsCount}")
+                    MetricColumn(stringResource(R.string.server_metric_polling), String.format("%.0f Hz", stats.currentPollingRateHz))
+                    MetricColumn(stringResource(R.string.server_metric_packets), "${stats.totalPacketsSent}")
                 }
             }
         }
@@ -403,9 +405,9 @@ fun OtgDeviceCard(
                 mutableStateOf(com.usbanywhere.data.AppPreferences.getDeviceHandoffPolicy(policyCtx, device.busId))
             }
             val policyLabel = when (handoffPolicy) {
-                com.usbanywhere.gaming.sunshine.DeviceHandoffPolicy.ALWAYS_LOCAL -> "Policy: Local"
-                com.usbanywhere.gaming.sunshine.DeviceHandoffPolicy.ONLY_DURING_STREAM -> "Policy: Stream Only"
-                com.usbanywhere.gaming.sunshine.DeviceHandoffPolicy.ALWAYS_FORWARD -> "Policy: Always PC"
+                com.usbanywhere.gaming.sunshine.DeviceHandoffPolicy.ALWAYS_LOCAL -> stringResource(R.string.server_policy_local)
+                com.usbanywhere.gaming.sunshine.DeviceHandoffPolicy.ONLY_DURING_STREAM -> stringResource(R.string.server_policy_stream_only)
+                com.usbanywhere.gaming.sunshine.DeviceHandoffPolicy.ALWAYS_FORWARD -> stringResource(R.string.server_policy_always_pc)
             }
 
             FlowRow(
@@ -413,7 +415,7 @@ fun OtgDeviceCard(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalArrangement = Arrangement.spacedBy(6.dp)
             ) {
-                BadgeText("BUS ${device.busId}", NeonCyan)
+                BadgeText(stringResource(R.string.common_bus_badge, device.busId), NeonCyan)
                 BadgeText("VID:${device.vendorHex} PID:${device.productHex}", Color.LightGray)
                 androidx.compose.material3.OutlinedButton(
                     onClick = {
@@ -429,7 +431,7 @@ fun OtgDeviceCard(
                 }
 
                 if (device.isAttached) {
-                    BadgeText("STREAMING", NeonGreen)
+                    BadgeText(stringResource(R.string.server_streaming), NeonGreen)
                 }
             }
 
@@ -449,7 +451,7 @@ fun OtgDeviceCard(
                 ) {
                     Icon(imageVector = Icons.Default.Warning, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text("Grant Android USB Permission", fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                    Text(stringResource(R.string.server_grant_permission), fontWeight = FontWeight.Bold, fontSize = 12.sp)
                 }
             } else {
                 Row(
@@ -460,7 +462,7 @@ fun OtgDeviceCard(
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Icon(
                             imageVector = Icons.Default.CheckCircle,
-                            contentDescription = "Permission OK",
+                            contentDescription = stringResource(R.string.server_permission_ok),
                             tint = NeonGreen,
                             modifier = Modifier.size(14.dp)
                         )
@@ -488,7 +490,7 @@ fun OtgDeviceCard(
                     ) {
                         Icon(Icons.Default.ContentCopy, contentDescription = null, modifier = Modifier.size(12.dp), tint = NeonCyan)
                         Spacer(modifier = Modifier.width(4.dp))
-                        Text(if (copiedFeedback) "Copied ✓" else "Copy Diag", fontSize = 10.sp, color = NeonCyan)
+                        Text(if (copiedFeedback) stringResource(R.string.common_copied) else stringResource(R.string.server_copy_diag_short), fontSize = 10.sp, color = NeonCyan)
                     }
                 }
             }
@@ -513,7 +515,7 @@ fun OtgDeviceCard(
                         fontWeight = FontWeight.SemiBold
                     )
                     Text(
-                        text = "Interfaces: ${diagReport.interfaceSummary}",
+                        text = stringResource(R.string.server_interfaces, diagReport.interfaceSummary),
                         color = Color.LightGray,
                         fontSize = 10.sp,
                         fontFamily = FontFamily.Monospace
@@ -552,7 +554,7 @@ fun OtgDeviceCard(
                             ) {
                                 Icon(Icons.Default.ContentCopy, contentDescription = null, modifier = Modifier.size(13.dp), tint = NeonCyan)
                                 Spacer(modifier = Modifier.width(5.dp))
-                                Text(if (copiedFeedback) "Copied ✓" else "Copy Diagnostic", fontSize = 11.sp, color = NeonCyan)
+                                Text(if (copiedFeedback) stringResource(R.string.common_copied) else stringResource(R.string.server_copy_diagnostic), fontSize = 11.sp, color = NeonCyan)
                             }
                         }
                     }
@@ -609,14 +611,14 @@ fun EmptyDevicesCard(
             )
             Spacer(modifier = Modifier.height(12.dp))
             Text(
-                text = "No USB OTG Devices Detected",
+                text = stringResource(R.string.server_no_devices_title),
                 color = Color.White,
                 fontSize = 16.sp,
                 fontWeight = FontWeight.Bold
             )
             Spacer(modifier = Modifier.height(4.dp))
             Text(
-                text = "Plug in a controller, mouse, or USB device using an OTG adapter or USB-C hub.",
+                text = stringResource(R.string.server_no_devices_body),
                 color = Color.Gray,
                 fontSize = 12.sp,
                 textAlign = androidx.compose.ui.text.style.TextAlign.Center
@@ -625,7 +627,7 @@ fun EmptyDevicesCard(
                 Spacer(modifier = Modifier.height(12.dp))
                 Text(
                     text = lastEnumerationError
-                        ?: "Detected $filteredHubCount USB hub(s) only; downstream peripherals did not enumerate.",
+                        ?: stringResource(R.string.server_hubs_only, filteredHubCount),
                     color = AccentWarning,
                     fontSize = 11.sp,
                     textAlign = androidx.compose.ui.text.style.TextAlign.Center
@@ -640,7 +642,7 @@ fun EmptyDevicesCard(
                 ) {
                     Icon(Icons.Default.ContentCopy, contentDescription = null, modifier = Modifier.size(14.dp), tint = NeonCyan)
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text(if (copiedEmptyDiag) "Copied ✓" else "Copy Diagnostic", fontSize = 11.sp, color = NeonCyan)
+                    Text(if (copiedEmptyDiag) stringResource(R.string.common_copied) else stringResource(R.string.server_copy_diagnostic), fontSize = 11.sp, color = NeonCyan)
                 }
             }
         }

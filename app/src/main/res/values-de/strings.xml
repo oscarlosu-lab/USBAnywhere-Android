@@ -1,0 +1,194 @@
+<resources>
+
+    <!-- Navigation -->
+    <string name="nav_server">Server</string>
+    <string name="nav_client">Client</string>
+    <string name="nav_gamepad">Gamepad</string>
+    <string name="nav_settings">Einstellungen</string>
+    <string name="nav_polling_ready">8000 Hz BEREIT</string>
+
+    <!-- Common -->
+    <string name="common_cancel">Abbrechen</string>
+    <string name="common_bus_badge">BUS %1$s</string>
+    <string name="common_category_all">Alle</string>
+    <string name="common_category_controller">Controller</string>
+    <string name="common_category_steering_wheel">Lenkrad</string>
+    <string name="common_category_mouse">Maus</string>
+    <string name="common_category_keyboard">Tastatur</string>
+    <string name="common_category_camera">Kamera</string>
+    <string name="common_category_printer_3d">3D-Drucker</string>
+    <string name="common_category_audio">Audio</string>
+    <string name="common_category_storage">Speicher</string>
+    <string name="common_copied">Kopiert ✓</string>
+    <string name="common_refresh">Aktualisieren</string>
+
+    <!-- Server tab -->
+    <string name="server_local_devices">LOKALE OTG-GERÄTE (%1$d)</string>
+    <string name="server_status_active">SERVER AKTIV</string>
+    <string name="server_status_stopped">SERVER GESTOPPT</string>
+    <string name="server_ready_to_share">Bereit zur Freigabe von OTG-Geräten</string>
+    <string name="server_stop">STOPP</string>
+    <string name="server_start">START</string>
+    <string name="server_metric_clients">CLIENTS</string>
+    <string name="server_metric_polling">POLLING</string>
+    <string name="server_metric_packets">PAKETE</string>
+    <string name="server_policy_local">Richtlinie: Lokal</string>
+    <string name="server_policy_stream_only">Richtlinie: Nur Stream</string>
+    <string name="server_policy_always_pc">Richtlinie: Immer PC</string>
+    <string name="server_streaming">STREAMING</string>
+    <string name="server_grant_permission">Android-USB-Berechtigung erteilen</string>
+    <string name="server_permission_ok">Berechtigung OK</string>
+    <string name="server_copy_diag_short">Diag kopieren</string>
+    <string name="server_copy_diagnostic">Diagnose kopieren</string>
+    <string name="server_interfaces">Schnittstellen: %1$s</string>
+    <string name="server_no_devices_title">Keine USB-OTG-Geräte erkannt</string>
+    <string name="server_no_devices_body">Schließe einen Controller, eine Maus oder ein USB-Gerät über einen OTG-Adapter oder USB-C-Hub an.</string>
+    <string name="server_hubs_only">Nur %1$d USB-Hub(s) erkannt; nachgeschaltete Peripheriegeräte wurden nicht aufgelistet.</string>
+
+    <!-- Client tab -->
+    <string name="client_status_scanning">Scanne lokales Subnetz (mDNS Zeroconf + UDP 3241)...</string>
+    <string name="client_status_scan_complete">Scan abgeschlossen. %1$d Server gefunden.</string>
+    <string name="client_status_querying">Frage %1$s:%2$d ab...</string>
+    <string name="client_status_connected">Verbunden mit %1$s! %2$d Gerät(e) gefunden.</string>
+    <string name="client_status_no_devices">Keine exportierten Geräte auf %1$s gefunden.</string>
+    <string name="client_status_attaching">Verbinde Remote-Gerät %1$s...</string>
+    <string name="client_status_attached">%1$s (%2$s) verbunden!</string>
+    <string name="client_status_attach_failed">Remote-Gerät %1$s konnte nicht verbunden werden.</string>
+    <string name="client_status_reconnecting">Verbindung verloren. Verbinde erneut mit %1$s (Versuch %2$d/%3$d)...</string>
+    <string name="client_status_reconnected">Erfolgreich erneut mit %1$s verbunden!</string>
+    <string name="client_status_reconnect_failed">Verbindung zu %1$s nach %2$d Versuchen nicht möglich.</string>
+    <string name="client_status_detached">Gerät getrennt.</string>
+    <string name="client_connect_header">MIT REMOTE-HOST VERBINDEN</string>
+    <string name="client_ip_placeholder">z. B. 192.168.1.100</string>
+    <string name="client_connect">Verbinden</string>
+    <string name="client_scanning">Scanne (mDNS + UDP)...</string>
+    <string name="client_auto_scan">Lokales Netzwerk automatisch scannen (mDNS + UDP 3241)</string>
+    <string name="client_discovered_servers">GEFUNDENE SERVER (%1$d)</string>
+    <string name="client_exported_devices_on">EXPORTIERTE USB-GERÄTE AUF %1$s</string>
+    <string name="client_devices_available">%1$d verfügbar</string>
+    <string name="client_category_chip">%1$s %2$s (%3$d)</string>
+    <string name="client_reconnecting_banner">WIEDERVERBINDEN (VERSUCH %1$d/%2$d)...</string>
+    <string name="client_active_tunnel">AKTIVER USB TUNNEL</string>
+    <string name="client_host_remote">Entfernt</string>
+    <string name="client_host_restoring">Host: %1$s • Wi-Fi-Verbindung wird wiederhergestellt...</string>
+    <string name="client_host_details">Host: %1$s • Bus %2$s • %3$s</string>
+    <string name="client_detach">Trennen</string>
+    <string name="client_server_selected">Ausgewählt</string>
+    <string name="client_server_inspect">Prüfen</string>
+    <string name="client_attached">Angeschlossen</string>
+    <string name="client_attach">Anschließen</string>
+    <string name="client_instructions_title">Mit entferntem USB-Server verbinden</string>
+    <string name="client_instructions_body">Starten Sie USBAnywhere auf Ihrem PC- oder Linux-Host im selben Netzwerk, tippen Sie dann auf \'Auto-Scan\' oder geben Sie seine IP-Adresse ein, um freigegebene USB-Geräte anzuzeigen und anzuschließen.</string>
+
+    <!-- Gamepad tab -->
+    <string name="gamepad_stop">Stopp</string>
+    <string name="gamepad_reset">Zurücksetzen</string>
+    <string name="gamepad_live_polling_rate">LIVE-ABFRAGERATE</string>
+    <string name="gamepad_stat_average">DURCHSCHNITT</string>
+    <string name="gamepad_stat_peak_max">SPITZENMAX</string>
+    <string name="gamepad_stat_jitter">JITTER</string>
+    <string name="gamepad_stat_reports">BERICHTE</string>
+    <string name="gamepad_visual_tester">VISUELLER EINGABETESTER</string>
+    <string name="gamepad_left_stick">LINKER STICK</string>
+    <string name="gamepad_right_stick">RECHTER STICK</string>
+    <string name="gamepad_active_profile">AKTIVES ESPORTS-PROFIL</string>
+    <string name="gamepad_hardware_tuned">HARDWARE-OPTIMIERT</string>
+    <string name="gamepad_sunshine_title">SUNSHINE &amp; MOONLIGHT SYNERGIE</string>
+    <string name="gamepad_quick_toggle">Schnellumschaltung (Guide + Select gedrückt halten)</string>
+    <string name="gamepad_webhook_label">SUNSHINE WEBHOOK HOOK:</string>
+    <string name="gamepad_switch_to_pc">Zu PC-Streaming wechseln</string>
+    <string name="gamepad_switch_to_tv">Zu TV-Navigation wechseln</string>
+    <string name="gamepad_multiplayer_title">MULTIPLAYER-HUB (P1 - P4)</string>
+    <string name="gamepad_multiplayer_subtitle">Deterministische Spielerslots • Kein Neuverbindungs-Chaos</string>
+    <string name="gamepad_slot_empty">Leer</string>
+    <string name="gamepad_latency">LATENZ: %1$.2f ms</string>
+
+    <!-- Settings tab -->
+    <string name="settings_update_verification_failed">Verifizierung fehlgeschlagen</string>
+    <string name="settings_diag_exporting">Diagnosepaket wird exportiert...</string>
+    <string name="settings_diag_ready">Diagnose bereit: %1$s</string>
+    <string name="settings_diag_error">Fehler beim Exportieren der Diagnose: %1$s</string>
+    <string name="settings_section_esports">ESPORTS &amp; LOW-LATENCY-ABSTIMMUNG</string>
+    <string name="settings_esports_title">Esports 8000 Hz / Ultra-Low-Latency</string>
+    <string name="settings_esports_subtitle">TCP_NODELAY, 64-KB-Ringpuffer &amp; direkte URB-Weiterleitung (umgeht 1-ms-OS-Timer-Batching)</string>
+    <string name="settings_wakelock_title">WakeLock &amp; High-Perf-Wi-Fi</string>
+    <string name="settings_wakelock_subtitle">Verhindert OS-Wi-Fi-Schlaf-Drosselung und Hintergrund-CPU-Taktabsenkungen während des Spielens</string>
+    <string name="settings_oled_title">OLED-Dimmmodus (Burn-in-Schutz)</string>
+    <string name="settings_oled_subtitle">Dimmt die Bildschirmhelligkeit und hält den USB/IP-Server für lange Headless-Sitzungen wach</string>
+    <string name="settings_section_startup">START &amp; SYSTEMINTEGRATION (OPTIONAL &amp; NICHT INTRUSIV)</string>
+    <string name="settings_zero_intrusion_title">Zero-Intrusion-Richtlinie</string>
+    <string name="settings_zero_intrusion_body">Alle Auto-Start-Hooks sind standardmäßig strikt deaktiviert. USBAnywhere läuft nie still im Hintergrund, startet nie beim Booten und löst nie OS-Popups aus, es sei denn, Sie stimmen ausdrücklich zu.</string>
+    <string name="settings_autostart_boot_title">Auto-Start beim Gerätestart</string>
+    <string name="settings_autostart_boot_subtitle">Startet den USB/IP-Serverdienst beim Booten leise im Hintergrund (ideal für Headless-Shield-/TV-Boxen)</string>
+    <string name="settings_autostart_usb_title">Auto-Start beim USB-Einstecken</string>
+    <string name="settings_autostart_usb_subtitle">Startet den Server automatisch, sobald ein OTG-Gerät an den USB-C-Port angeschlossen wird</string>
+    <string name="settings_kiosk_title">Kioskmodus / Dediziertes Gerät</string>
+    <string name="settings_kiosk_subtitle">Optimiert die Navigation und verhindert versehentliche UI-Exits für dedizierte 24/7-Gaming-Setups</string>
+    <string name="settings_section_ux">BENUTZERERFAHRUNG &amp; FEEDBACK</string>
+    <string name="settings_toasts_title">HUD-Toasts bei Moduswechsel</string>
+    <string name="settings_toasts_subtitle">Zeigt nicht aufdringliche Android-Hinweise beim Wechsel zwischen PC-Streaming und lokaler TV-Steuerung</string>
+    <string name="settings_haptics_title">Haptisches Feedback &amp; Rumble</string>
+    <string name="settings_haptics_subtitle">Löst Controllervibrationsmotoren bei Hardwaretests und Verbindungsereignissen aus</string>
+    <string name="settings_section_network">NETZWERKPORTS &amp; DIENSTE</string>
+    <string name="settings_usbip_port_title">USB/IP-Server-Daemon-Port</string>
+    <string name="settings_usbip_port_subtitle">RFC-standardmäßiger USB/IP-Abhörsocket zur URB-Vermittlung für Clients</string>
+    <string name="settings_sunshine_port_title">Sunshine-Übergabe-Webhook-Port</string>
+    <string name="settings_sunshine_port_subtitle">Lokaler eingebetteter HTTP-Daemon für automatische Stream-Übergabe mit Moonlight/Sunshine</string>
+    <string name="settings_bind_ip_label">BIND-SCHNITTSTELLEN-IP (LEER = ALLE)</string>
+    <string name="settings_bind_ip_placeholder">0.0.0.0 (alle Schnittstellen)</string>
+    <string name="settings_save">Speichern</string>
+    <string name="settings_section_updates">APP-UPDATES (GITHUB-RELEASES + SHA-256)</string>
+    <string name="settings_update_check">Nach Updates suchen</string>
+    <string name="settings_update_checking">Prüfe GitHub-Releases...</string>
+    <string name="settings_update_download_install">Herunterladen &amp; Installieren</string>
+    <string name="settings_section_architecture">SYSTEMARCHITEKTUR</string>
+    <string name="settings_root_detected">Root-Rechte erkannt</string>
+    <string name="settings_root_userspace">Standard-Benutzerbereich (Kein Root erforderlich)</string>
+    <string name="settings_root_detected_body">Vollzugriff auf Kernel-Treiber /dev/vhci_hcd aktiviert. Native USB-Anbindung auf Systemebene verfügbar.</string>
+    <string name="settings_root_userspace_body">Betrieb über Android android.hardware.usb.UsbManager-Host-API. Export und Streaming von OTG-Geräten laufen zu 100 % ohne Root-Rechte.</string>
+    <string name="settings_usbfs_active">Native usbfs ISO / CLEAR_HALT: Aktiv</string>
+    <string name="settings_usbfs_fallback">Native usbfs ISO / CLEAR_HALT: Java-UsbRequest-Fallback</string>
+    <string name="settings_section_remembered">GEMERKTE USB-GERÄTE</string>
+    <string name="settings_clear_all">Alle löschen</string>
+    <string name="settings_remembered_empty">Noch keine gemerkten USB-Geräte. Wenn Sie bei einem Gerät „Teilen“ umschalten, wird seine Auto-Teilen-Einstellung über Wiederverbindungen hinweg gespeichert.</string>
+    <string name="settings_auto_share">Auto-Teilen</string>
+    <string name="settings_blocked">Blockiert</string>
+    <string name="settings_forget_device">Gerät vergessen</string>
+    <string name="settings_section_log">LIVE-DIAGNOSEPROTOKOLL</string>
+    <string name="settings_export_diagnostics">Diagnose exportieren</string>
+    <string name="settings_export">Exportieren</string>
+    <string name="settings_copy_diagnostics">Diagnose kopieren</string>
+    <string name="settings_clear">Leeren</string>
+    <string name="settings_footer_tagline">Kostenlose VirtualHere-Alternative • Hochgeschwindigkeits-USB/IP-Engine</string>
+    <string name="settings_reset_port">Port zurücksetzen</string>
+    <string name="settings_wan_title">WAN-MESH &amp; TAILSCALE ZERO-CONFIG</string>
+    <string name="settings_wan_body">Spiele aus der Ferne außerhalb deines Zuhauses über Tailscale (100.x.y.z) oder WireGuard ohne Portweiterleitung.</string>
+    <string name="settings_wan_hide_qr">QR-Code ausblenden</string>
+    <string name="settings_wan_show_qr">QR-Code anzeigen</string>
+    <string name="settings_wan_new_code">Neuer 6-stelliger Code</string>
+    <string name="settings_audio_title">UAC2 USB AUDIO &amp; MIKROFON-BRIDGE</string>
+    <string name="settings_audio_enabled_desc">48 kHz • 16-bit PCM Stereo / Sprachchat</string>
+    <string name="settings_audio_disabled">Audio-Bridge deaktiviert</string>
+    <string name="settings_audio_jitter_label">JITTER-BUFFER-LATENZ-ZIEL:</string>
+    <string name="settings_update_up_to_date">Aktuell (v%1$s) — Erneut prüfen</string>
+    <string name="settings_update_error_retry">Fehler: %1$s — Wiederholen</string>
+    <string name="settings_update_available">v%1$s verfügbar</string>
+    <string name="settings_update_downloading">Herunterladen &amp; SHA-256 prüfen: %1$d%%</string>
+    <string name="settings_update_ready">Verifiziert v%1$s — Installer gestartet.</string>
+    <string name="settings_serial_suffix"> • SN: %1$s</string>
+    <string name="settings_footer_version">USBAnywhere Android v%1$s • Open Source</string>
+    <string name="settings_wan_pairing_code">KOPPLUNGSCODE: %1$s  •  UA2-TOKEN:</string>
+
+    <!-- Notifications -->
+    <string name="notif_channel_name">USBAnywhere USB/IP Server</string>
+    <string name="notif_channel_description">Hintergrund-USB/IP-Server zum Exportieren lokaler USB-OTG-Geräte</string>
+    <string name="notif_server_active_title">USBAnywhere Server aktiv</string>
+    <string name="notif_server_active_text">Lauscht auf Port %1$d (OTG USB/IP)</string>
+
+    <!-- Language -->
+    <string name="language_title">Sprache</string>
+    <string name="language_using_system">Systemsprache wird verwendet (%1$s)</string>
+    <string name="language_using_english">Englisch wird verwendet</string>
+    <string name="language_switch_to_english">Zu Englisch wechseln</string>
+    <string name="language_switch_to_system">Zu Systemsprache wechseln</string>
+</resources>

@@ -1,0 +1,194 @@
+<resources>
+
+    <!-- Navigation -->
+    <string name="nav_server">サーバー</string>
+    <string name="nav_client">クライアント</string>
+    <string name="nav_gamepad">ゲームパッド</string>
+    <string name="nav_settings">設定</string>
+    <string name="nav_polling_ready">8000 Hz 準備完了</string>
+
+    <!-- Common -->
+    <string name="common_cancel">キャンセル</string>
+    <string name="common_bus_badge">BUS %1$s</string>
+    <string name="common_category_all">すべて</string>
+    <string name="common_category_controller">コントローラー</string>
+    <string name="common_category_steering_wheel">ステアリングホイール</string>
+    <string name="common_category_mouse">マウス</string>
+    <string name="common_category_keyboard">キーボード</string>
+    <string name="common_category_camera">カメラ</string>
+    <string name="common_category_printer_3d">3Dプリンター</string>
+    <string name="common_category_audio">オーディオ</string>
+    <string name="common_category_storage">ストレージ</string>
+    <string name="common_copied">コピーしました ✓</string>
+    <string name="common_refresh">更新</string>
+
+    <!-- Server tab -->
+    <string name="server_local_devices">ローカル OTG デバイス (%1$d)</string>
+    <string name="server_status_active">サーバー稼働中</string>
+    <string name="server_status_stopped">サーバー停止中</string>
+    <string name="server_ready_to_share">OTGデバイスを共有する準備ができました</string>
+    <string name="server_stop">停止</string>
+    <string name="server_start">開始</string>
+    <string name="server_metric_clients">クライアント</string>
+    <string name="server_metric_polling">ポーリング</string>
+    <string name="server_metric_packets">パケット</string>
+    <string name="server_policy_local">ポリシー: ローカル</string>
+    <string name="server_policy_stream_only">ポリシー: ストリームのみ</string>
+    <string name="server_policy_always_pc">ポリシー: 常にPC</string>
+    <string name="server_streaming">STREAMING</string>
+    <string name="server_grant_permission">Android USB権限を許可</string>
+    <string name="server_permission_ok">権限OK</string>
+    <string name="server_copy_diag_short">診断コピー</string>
+    <string name="server_copy_diagnostic">診断をコピー</string>
+    <string name="server_interfaces">インターフェース: %1$s</string>
+    <string name="server_no_devices_title">USB OTGデバイスが検出されません</string>
+    <string name="server_no_devices_body">OTGアダプターまたはUSB-Cハブを使って、コントローラー、マウス、またはUSBデバイスを接続してください。</string>
+    <string name="server_hubs_only">USBハブのみ %1$d 個検出されました。下流の周辺機器は列挙されませんでした。</string>
+
+    <!-- Client tab -->
+    <string name="client_status_scanning">ローカルサブネットをスキャン中 (mDNS Zeroconf + UDP 3241)...</string>
+    <string name="client_status_scan_complete">スキャン完了。%1$d 台のサーバーが見つかりました。</string>
+    <string name="client_status_querying">%1$s:%2$d を照会中...</string>
+    <string name="client_status_connected">%1$s に接続しました。%2$d 個のデバイスが見つかりました。</string>
+    <string name="client_status_no_devices">%1$s にエクスポートされたデバイスが見つかりません。</string>
+    <string name="client_status_attaching">リモートデバイス %1$s をアタッチ中...</string>
+    <string name="client_status_attached">%1$s (%2$s) をアタッチしました。</string>
+    <string name="client_status_attach_failed">リモートデバイス %1$s のアタッチに失敗しました。</string>
+    <string name="client_status_reconnecting">接続が切断されました。%1$s に再接続中 (試行 %2$d/%3$d)...</string>
+    <string name="client_status_reconnected">%1$s に再接続しました。</string>
+    <string name="client_status_reconnect_failed">%2$d 回試行後も %1$s に再接続できませんでした。</string>
+    <string name="client_status_detached">デバイスがデタッチされました。</string>
+    <string name="client_connect_header">リモートホストに接続</string>
+    <string name="client_ip_placeholder">例: 192.168.1.100</string>
+    <string name="client_connect">接続</string>
+    <string name="client_scanning">スキャン中 (mDNS + UDP)...</string>
+    <string name="client_auto_scan">ローカルネットワークを自動スキャン (mDNS + UDP 3241)</string>
+    <string name="client_discovered_servers">検出されたサーバー (%1$d)</string>
+    <string name="client_exported_devices_on">%1$s のエクスポート済み USB デバイス</string>
+    <string name="client_devices_available">%1$d 台利用可能</string>
+    <string name="client_category_chip">%1$s %2$s (%3$d)</string>
+    <string name="client_reconnecting_banner">再接続中 (試行 %1$d/%2$d)...</string>
+    <string name="client_active_tunnel">USB トンネル接続中</string>
+    <string name="client_host_remote">リモート</string>
+    <string name="client_host_restoring">ホスト: %1$s • Wi-Fi 接続を復元中...</string>
+    <string name="client_host_details">ホスト: %1$s • バス %2$s • %3$s</string>
+    <string name="client_detach">切断</string>
+    <string name="client_server_selected">選択済み</string>
+    <string name="client_server_inspect">詳細</string>
+    <string name="client_attached">接続済み</string>
+    <string name="client_attach">接続</string>
+    <string name="client_instructions_title">リモート USB サーバーに接続</string>
+    <string name="client_instructions_body">同じネットワーク上の PC または Linux ホストで USBAnywhere を起動し、\'自動スキャン\' をタップするか IP アドレスを入力して、共有 USB 周辺機器を表示して接続します。</string>
+
+    <!-- Gamepad tab -->
+    <string name="gamepad_stop">停止</string>
+    <string name="gamepad_reset">リセット</string>
+    <string name="gamepad_live_polling_rate">ライブポーリングレート</string>
+    <string name="gamepad_stat_average">平均</string>
+    <string name="gamepad_stat_peak_max">ピーク最大</string>
+    <string name="gamepad_stat_jitter">ジッター</string>
+    <string name="gamepad_stat_reports">レポート</string>
+    <string name="gamepad_visual_tester">ビジュアル入力テスター</string>
+    <string name="gamepad_left_stick">左スティック</string>
+    <string name="gamepad_right_stick">右スティック</string>
+    <string name="gamepad_active_profile">アクティブ eスポーツ プロファイル</string>
+    <string name="gamepad_hardware_tuned">ハードウェア調整済み</string>
+    <string name="gamepad_sunshine_title">Sunshine &amp; Moonlight シナジー</string>
+    <string name="gamepad_quick_toggle">クイックトグル (ガイド + セレクトを長押し)</string>
+    <string name="gamepad_webhook_label">Sunshine Webhook フック:</string>
+    <string name="gamepad_switch_to_pc">PC ストリーミングに切り替え</string>
+    <string name="gamepad_switch_to_tv">TV ナビゲーションに切り替え</string>
+    <string name="gamepad_multiplayer_title">マルチプレイヤーハブ (P1 - P4)</string>
+    <string name="gamepad_multiplayer_subtitle">確定プレイヤースロット • 再接続時のスロット変更なし</string>
+    <string name="gamepad_slot_empty">空き</string>
+    <string name="gamepad_latency">レイテンシ: %1$.2f ms</string>
+
+    <!-- Settings tab -->
+    <string name="settings_update_verification_failed">検証に失敗しました</string>
+    <string name="settings_diag_exporting">診断バンドルをエクスポート中...</string>
+    <string name="settings_diag_ready">診断準備完了: %1$s</string>
+    <string name="settings_diag_error">診断エクスポートエラー: %1$s</string>
+    <string name="settings_section_esports">ESPORTS &amp; 低遅延チューニング</string>
+    <string name="settings_esports_title">Esports 8000 Hz / 超低遅延</string>
+    <string name="settings_esports_subtitle">TCP_NODELAY、64KBリングバッファ、ダイレクトURBディスパッチ（1ms OSタイマーバッチングをバイパス）</string>
+    <string name="settings_wakelock_title">WakeLock &amp; 高性能 Wi-Fi</string>
+    <string name="settings_wakelock_subtitle">ゲームプレイ中のOSによるWi-FiスリープスロットリングとバックグラウンドCPUクロック低下を防止します</string>
+    <string name="settings_oled_title">OLED ディムモード（焼き付き防止）</string>
+    <string name="settings_oled_subtitle">長時間のヘッドレスセッションでUSB/IPサーバーを維持したまま画面輝度を下げます</string>
+    <string name="settings_section_startup">起動 &amp; システム統合（任意・非侵入）</string>
+    <string name="settings_zero_intrusion_title">ゼロ侵入ポリシー</string>
+    <string name="settings_zero_intrusion_body">すべての自動起動フックは既定で無効です。USBAnywhereはバックグラウンドで静かに動作せず、起動時に自動起動せず、明示的に有効化しない限りOSのポップアップを表示しません。</string>
+    <string name="settings_autostart_boot_title">デバイス起動時に自動開始</string>
+    <string name="settings_autostart_boot_subtitle">起動時にUSB/IPサーバーサービスをバックグラウンドで静かに開始します（ヘッドレスShield/TVボックスに最適）</string>
+    <string name="settings_autostart_usb_title">USB接続時に自動開始</string>
+    <string name="settings_autostart_usb_subtitle">OTGデバイスがUSB-Cポートに接続されるたびにサーバーを自動開始します</string>
+    <string name="settings_kiosk_title">キオスクモード / 専用アプライアンス</string>
+    <string name="settings_kiosk_subtitle">専用の24/7ゲーム環境向けにナビゲーションを最適化し、誤ったUI終了を防ぎます</string>
+    <string name="settings_section_ux">ユーザー体験 &amp; フィードバック</string>
+    <string name="settings_toasts_title">モード切替HUDトースト</string>
+    <string name="settings_toasts_subtitle">PCストリーミングとローカルTV操作の切替時に非侵入のAndroid通知を表示します</string>
+    <string name="settings_haptics_title">ハプティックフィードバック &amp; 振動</string>
+    <string name="settings_haptics_subtitle">ハードウェアテストと接続イベント中にコントローラーの振動モーターを作動させます</string>
+    <string name="settings_section_network">ネットワークポート &amp; サービス</string>
+    <string name="settings_usbip_port_title">USB/IPサーバーデーモンポート</string>
+    <string name="settings_usbip_port_subtitle">RFC標準のUSB/IPリスニングソケット（クライアントURB仲介用）</string>
+    <string name="settings_sunshine_port_title">SunshineハンドオフWebhookポート</string>
+    <string name="settings_sunshine_port_subtitle">Moonlight/Sunshineストリーム自動ハンドオフ用ローカル組み込みHTTPデーモン</string>
+    <string name="settings_bind_ip_label">バインドインターフェースIP（空欄=すべて）</string>
+    <string name="settings_bind_ip_placeholder">0.0.0.0（すべてのインターフェース）</string>
+    <string name="settings_save">保存</string>
+    <string name="settings_section_updates">アプリ更新（GITHUB RELEASES + SHA-256）</string>
+    <string name="settings_update_check">更新を確認</string>
+    <string name="settings_update_checking">GitHubリリースを確認中...</string>
+    <string name="settings_update_download_install">ダウンロードしてインストール</string>
+    <string name="settings_section_architecture">システムアーキテクチャ</string>
+    <string name="settings_root_detected">Root権限を検出</string>
+    <string name="settings_root_userspace">標準ユーザースペース（root不要）</string>
+    <string name="settings_root_detected_body">カーネルの/dev/vhci_hcdドライバーへのフルアクセスが有効です。ネイティブなシステムレベルのUSB接続が利用可能です。</string>
+    <string name="settings_root_userspace_body">Androidのandroid.hardware.usb.UsbManagerホストAPI経由で動作します。OTGデバイスのエクスポートとストリーミングはroot権限なしで100%動作します。</string>
+    <string name="settings_usbfs_active">ネイティブusbfs ISO / CLEAR_HALT: 有効</string>
+    <string name="settings_usbfs_fallback">ネイティブusbfs ISO / CLEAR_HALT: Java UsbRequestフォールバック</string>
+    <string name="settings_section_remembered">記憶済みUSBデバイス</string>
+    <string name="settings_clear_all">すべてクリア</string>
+    <string name="settings_remembered_empty">記憶済みUSBデバイスはまだありません。デバイスで共有を切り替えると、再接続時も自動共有設定が保存されます。</string>
+    <string name="settings_auto_share">自動共有</string>
+    <string name="settings_blocked">ブロック済み</string>
+    <string name="settings_forget_device">デバイスを削除</string>
+    <string name="settings_section_log">ライブ診断ログ</string>
+    <string name="settings_export_diagnostics">診断をエクスポート</string>
+    <string name="settings_export">エクスポート</string>
+    <string name="settings_copy_diagnostics">診断をコピー</string>
+    <string name="settings_clear">クリア</string>
+    <string name="settings_footer_tagline">無料のVirtualHere代替 • 高速USB/IPエンジン</string>
+    <string name="settings_reset_port">ポートをリセット</string>
+    <string name="settings_wan_title">WAN MESH &amp; TAILSCALE ZERO-CONFIG</string>
+    <string name="settings_wan_body">自宅外から Tailscale (100.x.y.z) または WireGuard 経由でポート転送なしにリモートプレイできます。</string>
+    <string name="settings_wan_hide_qr">QRコードを非表示</string>
+    <string name="settings_wan_show_qr">QRコードを表示</string>
+    <string name="settings_wan_new_code">新しい6桁コード</string>
+    <string name="settings_audio_title">UAC2 USB AUDIO &amp; MIC BRIDGE</string>
+    <string name="settings_audio_enabled_desc">48 kHz • 16-bit PCM ステレオ / ボイスチャット</string>
+    <string name="settings_audio_disabled">オーディオブリッジ無効</string>
+    <string name="settings_audio_jitter_label">JITTER BUFFER LATENCY TARGET:</string>
+    <string name="settings_update_up_to_date">最新です (v%1$s) — 再確認</string>
+    <string name="settings_update_error_retry">エラー: %1$s — 再試行</string>
+    <string name="settings_update_available">v%1$s が利用可能</string>
+    <string name="settings_update_downloading">ダウンロード &amp; SHA-256 検証中: %1$d%%</string>
+    <string name="settings_update_ready">v%1$s を検証しました — インストーラーを起動しました。</string>
+    <string name="settings_serial_suffix"> • SN: %1$s</string>
+    <string name="settings_footer_version">USBAnywhere Android v%1$s • オープンソース</string>
+    <string name="settings_wan_pairing_code">ペアリングコード: %1$s  •  UA2 トークン:</string>
+
+    <!-- Notifications -->
+    <string name="notif_channel_name">USBAnywhere USB/IP サーバー</string>
+    <string name="notif_channel_description">ローカルUSB OTGデバイスをエクスポートするバックグラウンドUSB/IPサーバー</string>
+    <string name="notif_server_active_title">USBAnywhere サーバー稼働中</string>
+    <string name="notif_server_active_text">ポート %1$d で待機中 (OTG USB/IP)</string>
+
+    <!-- Language -->
+    <string name="language_title">言語</string>
+    <string name="language_using_system">システム言語を使用中 (%1$s)</string>
+    <string name="language_using_english">英語を使用中</string>
+    <string name="language_switch_to_english">英語に切り替え</string>
+    <string name="language_switch_to_system">システム言語に切り替え</string>
+</resources>

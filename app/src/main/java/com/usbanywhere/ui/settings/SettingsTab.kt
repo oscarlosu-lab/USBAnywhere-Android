@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.ui.platform.LocalContext
 import com.usbanywhere.BuildConfig
+import com.usbanywhere.R
 import com.usbanywhere.ui.components.TvSwitch
 import com.usbanywhere.ui.components.tvFocusRing
 import androidx.compose.foundation.background
@@ -38,6 +39,7 @@ import androidx.compose.material.icons.filled.Headset
 import androidx.compose.material.icons.filled.Key
 import androidx.compose.material.icons.filled.Lan
 import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.filled.Language
 import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.PowerSettingsNew
 import androidx.compose.material.icons.filled.QrCode2
@@ -70,6 +72,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -137,7 +140,7 @@ fun SettingsTab(viewModel: SettingsViewModel) {
         // Section: Esports & Performance Tuning
         item {
             Text(
-                text = "ESPORTS & LOW-LATENCY TUNING",
+                text = stringResource(R.string.settings_section_esports),
                 color = Color.White,
                 fontSize = 13.sp,
                 fontWeight = FontWeight.Bold,
@@ -156,8 +159,8 @@ fun SettingsTab(viewModel: SettingsViewModel) {
                     SettingToggleRow(
                         icon = Icons.Default.Bolt,
                         iconColor = NeonGreen,
-                        title = "Esports 8000 Hz / Ultra Low Latency",
-                        subtitle = "TCP_NODELAY, 64KB Ring Buffers & Direct URB dispatch (bypasses 1ms OS timer batching)",
+                        title = stringResource(R.string.settings_esports_title),
+                        subtitle = stringResource(R.string.settings_esports_subtitle),
                         checked = esports8000Hz,
                         onCheckedChange = { viewModel.toggleEsports8000Hz() }
                     )
@@ -169,8 +172,8 @@ fun SettingsTab(viewModel: SettingsViewModel) {
                     SettingToggleRow(
                         icon = Icons.Default.Tune,
                         iconColor = NeonCyan,
-                        title = "WakeLock & High-Perf Wi-Fi",
-                        subtitle = "Prevents OS Wi-Fi sleep throttling and background CPU clock drops during gameplay",
+                        title = stringResource(R.string.settings_wakelock_title),
+                        subtitle = stringResource(R.string.settings_wakelock_subtitle),
                         checked = keepAwake,
                         onCheckedChange = { viewModel.toggleKeepAwake() }
                     )
@@ -182,8 +185,8 @@ fun SettingsTab(viewModel: SettingsViewModel) {
                     SettingToggleRow(
                         icon = Icons.Default.Tune,
                         iconColor = NeonGreen,
-                        title = "OLED Dim Mode (Burn-in Protection)",
-                        subtitle = "Dims screen brightness while keeping USB/IP server awake for long headless sessions",
+                        title = stringResource(R.string.settings_oled_title),
+                        subtitle = stringResource(R.string.settings_oled_subtitle),
                         checked = oledDimMode,
                         onCheckedChange = { viewModel.toggleOledDimMode() }
                     )
@@ -194,7 +197,7 @@ fun SettingsTab(viewModel: SettingsViewModel) {
         // Section: Startup & System Integration (Strictly Opt-in / Non-intrusive)
         item {
             Text(
-                text = "STARTUP & SYSTEM INTEGRATION (OPTIONAL & NON-INTRUSIVE)",
+                text = stringResource(R.string.settings_section_startup),
                 color = Color.White,
                 fontSize = 13.sp,
                 fontWeight = FontWeight.Bold,
@@ -228,14 +231,14 @@ fun SettingsTab(viewModel: SettingsViewModel) {
                             Spacer(modifier = Modifier.width(10.dp))
                             Column {
                                 Text(
-                                    text = "Zero-Intrusion Policy",
+                                    text = stringResource(R.string.settings_zero_intrusion_title),
                                     color = Color.White,
                                     fontSize = 12.sp,
                                     fontWeight = FontWeight.Bold
                                 )
                                 Spacer(modifier = Modifier.height(2.dp))
                                 Text(
-                                    text = "All auto-start hooks are strictly disabled by default. USBAnywhere never runs silently in the background, never wakes on boot, and never triggers OS popups unless you explicitly opt in.",
+                                    text = stringResource(R.string.settings_zero_intrusion_body),
                                     color = Color.LightGray,
                                     fontSize = 10.5.sp,
                                     lineHeight = 14.sp
@@ -249,8 +252,8 @@ fun SettingsTab(viewModel: SettingsViewModel) {
                     SettingToggleRow(
                         icon = Icons.Default.PowerSettingsNew,
                         iconColor = ElectricBlue,
-                        title = "Auto-Start on Device Boot",
-                        subtitle = "Starts USB/IP server service quietly in background upon boot (ideal for headless Shield/TV boxes)",
+                        title = stringResource(R.string.settings_autostart_boot_title),
+                        subtitle = stringResource(R.string.settings_autostart_boot_subtitle),
                         checked = autostartOnBoot,
                         onCheckedChange = { viewModel.toggleAutostartOnBoot() }
                     )
@@ -262,8 +265,8 @@ fun SettingsTab(viewModel: SettingsViewModel) {
                     SettingToggleRow(
                         icon = Icons.Default.Usb,
                         iconColor = NeonCyan,
-                        title = "Auto-Start on USB Plug-in",
-                        subtitle = "Starts server automatically whenever an OTG device is connected to the USB-C port",
+                        title = stringResource(R.string.settings_autostart_usb_title),
+                        subtitle = stringResource(R.string.settings_autostart_usb_subtitle),
                         checked = autostartOnUsb,
                         onCheckedChange = { viewModel.toggleAutostartOnUsb() }
                     )
@@ -275,8 +278,8 @@ fun SettingsTab(viewModel: SettingsViewModel) {
                     SettingToggleRow(
                         icon = Icons.Default.Tv,
                         iconColor = NeonGreen,
-                        title = "Kiosk Mode / Dedicated Appliance",
-                        subtitle = "Optimizes navigation and prevents accidental UI exits for dedicated 24/7 gaming setups",
+                        title = stringResource(R.string.settings_kiosk_title),
+                        subtitle = stringResource(R.string.settings_kiosk_subtitle),
                         checked = kioskMode,
                         onCheckedChange = { viewModel.toggleKioskMode() }
                     )
@@ -287,7 +290,7 @@ fun SettingsTab(viewModel: SettingsViewModel) {
         // Section: User Experience & Feedback
         item {
             Text(
-                text = "USER EXPERIENCE & FEEDBACK",
+                text = stringResource(R.string.settings_section_ux),
                 color = Color.White,
                 fontSize = 13.sp,
                 fontWeight = FontWeight.Bold,
@@ -303,11 +306,29 @@ fun SettingsTab(viewModel: SettingsViewModel) {
                 border = androidx.compose.foundation.BorderStroke(1.dp, CardBorder)
             ) {
                 Column(modifier = Modifier.padding(18.dp)) {
+                    val langCtx = androidx.compose.ui.platform.LocalContext.current
+                    val forceEnglish = com.usbanywhere.data.AppLanguage.isForceEnglish(langCtx)
+                    val systemLocale = com.usbanywhere.data.AppLanguage.systemLocale()
+                    SettingToggleRow(
+                        icon = Icons.Default.Language,
+                        iconColor = NeonCyan,
+                        title = stringResource(R.string.language_title),
+                        subtitle = if (forceEnglish) stringResource(R.string.language_using_english)
+                            else stringResource(R.string.language_using_system, systemLocale.getDisplayName(systemLocale)),
+                        checked = forceEnglish,
+                        badgeText = com.usbanywhere.data.AppLanguage.badge(com.usbanywhere.data.AppLanguage.currentLanguage(langCtx)),
+                        onCheckedChange = { (langCtx as? android.app.Activity)?.let { com.usbanywhere.data.AppLanguage.toggle(it) } }
+                    )
+
+                    Spacer(modifier = Modifier.height(14.dp))
+                    Box(modifier = Modifier.fillMaxWidth().height(1.dp).background(CardBorder))
+                    Spacer(modifier = Modifier.height(14.dp))
+
                     SettingToggleRow(
                         icon = Icons.Default.Notifications,
                         iconColor = ElectricBlue,
-                        title = "Mode Transition HUD Toasts",
-                        subtitle = "Shows non-intrusive Android alerts when switching between PC streaming and local TV control",
+                        title = stringResource(R.string.settings_toasts_title),
+                        subtitle = stringResource(R.string.settings_toasts_subtitle),
                         checked = notificationsEnabled,
                         onCheckedChange = { viewModel.toggleNotifications() }
                     )
@@ -319,8 +340,8 @@ fun SettingsTab(viewModel: SettingsViewModel) {
                     SettingToggleRow(
                         icon = Icons.Default.Vibration,
                         iconColor = NeonGreen,
-                        title = "Haptic Feedback & Rumble",
-                        subtitle = "Triggers controller vibration motors during hardware testing and connection events",
+                        title = stringResource(R.string.settings_haptics_title),
+                        subtitle = stringResource(R.string.settings_haptics_subtitle),
                         checked = hapticFeedbackEnabled,
                         onCheckedChange = { viewModel.toggleHapticFeedback() }
                     )
@@ -331,7 +352,7 @@ fun SettingsTab(viewModel: SettingsViewModel) {
         // Section: Network Ports & Services
         item {
             Text(
-                text = "NETWORK PORTS & SERVICES",
+                text = stringResource(R.string.settings_section_network),
                 color = Color.White,
                 fontSize = 13.sp,
                 fontWeight = FontWeight.Bold,
@@ -350,8 +371,8 @@ fun SettingsTab(viewModel: SettingsViewModel) {
                     PortSettingRow(
                         icon = Icons.Default.Lan,
                         iconColor = NeonCyan,
-                        title = "USB/IP Server Daemon Port",
-                        subtitle = "RFC standard USB/IP listening socket for client URB mediation",
+                        title = stringResource(R.string.settings_usbip_port_title),
+                        subtitle = stringResource(R.string.settings_usbip_port_subtitle),
                         port = serverPort,
                         defaultPort = com.usbanywhere.data.AppPreferences.DEFAULT_SERVER_PORT,
                         onReset = { viewModel.setServerPort(com.usbanywhere.data.AppPreferences.DEFAULT_SERVER_PORT) }
@@ -364,8 +385,8 @@ fun SettingsTab(viewModel: SettingsViewModel) {
                     PortSettingRow(
                         icon = Icons.Default.Router,
                         iconColor = ElectricBlue,
-                        title = "Sunshine Handoff Webhook Port",
-                        subtitle = "Local embedded HTTP daemon for Moonlight/Sunshine stream auto-handoff",
+                        title = stringResource(R.string.settings_sunshine_port_title),
+                        subtitle = stringResource(R.string.settings_sunshine_port_subtitle),
                         port = sunshinePort,
                         defaultPort = com.usbanywhere.data.AppPreferences.DEFAULT_SUNSHINE_PORT,
                         onReset = { viewModel.setSunshinePort(com.usbanywhere.data.AppPreferences.DEFAULT_SUNSHINE_PORT) }
@@ -377,7 +398,7 @@ fun SettingsTab(viewModel: SettingsViewModel) {
 
                     var bindInput by remember(bindAddress) { mutableStateOf(bindAddress) }
                     Text(
-                        text = "BIND INTERFACE IP (EMPTY = ALL)",
+                        text = stringResource(R.string.settings_bind_ip_label),
                         color = Color.Gray,
                         fontSize = 10.sp,
                         fontWeight = FontWeight.Bold
@@ -392,14 +413,14 @@ fun SettingsTab(viewModel: SettingsViewModel) {
                             value = bindInput,
                             onValueChange = { bindInput = it },
                             singleLine = true,
-                            placeholder = { Text("0.0.0.0 (all interfaces)", fontSize = 12.sp) },
+                            placeholder = { Text(stringResource(R.string.settings_bind_ip_placeholder), fontSize = 12.sp) },
                             modifier = Modifier.weight(1f)
                         )
                         Button(
                             onClick = { viewModel.setBindAddress(bindInput) },
                             colors = ButtonDefaults.buttonColors(containerColor = ElectricBlue)
                         ) {
-                            Text("Save", color = Color.Black, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                            Text(stringResource(R.string.settings_save), color = Color.Black, fontSize = 12.sp, fontWeight = FontWeight.Bold)
                         }
                     }
 
@@ -408,7 +429,7 @@ fun SettingsTab(viewModel: SettingsViewModel) {
                     Spacer(modifier = Modifier.height(14.dp))
 
                     Text(
-                        text = "APP UPDATES (GITHUB RELEASES + SHA-256)",
+                        text = stringResource(R.string.settings_section_updates),
                         color = Color.Gray,
                         fontSize = 10.sp,
                         fontWeight = FontWeight.Bold
@@ -417,9 +438,9 @@ fun SettingsTab(viewModel: SettingsViewModel) {
                     when (val st = updateState) {
                         is UpdateUiState.Idle, is UpdateUiState.UpToDate, is UpdateUiState.Error -> {
                             val label = when (st) {
-                                is UpdateUiState.UpToDate -> "Up to date (v${st.currentVersion}) — Check Again"
-                                is UpdateUiState.Error -> "Error: ${st.message} — Retry"
-                                else -> "Check for Updates"
+                                is UpdateUiState.UpToDate -> stringResource(R.string.settings_update_up_to_date, st.currentVersion)
+                                is UpdateUiState.Error -> stringResource(R.string.settings_update_error_retry, st.message)
+                                else -> stringResource(R.string.settings_update_check)
                             }
                             Button(
                                 onClick = { viewModel.checkForUpdates() },
@@ -428,24 +449,24 @@ fun SettingsTab(viewModel: SettingsViewModel) {
                                 Text(label, color = Color.White, fontSize = 12.sp)
                             }
                         }
-                        is UpdateUiState.Checking -> Text("Checking GitHub Releases...", color = NeonCyan, fontSize = 12.sp)
+                        is UpdateUiState.Checking -> Text(stringResource(R.string.settings_update_checking), color = NeonCyan, fontSize = 12.sp)
                         is UpdateUiState.Available -> {
                             Row(
                                 modifier = Modifier.fillMaxWidth(),
                                 horizontalArrangement = Arrangement.SpaceBetween,
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
-                                Text("v${st.info.latestVersion} available", color = NeonGreen, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                                Text(stringResource(R.string.settings_update_available, st.info.latestVersion), color = NeonGreen, fontSize = 12.sp, fontWeight = FontWeight.Bold)
                                 Button(
                                     onClick = { viewModel.downloadAndInstallUpdate(st.info) },
                                     colors = ButtonDefaults.buttonColors(containerColor = NeonGreen)
                                 ) {
-                                    Text("Download & Install", color = Color.Black, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                                    Text(stringResource(R.string.settings_update_download_install), color = Color.Black, fontSize = 12.sp, fontWeight = FontWeight.Bold)
                                 }
                             }
                         }
-                        is UpdateUiState.Downloading -> Text("Downloading & verifying SHA-256: ${st.progress}%", color = NeonCyan, fontSize = 12.sp)
-                        is UpdateUiState.ReadyToInstall -> Text("Verified v${st.version} — installer launched.", color = NeonGreen, fontSize = 12.sp)
+                        is UpdateUiState.Downloading -> Text(stringResource(R.string.settings_update_downloading, st.progress), color = NeonCyan, fontSize = 12.sp)
+                        is UpdateUiState.ReadyToInstall -> Text(stringResource(R.string.settings_update_ready, st.version), color = NeonGreen, fontSize = 12.sp)
                     }
                 }
             }
@@ -454,7 +475,7 @@ fun SettingsTab(viewModel: SettingsViewModel) {
         // Section: System Architecture & Root Status
         item {
             Text(
-                text = "SYSTEM ARCHITECTURE",
+                text = stringResource(R.string.settings_section_architecture),
                 color = Color.White,
                 fontSize = 13.sp,
                 fontWeight = FontWeight.Bold,
@@ -479,7 +500,7 @@ fun SettingsTab(viewModel: SettingsViewModel) {
                         )
                         Spacer(modifier = Modifier.width(10.dp))
                         Text(
-                            text = if (isRootAvailable) "Root Privileges Detected" else "Standard Userspace (No-Root Required)",
+                            text = if (isRootAvailable) stringResource(R.string.settings_root_detected) else stringResource(R.string.settings_root_userspace),
                             color = Color.White,
                             fontSize = 15.sp,
                             fontWeight = FontWeight.Bold
@@ -488,9 +509,9 @@ fun SettingsTab(viewModel: SettingsViewModel) {
                     Spacer(modifier = Modifier.height(6.dp))
                     Text(
                         text = if (isRootAvailable) {
-                            "Full access to kernel /dev/vhci_hcd driver enabled. Native system-level USB attachment available."
+                            stringResource(R.string.settings_root_detected_body)
                         } else {
-                            "Operating via Android android.hardware.usb.UsbManager Host API. Exporting and streaming OTG devices runs 100% without root permissions."
+                            stringResource(R.string.settings_root_userspace_body)
                         },
                         color = Color.LightGray,
                         fontSize = 12.sp,
@@ -499,9 +520,9 @@ fun SettingsTab(viewModel: SettingsViewModel) {
                     Spacer(modifier = Modifier.height(6.dp))
                     Text(
                         text = if (isNativeUsbfsAvailable) {
-                            "Native usbfs ISO / CLEAR_HALT: Active"
+                            stringResource(R.string.settings_usbfs_active)
                         } else {
-                            "Native usbfs ISO / CLEAR_HALT: Java UsbRequest Fallback"
+                            stringResource(R.string.settings_usbfs_fallback)
                         },
                         color = if (isNativeUsbfsAvailable) NeonGreen else NeonCyan,
                         fontSize = 11.sp,
@@ -537,7 +558,7 @@ fun SettingsTab(viewModel: SettingsViewModel) {
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
-                        text = "REMEMBERED USB DEVICES",
+                        text = stringResource(R.string.settings_section_remembered),
                         color = Color.White,
                         fontSize = 13.sp,
                         fontWeight = FontWeight.Bold,
@@ -550,7 +571,7 @@ fun SettingsTab(viewModel: SettingsViewModel) {
                         colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF1E293B), contentColor = Color.LightGray),
                         contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp)
                     ) {
-                        Text("Clear All", fontSize = 11.sp)
+                        Text(stringResource(R.string.settings_clear_all), fontSize = 11.sp)
                     }
                 }
             }
@@ -566,7 +587,7 @@ fun SettingsTab(viewModel: SettingsViewModel) {
                 Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     if (rememberedDevices.isEmpty()) {
                         Text(
-                            text = "No remembered USB devices yet. Toggling Share on a device saves its auto-share preference across reconnects.",
+                            text = stringResource(R.string.settings_remembered_empty),
                             color = Color.LightGray,
                             fontSize = 12.sp
                         )
@@ -584,7 +605,7 @@ fun SettingsTab(viewModel: SettingsViewModel) {
                                         fontSize = 13.sp,
                                         fontWeight = FontWeight.SemiBold
                                     )
-                                    val serialSuffix = if (dev.serial.isNotEmpty()) " • SN: ${dev.serial}" else ""
+                                    val serialSuffix = if (dev.serial.isNotEmpty()) stringResource(R.string.settings_serial_suffix, dev.serial) else ""
                                     Text(
                                         text = "%04X:%04X%s".format(dev.vendorId, dev.productId, serialSuffix),
                                         color = Color.Gray,
@@ -602,7 +623,7 @@ fun SettingsTab(viewModel: SettingsViewModel) {
                                             .padding(horizontal = 8.dp, vertical = 3.dp)
                                     ) {
                                         Text(
-                                            text = if (dev.autoShare) "Auto-Share" else "Blocked",
+                                            text = if (dev.autoShare) stringResource(R.string.settings_auto_share) else stringResource(R.string.settings_blocked),
                                             color = if (dev.autoShare) NeonGreen else Color.LightGray,
                                             fontSize = 11.sp,
                                             fontWeight = FontWeight.Medium
@@ -613,7 +634,7 @@ fun SettingsTab(viewModel: SettingsViewModel) {
                                     ) {
                                         Icon(
                                             imageVector = Icons.Default.Delete,
-                                            contentDescription = "Forget device",
+                                            contentDescription = stringResource(R.string.settings_forget_device),
                                             tint = Color.LightGray,
                                             modifier = Modifier.size(18.dp)
                                         )
@@ -642,7 +663,7 @@ fun SettingsTab(viewModel: SettingsViewModel) {
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
-                        text = "LIVE DIAGNOSTIC LOG",
+                        text = stringResource(R.string.settings_section_log),
                         color = Color.White,
                         fontSize = 13.sp,
                         fontWeight = FontWeight.Bold,
@@ -660,11 +681,11 @@ fun SettingsTab(viewModel: SettingsViewModel) {
                     ) {
                         Icon(
                             imageVector = Icons.Default.Share,
-                            contentDescription = "Export Diagnostics",
+                            contentDescription = stringResource(R.string.settings_export_diagnostics),
                             modifier = Modifier.size(14.dp)
                         )
                         Spacer(modifier = Modifier.width(5.dp))
-                        Text(text = "Export", fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                        Text(text = stringResource(R.string.settings_export), fontSize = 11.sp, fontWeight = FontWeight.Bold)
                     }
 
                     IconButton(
@@ -677,7 +698,7 @@ fun SettingsTab(viewModel: SettingsViewModel) {
                     ) {
                         Icon(
                             imageVector = Icons.Default.ContentCopy,
-                            contentDescription = "Copy Diagnostics",
+                            contentDescription = stringResource(R.string.settings_copy_diagnostics),
                             tint = NeonCyan,
                             modifier = Modifier.size(18.dp)
                         )
@@ -686,7 +707,7 @@ fun SettingsTab(viewModel: SettingsViewModel) {
                     IconButton(onClick = { viewModel.clearLogs() }, modifier = Modifier.tvFocusRing(CircleShape)) {
                         Icon(
                             imageVector = Icons.Default.Delete,
-                            contentDescription = "Clear",
+                            contentDescription = stringResource(R.string.settings_clear),
                             tint = Color.Gray,
                             modifier = Modifier.size(18.dp)
                         )
@@ -738,13 +759,13 @@ fun SettingsTab(viewModel: SettingsViewModel) {
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 Text(
-                    text = "USBAnywhere Android v${BuildConfig.VERSION_NAME} • Open Source",
+                    text = stringResource(R.string.settings_footer_version, BuildConfig.VERSION_NAME),
                     color = Color.Gray,
                     fontSize = 12.sp,
                     fontWeight = FontWeight.Medium
                 )
                 Text(
-                    text = "Free VirtualHere Alternative • High-Speed USB/IP Engine",
+                    text = stringResource(R.string.settings_footer_tagline),
                     color = Color.DarkGray,
                     fontSize = 11.sp
                 )
@@ -890,7 +911,7 @@ fun PortSettingRow(
                 IconButton(onClick = onReset, modifier = Modifier.size(28.dp).tvFocusRing(CircleShape)) {
                     Icon(
                         imageVector = Icons.Default.Refresh,
-                        contentDescription = "Reset port",
+                        contentDescription = stringResource(R.string.settings_reset_port),
                         tint = Color.Gray,
                         modifier = Modifier.size(16.dp)
                     )
@@ -941,7 +962,7 @@ fun WanMeshCard() {
                     Spacer(modifier = Modifier.width(10.dp))
                     Column {
                         Text(
-                            text = "WAN MESH & TAILSCALE ZERO-CONFIG",
+                            text = stringResource(R.string.settings_wan_title),
                             color = Color.White,
                             fontSize = 13.sp,
                             fontWeight = FontWeight.Bold,
@@ -957,13 +978,13 @@ fun WanMeshCard() {
                 }
 
                 IconButton(onClick = { WanInterfaceDetector.refresh() }, modifier = Modifier.tvFocusRing(CircleShape)) {
-                    Icon(imageVector = Icons.Default.Refresh, contentDescription = "Refresh", tint = Color.Gray, modifier = Modifier.size(18.dp))
+                    Icon(imageVector = Icons.Default.Refresh, contentDescription = stringResource(R.string.common_refresh), tint = Color.Gray, modifier = Modifier.size(18.dp))
                 }
             }
 
             Spacer(modifier = Modifier.height(12.dp))
             Text(
-                text = "Play remotely from outside your home over Tailscale (100.x.y.z) or WireGuard without port forwarding.",
+                text = stringResource(R.string.settings_wan_body),
                 color = Color.LightGray,
                 fontSize = 11.sp
             )
@@ -977,7 +998,7 @@ fun WanMeshCard() {
                     .background(Color(0xFF0D1117), RoundedCornerShape(8.dp))
                     .padding(10.dp)
             ) {
-                Text(text = "PAIRING CODE: ${pairingCode.chunked(3).joinToString(" ")}  •  UA2 TOKEN:", color = NeonGreen, fontSize = 10.sp, fontWeight = FontWeight.Bold)
+                Text(text = stringResource(R.string.settings_wan_pairing_code, pairingCode.chunked(3).joinToString(" ")), color = NeonGreen, fontSize = 10.sp, fontWeight = FontWeight.Bold)
                 Spacer(modifier = Modifier.height(2.dp))
                 Text(
                     text = token,
@@ -999,7 +1020,7 @@ fun WanMeshCard() {
                 ) {
                     Icon(imageVector = Icons.Default.QrCode2, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text(text = if (showQr) "Hide QR Code" else "Show QR Code", fontSize = 11.sp)
+                    Text(text = if (showQr) stringResource(R.string.settings_wan_hide_qr) else stringResource(R.string.settings_wan_show_qr), fontSize = 11.sp)
                 }
                 Button(
                     onClick = { pairingCode = com.usbanywhere.security.PairingCodeManager.createCode() },
@@ -1009,7 +1030,7 @@ fun WanMeshCard() {
                 ) {
                     Icon(imageVector = Icons.Default.Refresh, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text(text = "New 6-Digit Code", fontSize = 11.sp)
+                    Text(text = stringResource(R.string.settings_wan_new_code), fontSize = 11.sp)
                 }
             }
 
@@ -1054,14 +1075,14 @@ fun UsbAudioBridgeCard() {
                     Spacer(modifier = Modifier.width(10.dp))
                     Column {
                         Text(
-                            text = "UAC2 USB AUDIO & MIC BRIDGE",
+                            text = stringResource(R.string.settings_audio_title),
                             color = Color.White,
                             fontSize = 13.sp,
                             fontWeight = FontWeight.Bold,
                             letterSpacing = 0.5.sp
                         )
                         Text(
-                            text = if (isEnabled) "48 kHz • 16-bit PCM Stereo / Voice Chat" else "Audio Bridge Disabled",
+                            text = if (isEnabled) stringResource(R.string.settings_audio_enabled_desc) else stringResource(R.string.settings_audio_disabled),
                             color = if (isEnabled) NeonGreen else Color.Gray,
                             fontSize = 11.sp
                         )
@@ -1077,7 +1098,7 @@ fun UsbAudioBridgeCard() {
 
             if (isEnabled) {
                 Spacer(modifier = Modifier.height(14.dp))
-                Text(text = "JITTER BUFFER LATENCY TARGET:", color = Color.Gray, fontSize = 10.sp, fontWeight = FontWeight.Bold)
+                Text(text = stringResource(R.string.settings_audio_jitter_label), color = Color.Gray, fontSize = 10.sp, fontWeight = FontWeight.Bold)
                 Spacer(modifier = Modifier.height(6.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     UsbAudioBridge.AudioBufferLatency.values().forEach { profile ->

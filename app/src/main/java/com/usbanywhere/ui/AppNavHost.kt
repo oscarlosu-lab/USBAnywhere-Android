@@ -1,6 +1,7 @@
 package com.usbanywhere.ui
 
 import com.usbanywhere.BuildConfig
+import com.usbanywhere.R
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
@@ -24,6 +25,7 @@ import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
@@ -35,6 +37,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -54,11 +60,11 @@ import com.usbanywhere.ui.server.ServerViewModel
 import com.usbanywhere.ui.settings.SettingsTab
 import com.usbanywhere.ui.settings.SettingsViewModel
 
-enum class AppTab(val title: String, val icon: androidx.compose.ui.graphics.vector.ImageVector) {
-    SERVER("Server", Icons.Default.Usb),
-    CLIENT("Client", Icons.Default.Computer),
-    GAMEPAD("Gamepad", Icons.Default.SportsEsports),
-    SETTINGS("Settings", Icons.Default.Tune)
+enum class AppTab(@androidx.annotation.StringRes val titleRes: Int, val icon: androidx.compose.ui.graphics.vector.ImageVector) {
+    SERVER(R.string.nav_server, Icons.Default.Usb),
+    CLIENT(R.string.nav_client, Icons.Default.Computer),
+    GAMEPAD(R.string.nav_gamepad, Icons.Default.SportsEsports),
+    SETTINGS(R.string.nav_settings, Icons.Default.Tune)
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -104,6 +110,23 @@ fun AppNavHost(
                     containerColor = SurfaceDark
                 ),
                 actions = {
+                    val ctx = LocalContext.current
+                    val lang = com.usbanywhere.data.AppLanguage.currentLanguage(ctx)
+                    val toggleDesc = stringResource(
+                        if (com.usbanywhere.data.AppLanguage.isForceEnglish(ctx)) R.string.language_switch_to_system
+                        else R.string.language_switch_to_english
+                    )
+                    TextButton(
+                        onClick = { (ctx as? android.app.Activity)?.let { com.usbanywhere.data.AppLanguage.toggle(it) } },
+                        modifier = Modifier.semantics { contentDescription = toggleDesc }
+                    ) {
+                        Text(
+                            text = com.usbanywhere.data.AppLanguage.badge(lang),
+                            color = NeonCyan,
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
                     Box(
                         modifier = Modifier
                             .padding(end = 16.dp)
@@ -111,7 +134,7 @@ fun AppNavHost(
                             .padding(horizontal = 8.dp, vertical = 4.dp)
                     ) {
                         Text(
-                            text = "8000 Hz READY",
+                            text = stringResource(R.string.nav_polling_ready),
                             color = NeonGreen,
                             fontSize = 10.sp,
                             fontWeight = FontWeight.Bold
@@ -128,6 +151,7 @@ fun AppNavHost(
                 AppTab.values().forEachIndexed { index, tab ->
                     val isFocused = focusedTab == index
                     val isSelected = selectedTab == index
+                    val tabTitle = stringResource(tab.titleRes)
 
                     NavigationBarItem(
                         selected = isSelected,
@@ -135,13 +159,13 @@ fun AppNavHost(
                         icon = {
                             Icon(
                                 imageVector = tab.icon,
-                                contentDescription = tab.title,
+                                contentDescription = tabTitle,
                                 modifier = Modifier.size(if (isFocused) 26.dp else 22.dp)
                             )
                         },
                         label = {
                             Text(
-                                text = tab.title,
+                                text = tabTitle,
                                 fontWeight = if (isSelected || isFocused) FontWeight.Bold else FontWeight.Normal,
                                 color = if (isFocused) Color.White else Color.Unspecified
                             )

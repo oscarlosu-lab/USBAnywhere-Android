@@ -2,6 +2,7 @@ package com.usbanywhere.ui.settings
 
 import android.os.Build
 import com.usbanywhere.BuildConfig
+import com.usbanywhere.R
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
@@ -240,7 +241,7 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
                     AndroidUpdateChecker.launchApkInstaller(context, apk)
                 },
                 onFailure = { err ->
-                    _updateState.value = UpdateUiState.Error(err.message ?: "Verification failed")
+                    _updateState.value = UpdateUiState.Error(err.message ?: context.getString(R.string.settings_update_verification_failed))
                 }
             )
         }
@@ -291,7 +292,7 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
     }
 
     fun exportDiagnostics() {
-        _diagnosticExportStatus.value = "Exporting diagnostic bundle..."
+        _diagnosticExportStatus.value = context.getString(R.string.settings_diag_exporting)
         viewModelScope.launch(Dispatchers.IO) {
             val usb = AndroidDiagnosticsExporter.collectConnectedUsbSummary(context)
             val logcat = AndroidDiagnosticsExporter.captureOwnLogcat()
@@ -299,14 +300,12 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
             val res = AndroidDiagnosticsExporter.exportAndShare(context, snapshot)
             res.fold(
                 onSuccess = { zipFile ->
-                    val msg = "Diagnostics ready: ${zipFile.name}"
-                    _diagnosticExportStatus.value = msg
-                    addLog(msg)
+                    _diagnosticExportStatus.value = context.getString(R.string.settings_diag_ready, zipFile.name)
+                    addLog("Diagnostics ready: ${zipFile.name}")
                 },
                 onFailure = { err ->
-                    val msg = "Diagnostic export error: ${err.message}"
-                    _diagnosticExportStatus.value = msg
-                    addLog(msg)
+                    _diagnosticExportStatus.value = context.getString(R.string.settings_diag_error, err.message.toString())
+                    addLog("Diagnostic export error: ${err.message}")
                 }
             )
         }

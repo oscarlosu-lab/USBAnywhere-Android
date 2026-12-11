@@ -1,0 +1,194 @@
+<resources>
+
+    <!-- Navigation -->
+    <string name="nav_server">الخادم</string>
+    <string name="nav_client">العميل</string>
+    <string name="nav_gamepad">لوحة الألعاب</string>
+    <string name="nav_settings">الإعدادات</string>
+    <string name="nav_polling_ready">8000 Hz جاهز</string>
+
+    <!-- Common -->
+    <string name="common_cancel">إلغاء</string>
+    <string name="common_bus_badge">ناقل %1$s</string>
+    <string name="common_category_all">الكل</string>
+    <string name="common_category_controller">وحدة التحكم</string>
+    <string name="common_category_steering_wheel">عجلة القيادة</string>
+    <string name="common_category_mouse">فأرة</string>
+    <string name="common_category_keyboard">لوحة مفاتيح</string>
+    <string name="common_category_camera">كاميرا</string>
+    <string name="common_category_printer_3d">طابعة ثلاثية الأبعاد</string>
+    <string name="common_category_audio">صوت</string>
+    <string name="common_category_storage">تخزين</string>
+    <string name="common_copied">تم النسخ ✓</string>
+    <string name="common_refresh">تحديث</string>
+
+    <!-- Server tab -->
+    <string name="server_local_devices">أجهزة OTG المحلية (%1$d)</string>
+    <string name="server_status_active">الخادم نشط</string>
+    <string name="server_status_stopped">الخادم متوقف</string>
+    <string name="server_ready_to_share">جاهز لمشاركة أجهزة OTG</string>
+    <string name="server_stop">إيقاف</string>
+    <string name="server_start">بدء</string>
+    <string name="server_metric_clients">العملاء</string>
+    <string name="server_metric_polling">الاستقصاء</string>
+    <string name="server_metric_packets">الحزم</string>
+    <string name="server_policy_local">السياسة: محلية</string>
+    <string name="server_policy_stream_only">السياسة: بث فقط</string>
+    <string name="server_policy_always_pc">السياسة: الكمبيوتر دائماً</string>
+    <string name="server_streaming">البث</string>
+    <string name="server_grant_permission">منح صلاحية USB لـ Android</string>
+    <string name="server_permission_ok">تم منح الصلاحية</string>
+    <string name="server_copy_diag_short">نسخ التشخيص</string>
+    <string name="server_copy_diagnostic">نسخ التشخيص</string>
+    <string name="server_interfaces">الواجهات: %1$s</string>
+    <string name="server_no_devices_title">لم يتم اكتشاف أجهزة USB OTG</string>
+    <string name="server_no_devices_body">قم بتوصيل وحدة تحكم أو فأرة أو جهاز USB باستخدام محول OTG أو محور USB-C.</string>
+    <string name="server_hubs_only">تم اكتشاف %1$d محور USB فقط؛ لم يتم تعداد الأجهزة الطرفية الموصولة.</string>
+
+    <!-- Client tab -->
+    <string name="client_status_scanning">جارٍ فحص الشبكة الفرعية المحلية (mDNS Zeroconf + UDP 3241)...</string>
+    <string name="client_status_scan_complete">اكتمل الفحص. تم العثور على %1$d خادم.</string>
+    <string name="client_status_querying">جارٍ الاستعلام عن %1$s:%2$d...</string>
+    <string name="client_status_connected">تم الاتصال بـ %1$s! تم العثور على %2$d جهاز.</string>
+    <string name="client_status_no_devices">لم يتم العثور على أجهزة مُصدَّرة على %1$s.</string>
+    <string name="client_status_attaching">جارٍ إرفاق الجهاز البعيد %1$s...</string>
+    <string name="client_status_attached">تم إرفاق %1$s (%2$s)!</string>
+    <string name="client_status_attach_failed">فشل إرفاق الجهاز البعيد %1$s.</string>
+    <string name="client_status_reconnecting">فُقد الاتصال. جارٍ إعادة الاتصال بـ %1$s (المحاولة %2$d/%3$d)...</string>
+    <string name="client_status_reconnected">تمت إعادة الاتصال بـ %1$s بنجاح!</string>
+    <string name="client_status_reconnect_failed">تعذر إعادة الاتصال بـ %1$s بعد %2$d محاولة.</string>
+    <string name="client_status_detached">تم فصل الجهاز.</string>
+    <string name="client_connect_header">الاتصال بمضيف بعيد</string>
+    <string name="client_ip_placeholder">مثال: 192.168.1.100</string>
+    <string name="client_connect">اتصال</string>
+    <string name="client_scanning">جارٍ الفحص (mDNS + UDP)...</string>
+    <string name="client_auto_scan">فحص تلقائي للشبكة المحلية (mDNS + UDP 3241)</string>
+    <string name="client_discovered_servers">الخوادم المكتشفة (%1$d)</string>
+    <string name="client_exported_devices_on">أجهزة USB المُصدَّرة على %1$s</string>
+    <string name="client_devices_available">%1$d متاح</string>
+    <string name="client_category_chip">%1$s %2$s (%3$d)</string>
+    <string name="client_reconnecting_banner">إعادة الاتصال (المحاولة %1$d/%2$d)...</string>
+    <string name="client_active_tunnel">نفق USB نشط</string>
+    <string name="client_host_remote">بعيد</string>
+    <string name="client_host_restoring">المضيف: %1$s • جارٍ استعادة اتصال Wi-Fi...</string>
+    <string name="client_host_details">المضيف: %1$s • الناقل %2$s • %3$s</string>
+    <string name="client_detach">فصل</string>
+    <string name="client_server_selected">محدد</string>
+    <string name="client_server_inspect">فحص</string>
+    <string name="client_attached">مرتبط</string>
+    <string name="client_attach">ربط</string>
+    <string name="client_instructions_title">الاتصال بخادم USB بعيد</string>
+    <string name="client_instructions_body">ابدأ USBAnywhere على مضيف PC أو Linux في الشبكة نفسها، ثم اضغط «المسح التلقائي» أو أدخل عنوان IP لعرض الأجهزة USB المشتركة وربطها.</string>
+
+    <!-- Gamepad tab -->
+    <string name="gamepad_stop">إيقاف</string>
+    <string name="gamepad_reset">إعادة ضبط</string>
+    <string name="gamepad_live_polling_rate">معدل الاستقصاء المباشر</string>
+    <string name="gamepad_stat_average">المتوسط</string>
+    <string name="gamepad_stat_peak_max">الذروة القصوى</string>
+    <string name="gamepad_stat_jitter">التذبذب</string>
+    <string name="gamepad_stat_reports">التقارير</string>
+    <string name="gamepad_visual_tester">اختبار الإدخال المرئي</string>
+    <string name="gamepad_left_stick">العصا اليسرى</string>
+    <string name="gamepad_right_stick">العصا اليمنى</string>
+    <string name="gamepad_active_profile">ملف eSports نشط</string>
+    <string name="gamepad_hardware_tuned">مضبوط للأجهزة</string>
+    <string name="gamepad_sunshine_title">التناغم بين Sunshine و Moonlight</string>
+    <string name="gamepad_quick_toggle">تبديل سريع (استمر بالضغط على Guide + Select)</string>
+    <string name="gamepad_webhook_label">خطاف Webhook لـ Sunshine:</string>
+    <string name="gamepad_switch_to_pc">التبديل إلى بث PC</string>
+    <string name="gamepad_switch_to_tv">التبديل إلى تنقل التلفاز</string>
+    <string name="gamepad_multiplayer_title">مركز تعدد اللاعبين (P1 - P4)</string>
+    <string name="gamepad_multiplayer_subtitle">فتحات لاعبين ثابتة • بدون إعادة ترتيب عند إعادة الاتصال</string>
+    <string name="gamepad_slot_empty">فارغ</string>
+    <string name="gamepad_latency">زمن الاستجابة: %1$.2f ms</string>
+
+    <!-- Settings tab -->
+    <string name="settings_update_verification_failed">فشل التحقق</string>
+    <string name="settings_diag_exporting">جارٍ تصدير حزمة التشخيص...</string>
+    <string name="settings_diag_ready">التشخيص جاهز: %1$s</string>
+    <string name="settings_diag_error">خطأ في تصدير التشخيص: %1$s</string>
+    <string name="settings_section_esports">ESPORTS وضبط زمن الاستجابة المنخفض</string>
+    <string name="settings_esports_title">Esports 8000 Hz / زمن استجابة فائق الانخفاض</string>
+    <string name="settings_esports_subtitle">TCP_NODELAY، مخازن حلقة 64KB وإرسال URB مباشر (يتخطى تجميع مؤقت نظام التشغيل 1ms)</string>
+    <string name="settings_wakelock_title">WakeLock وWi-Fi عالي الأداء</string>
+    <string name="settings_wakelock_subtitle">يمنع تقييد نوم Wi-Fi في نظام التشغيل وانخفاض تردد CPU في الخلفية أثناء اللعب</string>
+    <string name="settings_oled_title">وضع تعتيم OLED (حماية من حرق الشاشة)</string>
+    <string name="settings_oled_subtitle">يخفض سطوع الشاشة مع إبقاء خادم USB/IP مستيقظًا لجلسات طويلة بدون شاشة</string>
+    <string name="settings_section_startup">البدء والتكامل مع النظام (اختياري وغير تدخلي)</string>
+    <string name="settings_zero_intrusion_title">سياسة عدم التدخل</string>
+    <string name="settings_zero_intrusion_body">جميع خطافات التشغيل التلقائي معطلة افتراضيًا. لا يعمل USBAnywhere صامتًا في الخلفية، ولا يستيقظ عند الإقلاع، ولا يُظهر نوافذ نظام التشغيل إلا إذا اخترت الاشتراك صراحةً.</string>
+    <string name="settings_autostart_boot_title">تشغيل تلقائي عند إقلاع الجهاز</string>
+    <string name="settings_autostart_boot_subtitle">يشغّل خدمة خادم USB/IP بهدوء في الخلفية عند الإقلاع (مثالي لصناديق Shield/TV بدون شاشة)</string>
+    <string name="settings_autostart_usb_title">تشغيل تلقائي عند توصيل USB</string>
+    <string name="settings_autostart_usb_subtitle">يشغّل الخادم تلقائيًا عند توصيل جهاز OTG بمنفذ USB-C</string>
+    <string name="settings_kiosk_title">وضع الكشك / جهاز مخصص</string>
+    <string name="settings_kiosk_subtitle">يُحسّن التنقل ويمنع الخروج غير المقصود من الواجهة لإعدادات لعب مخصصة 24/7</string>
+    <string name="settings_section_ux">تجربة المستخدم والتغذية الراجعة</string>
+    <string name="settings_toasts_title">تنبيهات HUD لانتقال الوضع</string>
+    <string name="settings_toasts_subtitle">يعرض تنبيهات Android غير تدخليّة عند التبديل بين بث الكمبيوتر والتحكم المحلي في التلفاز</string>
+    <string name="settings_haptics_title">الاستجابة اللمسية والاهتزاز</string>
+    <string name="settings_haptics_subtitle">يشغّل محركات اهتزاز وحدة التحكم أثناء اختبار الأجهزة وأحداث الاتصال</string>
+    <string name="settings_section_network">منافذ الشبكة والخدمات</string>
+    <string name="settings_usbip_port_title">منفذ خدمة خادم USB/IP</string>
+    <string name="settings_usbip_port_subtitle">مقبس استماع USB/IP قياسي وفق RFC لتوسيط URB للعميل</string>
+    <string name="settings_sunshine_port_title">منفذ Webhook لتسليم Sunshine</string>
+    <string name="settings_sunshine_port_subtitle">خادم HTTP مضمّن محلي لتسليم تدفق Moonlight/Sunshine تلقائيًا</string>
+    <string name="settings_bind_ip_label">IP واجهة الربط (فارغ = الكل)</string>
+    <string name="settings_bind_ip_placeholder">0.0.0.0 (جميع الواجهات)</string>
+    <string name="settings_save">حفظ</string>
+    <string name="settings_section_updates">تحديثات التطبيق (إصدارات GitHub + SHA-256)</string>
+    <string name="settings_update_check">التحقق من التحديثات</string>
+    <string name="settings_update_checking">جارٍ التحقق من إصدارات GitHub...</string>
+    <string name="settings_update_download_install">تنزيل وتثبيت</string>
+    <string name="settings_section_architecture">بنية النظام</string>
+    <string name="settings_root_detected">تم اكتشاف صلاحيات Root</string>
+    <string name="settings_root_userspace">فضاء المستخدم القياسي (لا يتطلب Root)</string>
+    <string name="settings_root_detected_body">تم تفعيل الوصول الكامل إلى مشغل النواة /dev/vhci_hcd. يتوفر ربط USB على مستوى النظام أصليًا.</string>
+    <string name="settings_root_userspace_body">العمل عبر Android android.hardware.usb.UsbManager Host API. تصدير وبث أجهزة OTG يعمل 100% بدون صلاحيات root.</string>
+    <string name="settings_usbfs_active">usbfs أصلي ISO / CLEAR_HALT: نشط</string>
+    <string name="settings_usbfs_fallback">usbfs أصلي ISO / CLEAR_HALT: احتياطي Java UsbRequest</string>
+    <string name="settings_section_remembered">أجهزة USB المحفوظة</string>
+    <string name="settings_clear_all">مسح الكل</string>
+    <string name="settings_remembered_empty">لا توجد أجهزة USB محفوظة بعد. تبديل Share على جهاز يحفظ تفضيل المشاركة التلقائية عبر إعادة الاتصال.</string>
+    <string name="settings_auto_share">مشاركة تلقائية</string>
+    <string name="settings_blocked">محظور</string>
+    <string name="settings_forget_device">نسيان الجهاز</string>
+    <string name="settings_section_log">سجل التشخيص المباشر</string>
+    <string name="settings_export_diagnostics">تصدير التشخيص</string>
+    <string name="settings_export">تصدير</string>
+    <string name="settings_copy_diagnostics">نسخ التشخيص</string>
+    <string name="settings_clear">مسح</string>
+    <string name="settings_footer_tagline">بديل VirtualHere مجاني • محرك USB/IP عالي السرعة</string>
+    <string name="settings_reset_port">إعادة تعيين المنفذ</string>
+    <string name="settings_wan_title">WAN MESH و TAILSCALE — إعداد تلقائي</string>
+    <string name="settings_wan_body">اللعب عن بُعد من خارج المنزل عبر Tailscale (100.x.y.z) أو WireGuard دون إعادة توجيه المنافذ.</string>
+    <string name="settings_wan_hide_qr">إخفاء رمز QR</string>
+    <string name="settings_wan_show_qr">إظهار رمز QR</string>
+    <string name="settings_wan_new_code">رمز جديد من 6 أرقام</string>
+    <string name="settings_audio_title">UAC2: جسر صوت USB وميكروفون</string>
+    <string name="settings_audio_enabled_desc">48 kHz • PCM 16-بت ستيريو / دردشة صوتية</string>
+    <string name="settings_audio_disabled">جسر الصوت معطل</string>
+    <string name="settings_audio_jitter_label">هدف تأخير مخزن JITTER:</string>
+    <string name="settings_update_up_to_date">محدّث (v%1$s) — تحقق مرة أخرى</string>
+    <string name="settings_update_error_retry">خطأ: %1$s — إعادة المحاولة</string>
+    <string name="settings_update_available">v%1$s متوفر</string>
+    <string name="settings_update_downloading">جارٍ التنزيل والتحقق من SHA-256: %1$d%%</string>
+    <string name="settings_update_ready">تم التحقق من v%1$s — تم تشغيل المثبت.</string>
+    <string name="settings_serial_suffix"> • SN: %1$s</string>
+    <string name="settings_footer_version">USBAnywhere Android v%1$s • مفتوح المصدر</string>
+    <string name="settings_wan_pairing_code">رمز الاقتران: %1$s  •  رمز UA2:</string>
+
+    <!-- Notifications -->
+    <string name="notif_channel_name">خادم USB/IP لـ USBAnywhere</string>
+    <string name="notif_channel_description">خادم USB/IP في الخلفية لتصدير أجهزة USB OTG المحلية</string>
+    <string name="notif_server_active_title">خادم USBAnywhere نشط</string>
+    <string name="notif_server_active_text">الاستماع على المنفذ %1$d (OTG USB/IP)</string>
+
+    <!-- Language -->
+    <string name="language_title">اللغة</string>
+    <string name="language_using_system">استخدام لغة النظام (%1$s)</string>
+    <string name="language_using_english">استخدام الإنجليزية</string>
+    <string name="language_switch_to_english">التبديل إلى الإنجليزية</string>
+    <string name="language_switch_to_system">التبديل إلى لغة النظام</string>
+</resources>

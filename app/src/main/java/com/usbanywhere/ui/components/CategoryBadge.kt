@@ -13,10 +13,27 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.usbanywhere.R
 import com.usbanywhere.catalog.UsbCategory
+
+/** Localized display title for a device category (falls back to the catalog title for tech tokens like "USB"). */
+@Composable
+fun categoryTitle(category: UsbCategory): String = when (category) {
+    UsbCategory.ALL -> stringResource(R.string.common_category_all)
+    UsbCategory.CONTROLLER -> stringResource(R.string.common_category_controller)
+    UsbCategory.STEERING_WHEEL -> stringResource(R.string.common_category_steering_wheel)
+    UsbCategory.MOUSE -> stringResource(R.string.common_category_mouse)
+    UsbCategory.KEYBOARD -> stringResource(R.string.common_category_keyboard)
+    UsbCategory.CAMERA -> stringResource(R.string.common_category_camera)
+    UsbCategory.PRINTER_3D -> stringResource(R.string.common_category_printer_3d)
+    UsbCategory.AUDIO -> stringResource(R.string.common_category_audio)
+    UsbCategory.STORAGE -> stringResource(R.string.common_category_storage)
+    UsbCategory.GENERIC -> category.title
+}
 
 @Composable
 fun CategoryBadge(category: UsbCategory, modifier: Modifier = Modifier) {
@@ -34,7 +51,7 @@ fun CategoryBadge(category: UsbCategory, modifier: Modifier = Modifier) {
             )
             Spacer(modifier = Modifier.width(4.dp))
             Text(
-                text = category.title.uppercase(),
+                text = categoryTitle(category).uppercase(),
                 color = badgeColor,
                 fontSize = 10.sp,
                 fontWeight = FontWeight.Bold,

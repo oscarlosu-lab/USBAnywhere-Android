@@ -1,0 +1,194 @@
+<resources>
+
+    <!-- Navigation -->
+    <string name="nav_server">Сервер</string>
+    <string name="nav_client">Клиент</string>
+    <string name="nav_gamepad">Геймпад</string>
+    <string name="nav_settings">Настройки</string>
+    <string name="nav_polling_ready">8000 Hz ГОТОВО</string>
+
+    <!-- Common -->
+    <string name="common_cancel">Отмена</string>
+    <string name="common_bus_badge">ШИНА %1$s</string>
+    <string name="common_category_all">Все</string>
+    <string name="common_category_controller">Контроллер</string>
+    <string name="common_category_steering_wheel">Руль</string>
+    <string name="common_category_mouse">Мышь</string>
+    <string name="common_category_keyboard">Клавиатура</string>
+    <string name="common_category_camera">Камера</string>
+    <string name="common_category_printer_3d">3D-принтер</string>
+    <string name="common_category_audio">Аудио</string>
+    <string name="common_category_storage">Накопитель</string>
+    <string name="common_copied">Скопировано ✓</string>
+    <string name="common_refresh">Обновить</string>
+
+    <!-- Server tab -->
+    <string name="server_local_devices">ЛОКАЛЬНЫЕ OTG-УСТРОЙСТВА (%1$d)</string>
+    <string name="server_status_active">СЕРВЕР АКТИВЕН</string>
+    <string name="server_status_stopped">СЕРВЕР ОСТАНОВЛЕН</string>
+    <string name="server_ready_to_share">Готов к общему доступу OTG-устройств</string>
+    <string name="server_stop">СТОП</string>
+    <string name="server_start">СТАРТ</string>
+    <string name="server_metric_clients">КЛИЕНТЫ</string>
+    <string name="server_metric_polling">ОПРОС</string>
+    <string name="server_metric_packets">ПАКЕТЫ</string>
+    <string name="server_policy_local">Политика: Локально</string>
+    <string name="server_policy_stream_only">Политика: Только поток</string>
+    <string name="server_policy_always_pc">Политика: Всегда ПК</string>
+    <string name="server_streaming">СТРИМИНГ</string>
+    <string name="server_grant_permission">Разрешить доступ Android к USB</string>
+    <string name="server_permission_ok">Разрешение OK</string>
+    <string name="server_copy_diag_short">Копировать диагностику</string>
+    <string name="server_copy_diagnostic">Копировать диагностику</string>
+    <string name="server_interfaces">Интерфейсы: %1$s</string>
+    <string name="server_no_devices_title">USB OTG устройства не обнаружены</string>
+    <string name="server_no_devices_body">Подключите контроллер, мышь или USB-устройство через OTG-адаптер или USB-C хаб.</string>
+    <string name="server_hubs_only">Обнаружено только %1$d USB-хабов; периферийные устройства не определены.</string>
+
+    <!-- Client tab -->
+    <string name="client_status_scanning">Сканирование локальной подсети (mDNS Zeroconf + UDP 3241)...</string>
+    <string name="client_status_scan_complete">Сканирование завершено. Найдено %1$d сервер(ов).</string>
+    <string name="client_status_querying">Запрос к %1$s:%2$d...</string>
+    <string name="client_status_connected">Подключено к %1$s! Найдено %2$d устройств.</string>
+    <string name="client_status_no_devices">На %1$s не найдено экспортированных устройств.</string>
+    <string name="client_status_attaching">Подключение удалённого устройства %1$s...</string>
+    <string name="client_status_attached">Подключено %1$s (%2$s)!</string>
+    <string name="client_status_attach_failed">Не удалось подключить удалённое устройство %1$s.</string>
+    <string name="client_status_reconnecting">Соединение потеряно. Повторное подключение к %1$s (попытка %2$d/%3$d)...</string>
+    <string name="client_status_reconnected">Повторное подключение к %1$s успешно!</string>
+    <string name="client_status_reconnect_failed">Не удалось повторно подключиться к %1$s после %2$d попыток.</string>
+    <string name="client_status_detached">Устройство отключено.</string>
+    <string name="client_connect_header">ПОДКЛЮЧЕНИЕ К УДАЛЁННОМУ ХОСТУ</string>
+    <string name="client_ip_placeholder">напр. 192.168.1.100</string>
+    <string name="client_connect">Подключить</string>
+    <string name="client_scanning">Сканирование (mDNS + UDP)...</string>
+    <string name="client_auto_scan">Автосканирование локальной сети (mDNS + UDP 3241)</string>
+    <string name="client_discovered_servers">ОБНАРУЖЕННЫЕ СЕРВЕРЫ (%1$d)</string>
+    <string name="client_exported_devices_on">ЭКСПОРТИРОВАННЫЕ USB-УСТРОЙСТВА НА %1$s</string>
+    <string name="client_devices_available">%1$d доступно</string>
+    <string name="client_category_chip">%1$s %2$s (%3$d)</string>
+    <string name="client_reconnecting_banner">ПОВТОРНОЕ ПОДКЛЮЧЕНИЕ (ПОПЫТКА %1$d/%2$d)...</string>
+    <string name="client_active_tunnel">АКТИВНЫЙ USB-ТУННЕЛЬ</string>
+    <string name="client_host_remote">Удалённый</string>
+    <string name="client_host_restoring">Хост: %1$s • Восстановление подключения Wi-Fi...</string>
+    <string name="client_host_details">Хост: %1$s • Шина %2$s • %3$s</string>
+    <string name="client_detach">Отсоединить</string>
+    <string name="client_server_selected">Выбрано</string>
+    <string name="client_server_inspect">Просмотр</string>
+    <string name="client_attached">Подключено</string>
+    <string name="client_attach">Подключить</string>
+    <string name="client_instructions_title">Подключение к удалённому USB-серверу</string>
+    <string name="client_instructions_body">Запустите USBAnywhere на ПК или хосте Linux в той же сети, затем нажмите «Авто-сканирование» или введите его IP-адрес, чтобы просмотреть и подключить общие USB-устройства.</string>
+
+    <!-- Gamepad tab -->
+    <string name="gamepad_stop">Стоп</string>
+    <string name="gamepad_reset">Сброс</string>
+    <string name="gamepad_live_polling_rate">ЧАСТОТА ОПРОСА В РЕАЛЬНОМ ВРЕМЕНИ</string>
+    <string name="gamepad_stat_average">СРЕДНЕЕ</string>
+    <string name="gamepad_stat_peak_max">МАКС. ПИК</string>
+    <string name="gamepad_stat_jitter">ДЖИТТЕР</string>
+    <string name="gamepad_stat_reports">ОТЧЁТЫ</string>
+    <string name="gamepad_visual_tester">ВИЗУАЛЬНЫЙ ТЕСТЕР ВВОДА</string>
+    <string name="gamepad_left_stick">ЛЕВЫЙ СТИК</string>
+    <string name="gamepad_right_stick">ПРАВЫЙ СТИК</string>
+    <string name="gamepad_active_profile">АКТИВНЫЙ КИБЕРСПОРТИВНЫЙ ПРОФИЛЬ</string>
+    <string name="gamepad_hardware_tuned">АППАРАТНО НАСТРОЕНО</string>
+    <string name="gamepad_sunshine_title">СИНЕРГИЯ SUNSHINE И MOONLIGHT</string>
+    <string name="gamepad_quick_toggle">Быстрое переключение (удерживайте Guide + Select)</string>
+    <string name="gamepad_webhook_label">ВЕБХУК SUNSHINE:</string>
+    <string name="gamepad_switch_to_pc">Переключиться на стриминг ПК</string>
+    <string name="gamepad_switch_to_tv">Переключиться на навигацию ТВ</string>
+    <string name="gamepad_multiplayer_title">МУЛЬТИПЛЕЕРНЫЙ ХАБ (P1 - P4)</string>
+    <string name="gamepad_multiplayer_subtitle">Детерминированные слоты игроков • Без путаницы переподключения</string>
+    <string name="gamepad_slot_empty">Пусто</string>
+    <string name="gamepad_latency">ЗАДЕРЖКА: %1$.2f ms</string>
+
+    <!-- Settings tab -->
+    <string name="settings_update_verification_failed">Проверка не удалась</string>
+    <string name="settings_diag_exporting">Экспорт диагностического пакета...</string>
+    <string name="settings_diag_ready">Диагностика готова: %1$s</string>
+    <string name="settings_diag_error">Ошибка экспорта диагностики: %1$s</string>
+    <string name="settings_section_esports">КИБЕРСПОРТ И НАСТРОЙКА НИЗКОЙ ЗАДЕРЖКИ</string>
+    <string name="settings_esports_title">Киберспорт 8000 Hz / сверхнизкая задержка</string>
+    <string name="settings_esports_subtitle">TCP_NODELAY, кольцевые буферы 64KB и прямая отправка URB (обходит пакетирование таймера ОС 1 ms)</string>
+    <string name="settings_wakelock_title">WakeLock и высокопроизводительный Wi-Fi</string>
+    <string name="settings_wakelock_subtitle">Предотвращает ограничение сна Wi-Fi ОС и снижение частоты CPU в фоне во время игры</string>
+    <string name="settings_oled_title">Режим затемнения OLED (защита от выгорания)</string>
+    <string name="settings_oled_subtitle">Снижает яркость экрана, сохраняя сервер USB/IP активным для долгих сеансов без экрана</string>
+    <string name="settings_section_startup">ЗАПУСК И СИСТЕМНАЯ ИНТЕГРАЦИЯ (НЕОБЯЗАТЕЛЬНО И НЕВМЕШАТЕЛЬНО)</string>
+    <string name="settings_zero_intrusion_title">Политика нулевого вмешательства</string>
+    <string name="settings_zero_intrusion_body">Все хуки автозапуска по умолчанию строго отключены. USBAnywhere никогда не работает тихо в фоне, не пробуждается при загрузке и не вызывает системные всплывающие окна, пока вы явно не включите это.</string>
+    <string name="settings_autostart_boot_title">Автозапуск при загрузке устройства</string>
+    <string name="settings_autostart_boot_subtitle">Тихо запускает службу сервера USB/IP в фоне при загрузке (идеально для безэкранных Shield/TV-боксов)</string>
+    <string name="settings_autostart_usb_title">Автозапуск при подключении USB</string>
+    <string name="settings_autostart_usb_subtitle">Автоматически запускает сервер при подключении OTG-устройства к порту USB-C</string>
+    <string name="settings_kiosk_title">Режим киоска / выделенное устройство</string>
+    <string name="settings_kiosk_subtitle">Оптимизирует навигацию и предотвращает случайный выход из интерфейса для выделенных игровых установок 24/7</string>
+    <string name="settings_section_ux">ПОЛЬЗОВАТЕЛЬСКИЙ ОПЫТ И ОБРАТНАЯ СВЯЗЬ</string>
+    <string name="settings_toasts_title">Всплывающие уведомления HUD при смене режима</string>
+    <string name="settings_toasts_subtitle">Показывает ненавязчивые оповещения Android при переключении между стримингом на ПК и локальным управлением ТВ</string>
+    <string name="settings_haptics_title">Тактильная отдача и вибрация</string>
+    <string name="settings_haptics_subtitle">Запускает моторы вибрации контроллера во время тестирования оборудования и событий подключения</string>
+    <string name="settings_section_network">СЕТЕВЫЕ ПОРТЫ И СЛУЖБЫ</string>
+    <string name="settings_usbip_port_title">Порт демона сервера USB/IP</string>
+    <string name="settings_usbip_port_subtitle">Сокет прослушивания USB/IP по стандарту RFC для посредничества URB клиентов</string>
+    <string name="settings_sunshine_port_title">Порт вебхука передачи Sunshine</string>
+    <string name="settings_sunshine_port_subtitle">Локальный встроенный HTTP-демон для автоматической передачи потока Moonlight/Sunshine</string>
+    <string name="settings_bind_ip_label">IP ИНТЕРФЕЙСА ПРИВЯЗКИ (ПУСТО = ВСЕ)</string>
+    <string name="settings_bind_ip_placeholder">0.0.0.0 (все интерфейсы)</string>
+    <string name="settings_save">Сохранить</string>
+    <string name="settings_section_updates">ОБНОВЛЕНИЯ ПРИЛОЖЕНИЯ (РЕЛИЗЫ GITHUB + SHA-256)</string>
+    <string name="settings_update_check">Проверить обновления</string>
+    <string name="settings_update_checking">Проверка релизов GitHub...</string>
+    <string name="settings_update_download_install">Скачать и установить</string>
+    <string name="settings_section_architecture">СИСТЕМНАЯ АРХИТЕКТУРА</string>
+    <string name="settings_root_detected">Обнаружены root-привилегии</string>
+    <string name="settings_root_userspace">Стандартное пользовательское пространство (root не требуется)</string>
+    <string name="settings_root_detected_body">Включён полный доступ к драйверу ядра /dev/vhci_hcd. Доступно нативное системное подключение USB.</string>
+    <string name="settings_root_userspace_body">Работа через Android android.hardware.usb.UsbManager Host API. Экспорт и потоковая передача OTG-устройств работает на 100% без root-прав.</string>
+    <string name="settings_usbfs_active">Нативный usbfs ISO / CLEAR_HALT: Активно</string>
+    <string name="settings_usbfs_fallback">Нативный usbfs ISO / CLEAR_HALT: резервный Java UsbRequest</string>
+    <string name="settings_section_remembered">ЗАПОМНЕННЫЕ USB-УСТРОЙСТВА</string>
+    <string name="settings_clear_all">Очистить всё</string>
+    <string name="settings_remembered_empty">Запомненных USB-устройств пока нет. Включение «Поделиться» для устройства сохраняет его предпочтение автопубликации при переподключениях.</string>
+    <string name="settings_auto_share">Автопубликация</string>
+    <string name="settings_blocked">Заблокировано</string>
+    <string name="settings_forget_device">Забыть устройство</string>
+    <string name="settings_section_log">ДИАГНОСТИЧЕСКИЙ ЖУРНАЛ В РЕАЛЬНОМ ВРЕМЕНИ</string>
+    <string name="settings_export_diagnostics">Экспорт диагностики</string>
+    <string name="settings_export">Экспорт</string>
+    <string name="settings_copy_diagnostics">Копировать диагностику</string>
+    <string name="settings_clear">Очистить</string>
+    <string name="settings_footer_tagline">Бесплатная альтернатива VirtualHere • Высокоскоростной движок USB/IP</string>
+    <string name="settings_reset_port">Сбросить порт</string>
+    <string name="settings_wan_title">WAN MESH И TAILSCALE ZERO-CONFIG</string>
+    <string name="settings_wan_body">Играйте удалённо извне дома через Tailscale (100.x.y.z) или WireGuard без проброса портов.</string>
+    <string name="settings_wan_hide_qr">Скрыть QR-код</string>
+    <string name="settings_wan_show_qr">Показать QR-код</string>
+    <string name="settings_wan_new_code">Новый 6-значный код</string>
+    <string name="settings_audio_title">UAC2 USB АУДИО И МИКРОФОННЫЙ МОСТ</string>
+    <string name="settings_audio_enabled_desc">48 kHz • 16-bit PCM Стерео / Голосовой чат</string>
+    <string name="settings_audio_disabled">Аудиомост отключён</string>
+    <string name="settings_audio_jitter_label">ЦЕЛЕВАЯ ЗАДЕРЖКА JITTER-БУФЕРА:</string>
+    <string name="settings_update_up_to_date">Актуальная версия (v%1$s) — Проверить снова</string>
+    <string name="settings_update_error_retry">Ошибка: %1$s — Повторить</string>
+    <string name="settings_update_available">Доступна v%1$s</string>
+    <string name="settings_update_downloading">Загрузка и проверка SHA-256: %1$d%%</string>
+    <string name="settings_update_ready">Проверена v%1$s — установщик запущен.</string>
+    <string name="settings_serial_suffix"> • SN: %1$s</string>
+    <string name="settings_footer_version">USBAnywhere Android v%1$s • Открытый исходный код</string>
+    <string name="settings_wan_pairing_code">КОД СОПРЯЖЕНИЯ: %1$s  •  UA2 TOKEN:</string>
+
+    <!-- Notifications -->
+    <string name="notif_channel_name">USBAnywhere USB/IP Сервер</string>
+    <string name="notif_channel_description">Фоновый сервер USB/IP для экспорта локальных USB OTG устройств</string>
+    <string name="notif_server_active_title">Сервер USBAnywhere активен</string>
+    <string name="notif_server_active_text">Прослушивание порта %1$d (OTG USB/IP)</string>
+
+    <!-- Language -->
+    <string name="language_title">Язык</string>
+    <string name="language_using_system">Используется язык системы (%1$s)</string>
+    <string name="language_using_english">Используется английский</string>
+    <string name="language_switch_to_english">Переключить на английский</string>
+    <string name="language_switch_to_system">Переключить на язык системы</string>
+</resources>

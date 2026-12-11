@@ -1,5 +1,6 @@
 package com.usbanywhere.ui.gamepad
 
+import com.usbanywhere.R
 import com.usbanywhere.ui.components.tvFocusRing
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
@@ -50,6 +51,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -199,7 +201,7 @@ fun PollingRateHeroCard(
                         )
                         Spacer(modifier = Modifier.width(4.dp))
                         Text(
-                            text = if (isSimulating) "Stop" else "1000 Hz",
+                            text = if (isSimulating) stringResource(R.string.gamepad_stop) else "1000 Hz",
                             fontSize = 11.sp,
                             fontWeight = FontWeight.Bold,
                             maxLines = 1
@@ -219,7 +221,7 @@ fun PollingRateHeroCard(
                     ) {
                         Icon(imageVector = Icons.Default.Refresh, contentDescription = null, modifier = Modifier.size(14.dp))
                         Spacer(modifier = Modifier.width(4.dp))
-                        Text("Reset", fontSize = 11.sp, fontWeight = FontWeight.Bold, maxLines = 1)
+                        Text(stringResource(R.string.gamepad_reset), fontSize = 11.sp, fontWeight = FontWeight.Bold, maxLines = 1)
                     }
                 }
             }
@@ -234,7 +236,7 @@ fun PollingRateHeroCard(
             ) {
                 Column {
                     Text(
-                        text = "LIVE POLLING RATE",
+                        text = stringResource(R.string.gamepad_live_polling_rate),
                         color = Color.Gray,
                         fontSize = 11.sp,
                         fontWeight = FontWeight.Bold,
@@ -267,7 +269,7 @@ fun PollingRateHeroCard(
                         .padding(horizontal = 12.dp, vertical = 6.dp)
                 ) {
                     Text(
-                        text = String.format("LATENCY: %.2f ms", latencyUs / 1000.0),
+                        text = stringResource(R.string.gamepad_latency, latencyUs / 1000.0),
                         color = NeonGreen,
                         fontSize = 12.sp,
                         fontWeight = FontWeight.Bold,
@@ -286,10 +288,10 @@ fun PollingRateHeroCard(
                     .padding(12.dp),
                 horizontalArrangement = Arrangement.SpaceAround
             ) {
-                StatColumn(label = "AVERAGE", value = String.format("%.0f Hz", stats.avgHz), color = Color.White)
-                StatColumn(label = "PEAK MAX", value = String.format("%.0f Hz", stats.maxHz), color = NeonCyan)
-                StatColumn(label = "JITTER", value = String.format("±%.2f ms", stats.jitterMs), color = Color(0xFFFFB300))
-                StatColumn(label = "REPORTS", value = "${stats.totalReports}", color = Color.LightGray)
+                StatColumn(label = stringResource(R.string.gamepad_stat_average), value = String.format("%.0f Hz", stats.avgHz), color = Color.White)
+                StatColumn(label = stringResource(R.string.gamepad_stat_peak_max), value = String.format("%.0f Hz", stats.maxHz), color = NeonCyan)
+                StatColumn(label = stringResource(R.string.gamepad_stat_jitter), value = String.format("±%.2f ms", stats.jitterMs), color = Color(0xFFFFB300))
+                StatColumn(label = stringResource(R.string.gamepad_stat_reports), value = "${stats.totalReports}", color = Color.LightGray)
             }
         }
     }
@@ -314,7 +316,7 @@ fun GamepadVisualizerCard(state: GamepadState) {
     ) {
         Column(modifier = Modifier.padding(20.dp)) {
             Text(
-                text = "VISUAL INPUT TESTER",
+                text = stringResource(R.string.gamepad_visual_tester),
                 color = Color.White,
                 fontSize = 14.sp,
                 fontWeight = FontWeight.Bold,
@@ -355,7 +357,7 @@ fun GamepadVisualizerCard(state: GamepadState) {
             ) {
                 // Left Stick
                 AnalogStickView(
-                    label = "LEFT STICK",
+                    label = stringResource(R.string.gamepad_left_stick),
                     stickX = state.leftStickX,
                     stickY = state.leftStickY,
                     isPressed = state.btnL3
@@ -389,7 +391,7 @@ fun GamepadVisualizerCard(state: GamepadState) {
 
                 // Right Stick
                 AnalogStickView(
-                    label = "RIGHT STICK",
+                    label = stringResource(R.string.gamepad_right_stick),
                     stickX = state.rightStickX,
                     stickY = state.rightStickY,
                     isPressed = state.btnR3
@@ -622,7 +624,7 @@ fun EsportsProfileCard(profileName: String) {
             Spacer(modifier = Modifier.width(10.dp))
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = "ACTIVE ESPORTS PROFILE",
+                    text = stringResource(R.string.gamepad_active_profile),
                     color = Color.Gray,
                     fontSize = 10.sp,
                     fontWeight = FontWeight.Bold,
@@ -641,7 +643,7 @@ fun EsportsProfileCard(profileName: String) {
                     .padding(horizontal = 8.dp, vertical = 4.dp)
             ) {
                 Text(
-                    text = "HARDWARE TUNED",
+                    text = stringResource(R.string.gamepad_hardware_tuned),
                     color = NeonCyan,
                     fontSize = 10.sp,
                     fontWeight = FontWeight.Bold
@@ -686,7 +688,7 @@ fun SunshineHandoffCard(
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
-                        text = "SUNSHINE & MOONLIGHT SYNERGY",
+                        text = stringResource(R.string.gamepad_sunshine_title),
                         color = Color.White,
                         fontSize = 13.sp,
                         fontWeight = FontWeight.Bold,
@@ -728,7 +730,7 @@ fun SunshineHandoffCard(
                         horizontalArrangement = Arrangement.SpaceBetween
                     ) {
                         Text(
-                            text = "Quick-Toggle (Hold Guide + Select)",
+                            text = stringResource(R.string.gamepad_quick_toggle),
                             color = NeonCyan,
                             fontSize = 11.sp,
                             fontWeight = FontWeight.Bold
@@ -763,7 +765,7 @@ fun SunshineHandoffCard(
                     .padding(horizontal = 12.dp, vertical = 8.dp)
             ) {
                 Text(
-                    text = "SUNSHINE WEBHOOK HOOK:",
+                    text = stringResource(R.string.gamepad_webhook_label),
                     color = Color.Gray,
                     fontSize = 9.sp,
                     fontWeight = FontWeight.Bold
@@ -803,7 +805,7 @@ fun SunshineHandoffCard(
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    text = if (mode == HandoffMode.LOCAL_ANDROID_TV) "Switch to PC Streaming" else "Switch to TV Navigation",
+                    text = if (mode == HandoffMode.LOCAL_ANDROID_TV) stringResource(R.string.gamepad_switch_to_pc) else stringResource(R.string.gamepad_switch_to_tv),
                     fontSize = 13.sp,
                     fontWeight = FontWeight.Bold
                 )
@@ -831,14 +833,14 @@ fun MultiplayerSlotsCard(slots: List<GamepadSlot>) {
                 Spacer(modifier = Modifier.width(8.dp))
                 Column {
                     Text(
-                        text = "MULTIPLAYER HUB (P1 - P4)",
+                        text = stringResource(R.string.gamepad_multiplayer_title),
                         color = Color.White,
                         fontSize = 13.sp,
                         fontWeight = FontWeight.Bold,
                         letterSpacing = 0.5.sp
                     )
                     Text(
-                        text = "Deterministic Player Slots • Zero Reconnection Scramble",
+                        text = stringResource(R.string.gamepad_multiplayer_subtitle),
                         color = Color.Gray,
                         fontSize = 11.sp
                     )
@@ -888,7 +890,7 @@ fun MultiplayerSlotsCard(slots: List<GamepadSlot>) {
                         Spacer(modifier = Modifier.height(6.dp))
 
                         Text(
-                            text = if (slot.isOccupied) slot.deviceName.take(12) else "Empty",
+                            text = if (slot.isOccupied) slot.deviceName.take(12) else stringResource(R.string.gamepad_slot_empty),
                             color = if (slot.isOccupied) Color.White else Color.Gray,
                             fontSize = 10.sp,
                             fontWeight = FontWeight.SemiBold,

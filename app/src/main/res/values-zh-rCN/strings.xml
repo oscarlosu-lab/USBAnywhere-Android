@@ -1,0 +1,194 @@
+<resources>
+
+    <!-- Navigation -->
+    <string name="nav_server">服务器</string>
+    <string name="nav_client">客户端</string>
+    <string name="nav_gamepad">游戏手柄</string>
+    <string name="nav_settings">设置</string>
+    <string name="nav_polling_ready">8000 Hz 就绪</string>
+
+    <!-- Common -->
+    <string name="common_cancel">取消</string>
+    <string name="common_bus_badge">总线 %1$s</string>
+    <string name="common_category_all">全部</string>
+    <string name="common_category_controller">控制器</string>
+    <string name="common_category_steering_wheel">方向盘</string>
+    <string name="common_category_mouse">鼠标</string>
+    <string name="common_category_keyboard">键盘</string>
+    <string name="common_category_camera">摄像头</string>
+    <string name="common_category_printer_3d">3D 打印机</string>
+    <string name="common_category_audio">音频</string>
+    <string name="common_category_storage">存储</string>
+    <string name="common_copied">已复制 ✓</string>
+    <string name="common_refresh">刷新</string>
+
+    <!-- Server tab -->
+    <string name="server_local_devices">本地 OTG 设备 (%1$d)</string>
+    <string name="server_status_active">服务器运行中</string>
+    <string name="server_status_stopped">服务器已停止</string>
+    <string name="server_ready_to_share">准备共享 OTG 设备</string>
+    <string name="server_stop">停止</string>
+    <string name="server_start">启动</string>
+    <string name="server_metric_clients">客户端</string>
+    <string name="server_metric_polling">轮询</string>
+    <string name="server_metric_packets">数据包</string>
+    <string name="server_policy_local">策略：本地</string>
+    <string name="server_policy_stream_only">策略：仅串流</string>
+    <string name="server_policy_always_pc">策略：始终 PC</string>
+    <string name="server_streaming">流式传输</string>
+    <string name="server_grant_permission">授予 Android USB 权限</string>
+    <string name="server_permission_ok">权限已授予</string>
+    <string name="server_copy_diag_short">复制诊断</string>
+    <string name="server_copy_diagnostic">复制诊断信息</string>
+    <string name="server_interfaces">接口：%1$s</string>
+    <string name="server_no_devices_title">未检测到 OTG 设备</string>
+    <string name="server_no_devices_body">请将控制器、鼠标或 USB 设备插入 OTG 适配器或 USB-C 集合器。</string>
+    <string name="server_hubs_only">仅检测到 %1$d 个 USB 集合器；下游外设未枚举。</string>
+
+    <!-- Client tab -->
+    <string name="client_status_scanning">扫描本地子网 (mDNS 零配置 + UDP 3241)...</string>
+    <string name="client_status_scan_complete">扫描完成。发现 %1$d 个服务器。</string>
+    <string name="client_status_querying">查询 %1$s:%2$d... </string>
+    <string name="client_status_connected">已连接到 %1$s！发现 %2$d 个设备。</string>
+    <string name="client_status_no_devices">%1$s 上未找到导出设备。</string>
+    <string name="client_status_attaching">正在附加远程设备 %1$s...</string>
+    <string name="client_status_attached">已附加 %1$s (%2$s)！</string>
+    <string name="client_status_attach_failed">附加远程设备 %1$s 失败。</string>
+    <string name="client_status_reconnecting">连接丢失。重新连接到 %1$s (尝试 %2$d/%3$d)...</string>
+    <string name="client_status_reconnected">成功重新连接到 %1$s！</string>
+    <string name="client_status_reconnect_failed">在 %2$d 次尝试后无法重新连接到 %1$s。</string>
+    <string name="client_status_detached">设备已断开。</string>
+    <string name="client_connect_header">连接远程主机</string>
+    <string name="client_ip_placeholder">例如 192.168.1.100</string>
+    <string name="client_connect">连接</string>
+    <string name="client_scanning">扫描 (mDNS + UDP)...</string>
+    <string name="client_auto_scan">自动扫描本地网络 (mDNS + UDP 3241)</string>
+    <string name="client_discovered_servers">发现的服务器 (%1$d)</string>
+    <string name="client_exported_devices_on">%1$s 上导出设备</string>
+    <string name="client_devices_available">%1$d 可用</string>
+    <string name="client_category_chip">%1$s %2$s (%3$d)</string>
+    <string name="client_reconnecting_banner">正在重连（第 %1$d/%2$d 次尝试）...</string>
+    <string name="client_active_tunnel">活动 USB 隧道</string>
+    <string name="client_host_remote">远程</string>
+    <string name="client_host_restoring">主机：%1$s • 正在恢复 Wi-Fi 连接...</string>
+    <string name="client_host_details">主机：%1$s • 总线 %2$s • %3$s</string>
+    <string name="client_detach">断开</string>
+    <string name="client_server_selected">已选中</string>
+    <string name="client_server_inspect">检查</string>
+    <string name="client_attached">已连接</string>
+    <string name="client_attach">连接</string>
+    <string name="client_instructions_title">连接到远程 USB 服务器</string>
+    <string name="client_instructions_body">在同一网络的 PC 或 Linux 主机上启动 USBAnywhere，然后点按“自动扫描”或输入其 IP 地址，以查看并连接共享的 USB 外设。</string>
+
+    <!-- Gamepad tab -->
+    <string name="gamepad_stop">停止</string>
+    <string name="gamepad_reset">重置</string>
+    <string name="gamepad_live_polling_rate">实时轮询速率</string>
+    <string name="gamepad_stat_average">平均值</string>
+    <string name="gamepad_stat_peak_max">最大峰值</string>
+    <string name="gamepad_stat_jitter">抖动</string>
+    <string name="gamepad_stat_reports">报告数</string>
+    <string name="gamepad_visual_tester">可视化输入测试器</string>
+    <string name="gamepad_left_stick">左摇杆</string>
+    <string name="gamepad_right_stick">右摇杆</string>
+    <string name="gamepad_active_profile">当前电竞配置</string>
+    <string name="gamepad_hardware_tuned">硬件调优</string>
+    <string name="gamepad_sunshine_title">Sunshine 与 Moonlight 协同</string>
+    <string name="gamepad_quick_toggle">快速切换（按住 Guide + Select）</string>
+    <string name="gamepad_webhook_label">Sunshine Webhook 钩子：</string>
+    <string name="gamepad_switch_to_pc">切换到 PC 串流</string>
+    <string name="gamepad_switch_to_tv">切换到电视导航</string>
+    <string name="gamepad_multiplayer_title">多人游戏中心（P1 - P4）</string>
+    <string name="gamepad_multiplayer_subtitle">确定性玩家槽位 • 零重连争抢</string>
+    <string name="gamepad_slot_empty">空</string>
+    <string name="gamepad_latency">延迟：%1$.2f ms</string>
+
+    <!-- Settings tab -->
+    <string name="settings_update_verification_failed">验证失败</string>
+    <string name="settings_diag_exporting">正在导出诊断包...</string>
+    <string name="settings_diag_ready">诊断就绪：%1$s</string>
+    <string name="settings_diag_error">诊断导出错误：%1$s</string>
+    <string name="settings_section_esports">电竞与低延迟调优</string>
+    <string name="settings_esports_title">电竞 8000 Hz / 超低延迟</string>
+    <string name="settings_esports_subtitle">TCP_NODELAY、64KB 环形缓冲区与直接 URB 调度（绕过 1ms 操作系统定时器批处理）</string>
+    <string name="settings_wakelock_title">WakeLock 与高性能 Wi-Fi</string>
+    <string name="settings_wakelock_subtitle">防止操作系统在游戏过程中对 Wi-Fi 休眠限流及后台 CPU 降频</string>
+    <string name="settings_oled_title">OLED 亮度降低模式（防烧屏）</string>
+    <string name="settings_oled_subtitle">降低屏幕亮度，同时保持 USB/IP 服务器在长时间无头会话中保持唤醒</string>
+    <string name="settings_section_startup">启动与系统集成（可选且非侵入）</string>
+    <string name="settings_zero_intrusion_title">零侵入策略</string>
+    <string name="settings_zero_intrusion_body">所有自动启动钩子默认严格禁用。USBAnywhere 不会在后台静默运行，不会在开机时唤醒，也不会触发操作系统弹窗，除非你明确选择启用。</string>
+    <string name="settings_autostart_boot_title">设备启动时自动启动</string>
+    <string name="settings_autostart_boot_subtitle">开机时在后台静默启动 USB/IP 服务器服务（适合无头 Shield/电视盒子）</string>
+    <string name="settings_autostart_usb_title">插入 USB 时自动启动</string>
+    <string name="settings_autostart_usb_subtitle">每当 OTG 设备连接到 USB-C 端口时自动启动服务器</string>
+    <string name="settings_kiosk_title">信息亭模式 / 专用设备</string>
+    <string name="settings_kiosk_subtitle">为专用 24/7 游戏环境优化导航并防止误退出界面</string>
+    <string name="settings_section_ux">用户体验与反馈</string>
+    <string name="settings_toasts_title">模式切换 HUD 提示</string>
+    <string name="settings_toasts_subtitle">在 PC 串流与本地电视控制切换时显示非侵入式 Android 提示</string>
+    <string name="settings_haptics_title">触觉反馈与震动</string>
+    <string name="settings_haptics_subtitle">在硬件测试和连接事件期间触发控制器振动电机</string>
+    <string name="settings_section_network">网络端口与服务</string>
+    <string name="settings_usbip_port_title">USB/IP 服务器守护进程端口</string>
+    <string name="settings_usbip_port_subtitle">RFC 标准 USB/IP 监听套接字，用于客户端 URB 中介</string>
+    <string name="settings_sunshine_port_title">Sunshine 交接 Webhook 端口</string>
+    <string name="settings_sunshine_port_subtitle">用于 Moonlight/Sunshine 流自动交接的本地嵌入式 HTTP 守护进程</string>
+    <string name="settings_bind_ip_label">绑定接口 IP（空 = 全部）</string>
+    <string name="settings_bind_ip_placeholder">0.0.0.0（所有接口）</string>
+    <string name="settings_save">保存</string>
+    <string name="settings_section_updates">应用更新（GitHub Releases + SHA-256）</string>
+    <string name="settings_update_check">检查更新</string>
+    <string name="settings_update_checking">正在检查 GitHub Releases...</string>
+    <string name="settings_update_download_install">下载并安装</string>
+    <string name="settings_section_architecture">系统架构</string>
+    <string name="settings_root_detected">已检测到 Root 权限</string>
+    <string name="settings_root_userspace">标准用户空间（无需 Root）</string>
+    <string name="settings_root_detected_body">已启用对内核 /dev/vhci_hcd 驱动的完全访问。原生系统级 USB 附加可用。</string>
+    <string name="settings_root_userspace_body">通过 Android android.hardware.usb.UsbManager 主机 API 运行。导出和流式传输 OTG 设备 100% 无需 Root 权限。</string>
+    <string name="settings_usbfs_active">原生 usbfs ISO / CLEAR_HALT：已启用</string>
+    <string name="settings_usbfs_fallback">原生 usbfs ISO / CLEAR_HALT：Java UsbRequest 回退</string>
+    <string name="settings_section_remembered">已记住的 USB 设备</string>
+    <string name="settings_clear_all">全部清除</string>
+    <string name="settings_remembered_empty">尚无已记住的 USB 设备。在设备上切换“共享”可保存其跨重连的自动共享偏好。</string>
+    <string name="settings_auto_share">自动共享</string>
+    <string name="settings_blocked">已阻止</string>
+    <string name="settings_forget_device">忘记设备</string>
+    <string name="settings_section_log">实时诊断日志</string>
+    <string name="settings_export_diagnostics">导出诊断</string>
+    <string name="settings_export">导出</string>
+    <string name="settings_copy_diagnostics">复制诊断</string>
+    <string name="settings_clear">清除</string>
+    <string name="settings_footer_tagline">免费 VirtualHere 替代方案 • 高速 USB/IP 引擎</string>
+    <string name="settings_reset_port">重置端口</string>
+    <string name="settings_wan_title">WAN MESH 与 TAILSCALE 零配置</string>
+    <string name="settings_wan_body">通过 Tailscale (100.x.y.z) 或 WireGuard 在家外远程游玩，无需端口转发。</string>
+    <string name="settings_wan_hide_qr">隐藏二维码</string>
+    <string name="settings_wan_show_qr">显示二维码</string>
+    <string name="settings_wan_new_code">新建 6 位代码</string>
+    <string name="settings_audio_title">UAC2 USB 音频与麦克风桥接</string>
+    <string name="settings_audio_enabled_desc">48 kHz • 16 位 PCM 立体声 / 语音聊天</string>
+    <string name="settings_audio_disabled">音频桥接已禁用</string>
+    <string name="settings_audio_jitter_label">抖动缓冲延迟目标：</string>
+    <string name="settings_update_up_to_date">已是最新版本 (v%1$s) — 再次检查</string>
+    <string name="settings_update_error_retry">错误：%1$s — 重试</string>
+    <string name="settings_update_available">v%1$s 可用</string>
+    <string name="settings_update_downloading">正在下载并校验 SHA-256：%1$d%%</string>
+    <string name="settings_update_ready">已校验 v%1$s — 安装器已启动。</string>
+    <string name="settings_serial_suffix"> • 序列号：%1$s</string>
+    <string name="settings_footer_version">USBAnywhere Android v%1$s • 开源</string>
+    <string name="settings_wan_pairing_code">配对代码：%1$s  •  UA2 令牌：</string>
+
+    <!-- Notifications -->
+    <string name="notif_channel_name">USBAnywhere USB/IP 服务器</string>
+    <string name="notif_channel_description">用于导出本地 USB OTG 设备的后台 USB/IP 服务器</string>
+    <string name="notif_server_active_title">USBAnywhere 服务器运行中</string>
+    <string name="notif_server_active_text">正在监听端口 %1$d（OTG USB/IP）</string>
+
+    <!-- Language -->
+    <string name="language_title">语言</string>
+    <string name="language_using_system">使用系统语言（%1$s）</string>
+    <string name="language_using_english">使用英语</string>
+    <string name="language_switch_to_english">切换到英语</string>
+    <string name="language_switch_to_system">切换到系统语言</string>
+</resources>

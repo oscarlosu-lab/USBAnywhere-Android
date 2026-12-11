@@ -1,3 +1,195 @@
 <resources>
     <string name="app_name">USBAnywhere</string>
+
+    <!-- Navigation -->
+    <string name="nav_server">Server</string>
+    <string name="nav_client">Client</string>
+    <string name="nav_gamepad">Gamepad</string>
+    <string name="nav_settings">Settings</string>
+    <string name="nav_polling_ready">8000 Hz READY</string>
+
+    <!-- Common -->
+    <string name="common_cancel">Cancel</string>
+    <string name="common_bus_badge">BUS %1$s</string>
+    <string name="common_category_all">All</string>
+    <string name="common_category_controller">Controller</string>
+    <string name="common_category_steering_wheel">Steering Wheel</string>
+    <string name="common_category_mouse">Mouse</string>
+    <string name="common_category_keyboard">Keyboard</string>
+    <string name="common_category_camera">Camera</string>
+    <string name="common_category_printer_3d">3D Printer</string>
+    <string name="common_category_audio">Audio</string>
+    <string name="common_category_storage">Storage</string>
+    <string name="common_copied">Copied ✓</string>
+    <string name="common_refresh">Refresh</string>
+
+    <!-- Server tab -->
+    <string name="server_local_devices">LOCAL OTG DEVICES (%1$d)</string>
+    <string name="server_status_active">SERVER ACTIVE</string>
+    <string name="server_status_stopped">SERVER STOPPED</string>
+    <string name="server_ready_to_share">Ready to share OTG devices</string>
+    <string name="server_stop">STOP</string>
+    <string name="server_start">START</string>
+    <string name="server_metric_clients">CLIENTS</string>
+    <string name="server_metric_polling">POLLING</string>
+    <string name="server_metric_packets">PACKETS</string>
+    <string name="server_policy_local">Policy: Local</string>
+    <string name="server_policy_stream_only">Policy: Stream Only</string>
+    <string name="server_policy_always_pc">Policy: Always PC</string>
+    <string name="server_streaming">STREAMING</string>
+    <string name="server_grant_permission">Grant Android USB Permission</string>
+    <string name="server_permission_ok">Permission OK</string>
+    <string name="server_copy_diag_short">Copy Diag</string>
+    <string name="server_copy_diagnostic">Copy Diagnostic</string>
+    <string name="server_interfaces">Interfaces: %1$s</string>
+    <string name="server_no_devices_title">No USB OTG Devices Detected</string>
+    <string name="server_no_devices_body">Plug in a controller, mouse, or USB device using an OTG adapter or USB-C hub.</string>
+    <string name="server_hubs_only">Detected %1$d USB hub(s) only; downstream peripherals did not enumerate.</string>
+
+    <!-- Client tab -->
+    <string name="client_status_scanning">Scanning local subnet (mDNS Zeroconf + UDP 3241)...</string>
+    <string name="client_status_scan_complete">Scan complete. Found %1$d server(s).</string>
+    <string name="client_status_querying">Querying %1$s:%2$d...</string>
+    <string name="client_status_connected">Connected to %1$s! Found %2$d device(s).</string>
+    <string name="client_status_no_devices">No exported devices found on %1$s.</string>
+    <string name="client_status_attaching">Attaching remote device %1$s...</string>
+    <string name="client_status_attached">Attached %1$s (%2$s)!</string>
+    <string name="client_status_attach_failed">Failed to attach remote device %1$s.</string>
+    <string name="client_status_reconnecting">Connection lost. Reconnecting to %1$s (Attempt %2$d/%3$d)...</string>
+    <string name="client_status_reconnected">Successfully reconnected to %1$s!</string>
+    <string name="client_status_reconnect_failed">Unable to reconnect to %1$s after %2$d attempts.</string>
+    <string name="client_status_detached">Device detached.</string>
+    <string name="client_connect_header">CONNECT TO REMOTE HOST</string>
+    <string name="client_ip_placeholder">e.g. 192.168.1.100</string>
+    <string name="client_connect">Connect</string>
+    <string name="client_scanning">Scanning (mDNS + UDP)...</string>
+    <string name="client_auto_scan">Auto-Scan Local Network (mDNS + UDP 3241)</string>
+    <string name="client_discovered_servers">DISCOVERED SERVERS (%1$d)</string>
+    <string name="client_exported_devices_on">EXPORTED USB DEVICES ON %1$s</string>
+    <string name="client_devices_available">%1$d available</string>
+    <string name="client_category_chip">%1$s %2$s (%3$d)</string>
+    <string name="client_reconnecting_banner">RECONNECTING (ATTEMPT %1$d/%2$d)...</string>
+    <string name="client_active_tunnel">ACTIVE USB TUNNEL</string>
+    <string name="client_host_remote">Remote</string>
+    <string name="client_host_restoring">Host: %1$s • Restoring Wi-Fi connection...</string>
+    <string name="client_host_details">Host: %1$s • Bus %2$s • %3$s</string>
+    <string name="client_detach">Detach</string>
+    <string name="client_server_selected">Selected</string>
+    <string name="client_server_inspect">Inspect</string>
+    <string name="client_attached">Attached</string>
+    <string name="client_attach">Attach</string>
+    <string name="client_instructions_title">Connect to a Remote USB Server</string>
+    <string name="client_instructions_body">Start USBAnywhere on your PC or Linux host on the same network, then tap \'Auto-Scan\' or enter its IP address to view and attach shared USB peripherals.</string>
+
+    <!-- Gamepad tab -->
+    <string name="gamepad_stop">Stop</string>
+    <string name="gamepad_reset">Reset</string>
+    <string name="gamepad_live_polling_rate">LIVE POLLING RATE</string>
+    <string name="gamepad_stat_average">AVERAGE</string>
+    <string name="gamepad_stat_peak_max">PEAK MAX</string>
+    <string name="gamepad_stat_jitter">JITTER</string>
+    <string name="gamepad_stat_reports">REPORTS</string>
+    <string name="gamepad_visual_tester">VISUAL INPUT TESTER</string>
+    <string name="gamepad_left_stick">LEFT STICK</string>
+    <string name="gamepad_right_stick">RIGHT STICK</string>
+    <string name="gamepad_active_profile">ACTIVE ESPORTS PROFILE</string>
+    <string name="gamepad_hardware_tuned">HARDWARE TUNED</string>
+    <string name="gamepad_sunshine_title">SUNSHINE &amp; MOONLIGHT SYNERGY</string>
+    <string name="gamepad_quick_toggle">Quick-Toggle (Hold Guide + Select)</string>
+    <string name="gamepad_webhook_label">SUNSHINE WEBHOOK HOOK:</string>
+    <string name="gamepad_switch_to_pc">Switch to PC Streaming</string>
+    <string name="gamepad_switch_to_tv">Switch to TV Navigation</string>
+    <string name="gamepad_multiplayer_title">MULTIPLAYER HUB (P1 - P4)</string>
+    <string name="gamepad_multiplayer_subtitle">Deterministic Player Slots • Zero Reconnection Scramble</string>
+    <string name="gamepad_slot_empty">Empty</string>
+    <string name="gamepad_latency">LATENCY: %1$.2f ms</string>
+
+    <!-- Settings tab -->
+    <string name="settings_update_verification_failed">Verification failed</string>
+    <string name="settings_diag_exporting">Exporting diagnostic bundle...</string>
+    <string name="settings_diag_ready">Diagnostics ready: %1$s</string>
+    <string name="settings_diag_error">Diagnostic export error: %1$s</string>
+    <string name="settings_section_esports">ESPORTS &amp; LOW-LATENCY TUNING</string>
+    <string name="settings_esports_title">Esports 8000 Hz / Ultra Low Latency</string>
+    <string name="settings_esports_subtitle">TCP_NODELAY, 64KB Ring Buffers &amp; Direct URB dispatch (bypasses 1ms OS timer batching)</string>
+    <string name="settings_wakelock_title">WakeLock &amp; High-Perf Wi-Fi</string>
+    <string name="settings_wakelock_subtitle">Prevents OS Wi-Fi sleep throttling and background CPU clock drops during gameplay</string>
+    <string name="settings_oled_title">OLED Dim Mode (Burn-in Protection)</string>
+    <string name="settings_oled_subtitle">Dims screen brightness while keeping USB/IP server awake for long headless sessions</string>
+    <string name="settings_section_startup">STARTUP &amp; SYSTEM INTEGRATION (OPTIONAL &amp; NON-INTRUSIVE)</string>
+    <string name="settings_zero_intrusion_title">Zero-Intrusion Policy</string>
+    <string name="settings_zero_intrusion_body">All auto-start hooks are strictly disabled by default. USBAnywhere never runs silently in the background, never wakes on boot, and never triggers OS popups unless you explicitly opt in.</string>
+    <string name="settings_autostart_boot_title">Auto-Start on Device Boot</string>
+    <string name="settings_autostart_boot_subtitle">Starts USB/IP server service quietly in background upon boot (ideal for headless Shield/TV boxes)</string>
+    <string name="settings_autostart_usb_title">Auto-Start on USB Plug-in</string>
+    <string name="settings_autostart_usb_subtitle">Starts server automatically whenever an OTG device is connected to the USB-C port</string>
+    <string name="settings_kiosk_title">Kiosk Mode / Dedicated Appliance</string>
+    <string name="settings_kiosk_subtitle">Optimizes navigation and prevents accidental UI exits for dedicated 24/7 gaming setups</string>
+    <string name="settings_section_ux">USER EXPERIENCE &amp; FEEDBACK</string>
+    <string name="settings_toasts_title">Mode Transition HUD Toasts</string>
+    <string name="settings_toasts_subtitle">Shows non-intrusive Android alerts when switching between PC streaming and local TV control</string>
+    <string name="settings_haptics_title">Haptic Feedback &amp; Rumble</string>
+    <string name="settings_haptics_subtitle">Triggers controller vibration motors during hardware testing and connection events</string>
+    <string name="settings_section_network">NETWORK PORTS &amp; SERVICES</string>
+    <string name="settings_usbip_port_title">USB/IP Server Daemon Port</string>
+    <string name="settings_usbip_port_subtitle">RFC standard USB/IP listening socket for client URB mediation</string>
+    <string name="settings_sunshine_port_title">Sunshine Handoff Webhook Port</string>
+    <string name="settings_sunshine_port_subtitle">Local embedded HTTP daemon for Moonlight/Sunshine stream auto-handoff</string>
+    <string name="settings_bind_ip_label">BIND INTERFACE IP (EMPTY = ALL)</string>
+    <string name="settings_bind_ip_placeholder">0.0.0.0 (all interfaces)</string>
+    <string name="settings_save">Save</string>
+    <string name="settings_section_updates">APP UPDATES (GITHUB RELEASES + SHA-256)</string>
+    <string name="settings_update_check">Check for Updates</string>
+    <string name="settings_update_checking">Checking GitHub Releases...</string>
+    <string name="settings_update_download_install">Download &amp; Install</string>
+    <string name="settings_section_architecture">SYSTEM ARCHITECTURE</string>
+    <string name="settings_root_detected">Root Privileges Detected</string>
+    <string name="settings_root_userspace">Standard Userspace (No-Root Required)</string>
+    <string name="settings_root_detected_body">Full access to kernel /dev/vhci_hcd driver enabled. Native system-level USB attachment available.</string>
+    <string name="settings_root_userspace_body">Operating via Android android.hardware.usb.UsbManager Host API. Exporting and streaming OTG devices runs 100% without root permissions.</string>
+    <string name="settings_usbfs_active">Native usbfs ISO / CLEAR_HALT: Active</string>
+    <string name="settings_usbfs_fallback">Native usbfs ISO / CLEAR_HALT: Java UsbRequest Fallback</string>
+    <string name="settings_section_remembered">REMEMBERED USB DEVICES</string>
+    <string name="settings_clear_all">Clear All</string>
+    <string name="settings_remembered_empty">No remembered USB devices yet. Toggling Share on a device saves its auto-share preference across reconnects.</string>
+    <string name="settings_auto_share">Auto-Share</string>
+    <string name="settings_blocked">Blocked</string>
+    <string name="settings_forget_device">Forget device</string>
+    <string name="settings_section_log">LIVE DIAGNOSTIC LOG</string>
+    <string name="settings_export_diagnostics">Export Diagnostics</string>
+    <string name="settings_export">Export</string>
+    <string name="settings_copy_diagnostics">Copy Diagnostics</string>
+    <string name="settings_clear">Clear</string>
+    <string name="settings_footer_tagline">Free VirtualHere Alternative • High-Speed USB/IP Engine</string>
+    <string name="settings_reset_port">Reset port</string>
+    <string name="settings_wan_title">WAN MESH &amp; TAILSCALE ZERO-CONFIG</string>
+    <string name="settings_wan_body">Play remotely from outside your home over Tailscale (100.x.y.z) or WireGuard without port forwarding.</string>
+    <string name="settings_wan_hide_qr">Hide QR Code</string>
+    <string name="settings_wan_show_qr">Show QR Code</string>
+    <string name="settings_wan_new_code">New 6-Digit Code</string>
+    <string name="settings_audio_title">UAC2 USB AUDIO &amp; MIC BRIDGE</string>
+    <string name="settings_audio_enabled_desc">48 kHz • 16-bit PCM Stereo / Voice Chat</string>
+    <string name="settings_audio_disabled">Audio Bridge Disabled</string>
+    <string name="settings_audio_jitter_label">JITTER BUFFER LATENCY TARGET:</string>
+    <string name="settings_update_up_to_date">Up to date (v%1$s) — Check Again</string>
+    <string name="settings_update_error_retry">Error: %1$s — Retry</string>
+    <string name="settings_update_available">v%1$s available</string>
+    <string name="settings_update_downloading">Downloading &amp; verifying SHA-256: %1$d%%</string>
+    <string name="settings_update_ready">Verified v%1$s — installer launched.</string>
+    <string name="settings_serial_suffix"> • SN: %1$s</string>
+    <string name="settings_footer_version">USBAnywhere Android v%1$s • Open Source</string>
+    <string name="settings_wan_pairing_code">PAIRING CODE: %1$s  •  UA2 TOKEN:</string>
+
+    <!-- Notifications -->
+    <string name="notif_channel_name">USBAnywhere USB/IP Server</string>
+    <string name="notif_channel_description">Background USB/IP Server for exporting local USB OTG devices</string>
+    <string name="notif_server_active_title">USBAnywhere Server Active</string>
+    <string name="notif_server_active_text">Listening on port %1$d (OTG USB/IP)</string>
+
+    <!-- Language -->
+    <string name="language_title">Language</string>
+    <string name="language_using_system">Using the system language (%1$s)</string>
+    <string name="language_using_english">Using English</string>
+    <string name="language_switch_to_english">Switch to English</string>
+    <string name="language_switch_to_system">Switch to system language</string>
 </resources>

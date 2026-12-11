@@ -45,12 +45,14 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.usbanywhere.R
 import com.usbanywhere.catalog.UsbCategory
 import com.usbanywhere.data.RemoteServer
 import com.usbanywhere.data.TunnelState
@@ -63,6 +65,7 @@ import com.usbanywhere.theme.NeonCyan
 import com.usbanywhere.theme.NeonGreen
 import com.usbanywhere.theme.SurfaceDark
 import com.usbanywhere.ui.components.CategoryBadge
+import com.usbanywhere.ui.components.categoryTitle
 import com.usbanywhere.ui.server.BadgeText
 
 @Composable
@@ -134,7 +137,7 @@ fun ClientTab(viewModel: ClientViewModel) {
             ) {
                 Column(modifier = Modifier.padding(18.dp)) {
                     Text(
-                        text = "CONNECT TO REMOTE HOST",
+                        text = stringResource(R.string.client_connect_header),
                         color = Color.White,
                         fontSize = 14.sp,
                         fontWeight = FontWeight.Bold,
@@ -151,7 +154,7 @@ fun ClientTab(viewModel: ClientViewModel) {
                         OutlinedTextField(
                             value = manualIp,
                             onValueChange = { manualIp = it },
-                            placeholder = { Text("e.g. 192.168.1.100", color = Color.Gray, fontSize = 14.sp) },
+                            placeholder = { Text(stringResource(R.string.client_ip_placeholder), color = Color.Gray, fontSize = 14.sp) },
                             singleLine = true,
                             modifier = Modifier.weight(1f),
                             shape = RoundedCornerShape(10.dp),
@@ -183,7 +186,7 @@ fun ClientTab(viewModel: ClientViewModel) {
                             if (isConnecting) {
                                 CircularProgressIndicator(color = Color.Black, modifier = Modifier.size(16.dp))
                             } else {
-                                Text("Connect", fontWeight = FontWeight.Bold)
+                                Text(stringResource(R.string.client_connect), fontWeight = FontWeight.Bold)
                             }
                         }
                     }
@@ -203,11 +206,11 @@ fun ClientTab(viewModel: ClientViewModel) {
                         if (isScanning) {
                             CircularProgressIndicator(color = NeonCyan, modifier = Modifier.size(16.dp))
                             Spacer(modifier = Modifier.width(8.dp))
-                            Text("Scanning (mDNS + UDP)...", fontWeight = FontWeight.SemiBold)
+                            Text(stringResource(R.string.client_scanning), fontWeight = FontWeight.SemiBold)
                         } else {
                             Icon(imageVector = Icons.Default.Search, contentDescription = null, modifier = Modifier.size(18.dp))
                             Spacer(modifier = Modifier.width(8.dp))
-                            Text("Auto-Scan Local Network (mDNS + UDP 3241)", fontWeight = FontWeight.SemiBold)
+                            Text(stringResource(R.string.client_auto_scan), fontWeight = FontWeight.SemiBold)
                         }
                     }
                 }
@@ -225,7 +228,7 @@ fun ClientTab(viewModel: ClientViewModel) {
         if (servers.isNotEmpty()) {
             item {
                 Text(
-                    text = "DISCOVERED SERVERS (${servers.size})",
+                    text = stringResource(R.string.client_discovered_servers, servers.size),
                     color = Color.White,
                     fontSize = 13.sp,
                     fontWeight = FontWeight.Bold,
@@ -251,14 +254,14 @@ fun ClientTab(viewModel: ClientViewModel) {
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        text = "EXPORTED USB DEVICES ON ${selectedServer?.ipAddress ?: ""}",
+                        text = stringResource(R.string.client_exported_devices_on, selectedServer?.ipAddress ?: ""),
                         color = NeonGreen,
                         fontSize = 13.sp,
                         fontWeight = FontWeight.Bold,
                         letterSpacing = 1.sp
                     )
                     Text(
-                        text = "${remoteDevices.size} available",
+                        text = stringResource(R.string.client_devices_available, remoteDevices.size),
                         color = Color.Gray,
                         fontSize = 12.sp,
                         fontFamily = FontFamily.Monospace
@@ -293,7 +296,7 @@ fun ClientTab(viewModel: ClientViewModel) {
                                 .padding(horizontal = 12.dp, vertical = 6.dp)
                         ) {
                             Text(
-                                text = "${cat.emoji} ${cat.title} ($count)",
+                                text = stringResource(R.string.client_category_chip, cat.emoji, categoryTitle(cat), count),
                                 color = if (isSelected) Color.White else Color.LightGray,
                                 fontSize = 12.sp,
                                 fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium
@@ -353,7 +356,7 @@ fun AttachedDeviceBanner(
                             strokeWidth = 2.dp
                         )
                         Text(
-                            text = "RECONNECTING (ATTEMPT $reconnectAttempt/5)...",
+                            text = stringResource(R.string.client_reconnecting_banner, reconnectAttempt, 5),
                             color = statusColor,
                             fontSize = 11.sp,
                             fontWeight = FontWeight.Bold,
@@ -361,7 +364,7 @@ fun AttachedDeviceBanner(
                         )
                     } else {
                         Text(
-                            text = "ACTIVE USB TUNNEL",
+                            text = stringResource(R.string.client_active_tunnel),
                             color = statusColor,
                             fontSize = 11.sp,
                             fontWeight = FontWeight.Bold,
@@ -380,9 +383,9 @@ fun AttachedDeviceBanner(
                 )
                 Text(
                     text = if (isReconnecting) {
-                        "Host: ${server?.ipAddress ?: "Remote"} • Restoring Wi-Fi connection..."
+                        stringResource(R.string.client_host_restoring, server?.ipAddress ?: stringResource(R.string.client_host_remote))
                     } else {
-                        "Host: ${server?.ipAddress ?: "Remote"} • Bus ${device.busId} • ${device.speedLabel}"
+                        stringResource(R.string.client_host_details, server?.ipAddress ?: stringResource(R.string.client_host_remote), device.busId, device.speedLabel)
                     },
                     color = Color.LightGray,
                     fontSize = 12.sp
@@ -398,7 +401,7 @@ fun AttachedDeviceBanner(
                 Icon(imageVector = Icons.Default.LinkOff, contentDescription = null, modifier = Modifier.size(16.dp))
                 Spacer(modifier = Modifier.width(6.dp))
                 Text(
-                    text = if (isReconnecting) "Cancel" else "Detach",
+                    text = if (isReconnecting) stringResource(R.string.common_cancel) else stringResource(R.string.client_detach),
                     fontWeight = FontWeight.Bold,
                     fontSize = 12.sp
                 )
@@ -471,7 +474,7 @@ fun DiscoveredServerCard(
                 shape = RoundedCornerShape(8.dp),
                 modifier = Modifier.tvFocusRing(RoundedCornerShape(8.dp))
             ) {
-                Text(text = if (isSelected) "Selected" else "Inspect", fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                Text(text = if (isSelected) stringResource(R.string.client_server_selected) else stringResource(R.string.client_server_inspect), fontSize = 12.sp, fontWeight = FontWeight.Bold)
             }
         }
     }
@@ -533,7 +536,7 @@ fun RemoteDeviceCard(
                 ) {
                     Icon(imageVector = Icons.Default.Cable, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text(text = if (isAttached) "Attached" else "Attach", fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                    Text(text = if (isAttached) stringResource(R.string.client_attached) else stringResource(R.string.client_attach), fontWeight = FontWeight.Bold, fontSize = 12.sp)
                 }
             }
 
@@ -544,7 +547,7 @@ fun RemoteDeviceCard(
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
                 verticalArrangement = Arrangement.spacedBy(6.dp)
             ) {
-                BadgeText("BUS ${device.busId}", NeonCyan)
+                BadgeText(stringResource(R.string.common_bus_badge, device.busId), NeonCyan)
                 BadgeText("VID:${device.vendorHex} PID:${device.productHex}", Color.Gray)
                 BadgeText(device.speedLabel, Color.LightGray)
             }
@@ -572,14 +575,14 @@ fun ClientInstructionsCard() {
             )
             Spacer(modifier = Modifier.height(10.dp))
             Text(
-                text = "Connect to a Remote USB Server",
+                text = stringResource(R.string.client_instructions_title),
                 color = Color.White,
                 fontSize = 15.sp,
                 fontWeight = FontWeight.Bold
             )
             Spacer(modifier = Modifier.height(6.dp))
             Text(
-                text = "Start USBAnywhere on your PC or Linux host on the same network, then tap 'Auto-Scan' or enter its IP address to view and attach shared USB peripherals.",
+                text = stringResource(R.string.client_instructions_body),
                 color = Color.LightGray,
                 fontSize = 12.sp,
                 textAlign = TextAlign.Center,

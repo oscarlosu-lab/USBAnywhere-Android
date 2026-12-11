@@ -53,6 +53,10 @@ class MainActivity : ComponentActivity() {
         window.attributes = lp
     }
 
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(com.usbanywhere.data.AppLanguage.wrap(newBase))
+    }
+
     override fun onResume() {
         super.onResume()
         applyScreenDimPolicy()
@@ -60,6 +64,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        com.usbanywhere.data.AppLanguage.applyToApplication(this)
         enableEdgeToEdge()
         val appCtx = applicationContext
         CoroutineScope(Dispatchers.IO).launch {

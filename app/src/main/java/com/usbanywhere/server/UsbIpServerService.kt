@@ -1,5 +1,6 @@
 package com.usbanywhere.server
 
+import com.usbanywhere.R
 import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -103,6 +104,10 @@ class UsbIpServerService : Service() {
     private var lastPacketCount = 0L
     private var lastStatsTimestamp = System.currentTimeMillis()
 
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(com.usbanywhere.data.AppLanguage.wrap(newBase))
+    }
+
     override fun onCreate() {
         super.onCreate()
         createNotificationChannel()
@@ -137,10 +142,10 @@ class UsbIpServerService : Service() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val channel = NotificationChannel(
                 CHANNEL_ID,
-                "USBAnywhere USB/IP Server",
+                getString(R.string.notif_channel_name),
                 NotificationManager.IMPORTANCE_LOW
             ).apply {
-                description = "Background USB/IP Server for exporting local USB OTG devices"
+                description = getString(R.string.notif_channel_description)
             }
             val manager = getSystemService(NotificationManager::class.java)
             manager.createNotificationChannel(channel)
@@ -157,8 +162,8 @@ class UsbIpServerService : Service() {
         )
 
         val notification: Notification = NotificationCompat.Builder(this, CHANNEL_ID)
-            .setContentTitle("USBAnywhere Server Active")
-            .setContentText("Listening on port ${UsbIpConstants.DEFAULT_PORT} (OTG USB/IP)")
+            .setContentTitle(getString(R.string.notif_server_active_title))
+            .setContentText(getString(R.string.notif_server_active_text, UsbIpConstants.DEFAULT_PORT))
             .setSmallIcon(android.R.drawable.stat_sys_upload)
             .setContentIntent(pendingIntent)
             .setOngoing(true)

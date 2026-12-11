@@ -7,8 +7,10 @@ import android.net.Network
 import android.net.NetworkCapabilities
 import android.net.NetworkRequest
 import android.util.Log
+import androidx.annotation.StringRes
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import com.usbanywhere.R
 import com.usbanywhere.client.UsbDiscovery
 import com.usbanywhere.client.UsbIpClient
 import com.usbanywhere.data.RemoteServer
@@ -56,6 +58,9 @@ class ClientViewModel(application: Application) : AndroidViewModel(application) 
     val statusMessage: StateFlow<String?> = _statusMessage.asStateFlow()
 
     private var reconnectJob: Job? = null
+
+    private fun str(@StringRes id: Int, vararg args: Any): String =
+        getApplication<Application>().getString(id, *args)
     private val connectivityManager = application.getSystemService(Context.CONNECTIVITY_SERVICE) as? ConnectivityManager
 
     private val networkCallback = object : ConnectivityManager.NetworkCallback() {
@@ -98,10 +103,10 @@ class ClientViewModel(application: Application) : AndroidViewModel(application) 
     fun scanNetwork() {
         viewModelScope.launch {
             _isScanning.value = true
-            _statusMessage.value = "Scanning local subnet (mDNS Zeroconf + UDP 3241)..."
+            _statusMessage.value = str(R.string.client_status_scanning)
             discovery.scanNetwork(timeoutMs = 2500)
             _isScanning.value = false
-            _statusMessage.value = "Scan complete. Found ${discoveredServers.value.size} server(s)."
+            _statusMessage.value = str(R.string.client_status_scan_complete, discoveredServers.value.size)
         }
     }
 
@@ -115,7 +120,7 @@ class ClientViewModel(application: Application) : AndroidViewModel(application) 
     fun connectToServer(ip: String, port: Int = 3240) {
         viewModelScope.launch {
             _isConnecting.value = true
-            _statusMessage.value = "Querying $ip:$port..."
+            _statusMessage.value = str(R.string.client_status_querying, ip, port)
             val devs = client.listRemoteDevices(ip, port)
             val server = RemoteServer(
                 ipAddress = ip,
@@ -127,9 +132,9 @@ class ClientViewModel(application: Application) : AndroidViewModel(application) 
             _remoteDevices.value = devs
             _isConnecting.value = false
             _statusMessage.value = if (devs.isNotEmpty()) {
-                "Connected to $ip! Found ${devs.size} device(s)."
+                str(R.string.client_status_connected, ip, devs.size)
             } else {
-                "No exported devices found on $ip."
+                str(R.string.client_status_no_devices, ip)
             }
         }
     }
@@ -140,21 +145,21 @@ class ClientViewModel(application: Application) : AndroidViewModel(application) 
         _reconnectAttempt.value = 0
 
         viewModelScope.launch {
-            _statusMessage.value = "Attaching remote device $busId..."
+            _statusMessage.value = str(R.string.client_status_attaching, busId)
             val ok = client.attachRemoteDevice(
                 host = server.ipAddress,
                 port = server.port,
                 busId = busId,
                 onAttached = { dev ->
                     _attachedDevice.value = dev
-                    _statusMessage.value = "Attached ${dev.displayName} (${dev.busId})!"
+                    _statusMessage.value = str(R.string.client_status_attached, dev.displayName, dev.busId)
                 },
                 onUnexpectedDisconnect = {
                     triggerAutoReconnect(immediate = false)
                 }
             )
             if (!ok) {
-                _statusMessage.value = client.lastError ?: "Failed to attach remote device $busId."
+                _statusMessage.value = client.lastError ?: str(R.string.client_status_attach_failed, busId)
             }
         }
     }
@@ -170,7 +175,7 @@ class ClientViewModel(application: Application) : AndroidViewModel(application) 
 
             for (attempt in 1..MAX_RECONNECT_ATTEMPTS) {
                 _reconnectAttempt.value = attempt
-                _statusMessage.value = "Connection lost. Reconnecting to ${dev.displayName} (Attempt $attempt/$MAX_RECONNECT_ATTEMPTS)..."
+                _statusMessage.value = str(R.string.client_status_reconnecting, dev.displayName, attempt, MAX_RECONNECT_ATTEMPTS)
 
                 if (!immediate || attempt > 1) {
                     val delayMs = delays.getOrElse(attempt - 1) { 3000L }
@@ -184,7 +189,7 @@ class ClientViewModel(application: Application) : AndroidViewModel(application) 
                     busId = dev.busId,
                     onAttached = { reconnectedDev ->
                         _attachedDevice.value = reconnectedDev
-                        _statusMessage.value = "Successfully reconnected to ${reconnectedDev.displayName}!"
+                        _statusMessage.value = str(R.string.client_status_reconnected, reconnectedDev.displayName)
                     },
                     onUnexpectedDisconnect = {
                         triggerAutoReconnect(immediate = false)
@@ -203,7 +208,7 @@ class ClientViewModel(application: Application) : AndroidViewModel(application) 
             _reconnectAttempt.value = 0
             _attachedDevice.value = null
             client.setTunnelState(TunnelState.DISCONNECTED)
-            _statusMessage.value = "Unable to reconnect to ${dev.displayName} after $MAX_RECONNECT_ATTEMPTS attempts."
+            _statusMessage.value = str(R.string.client_status_reconnect_failed, dev.displayName, MAX_RECONNECT_ATTEMPTS)
         }
     }
 
@@ -213,6 +218,6 @@ class ClientViewModel(application: Application) : AndroidViewModel(application) 
         _reconnectAttempt.value = 0
         client.disconnect()
         _attachedDevice.value = null
-        _statusMessage.value = "Device detached."
+        _statusMessage.value = str(R.string.client_status_detached)
     }
 }

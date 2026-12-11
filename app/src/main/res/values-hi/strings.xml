@@ -1,0 +1,194 @@
+<resources>
+
+    <!-- Navigation -->
+    <string name="nav_server">सर्वर</string>
+    <string name="nav_client">क्लाइंट</string>
+    <string name="nav_gamepad">गेमपैड</string>
+    <string name="nav_settings">सेटिंग्स</string>
+    <string name="nav_polling_ready">8000 Hz तैयार</string>
+
+    <!-- Common -->
+    <string name="common_cancel">रद्द करें</string>
+    <string name="common_bus_badge">बस %1$s</string>
+    <string name="common_category_all">सभी</string>
+    <string name="common_category_controller">कंट्रोलर</string>
+    <string name="common_category_steering_wheel">स्टीयरिंग व्हील</string>
+    <string name="common_category_mouse">माउस</string>
+    <string name="common_category_keyboard">कीबोर्ड</string>
+    <string name="common_category_camera">कैमरा</string>
+    <string name="common_category_printer_3d">3D प्रिंटर</string>
+    <string name="common_category_audio">ऑडियो</string>
+    <string name="common_category_storage">स्टोरेज</string>
+    <string name="common_copied">कॉपी हो गया ✓</string>
+    <string name="common_refresh">रिफ्रेश</string>
+
+    <!-- Server tab -->
+    <string name="server_local_devices">लोकल OTG डिवाइस (%1$d)</string>
+    <string name="server_status_active">सर्वर सक्रिय</string>
+    <string name="server_status_stopped">सर्वर बंद</string>
+    <string name="server_ready_to_share">OTG डिवाइस साझा करने के लिए तैयार</string>
+    <string name="server_stop">बंद करें</string>
+    <string name="server_start">शुरू करें</string>
+    <string name="server_metric_clients">क्लाइंट</string>
+    <string name="server_metric_polling">पोलिंग</string>
+    <string name="server_metric_packets">पैकेट</string>
+    <string name="server_policy_local">पॉलिसी: लोकल</string>
+    <string name="server_policy_stream_only">पॉलिसी: केवल स्ट्रीम</string>
+    <string name="server_policy_always_pc">पॉलिसी: हमेशा PC</string>
+    <string name="server_streaming">स्ट्रीमिंग</string>
+    <string name="server_grant_permission">Android USB अनुमति दें</string>
+    <string name="server_permission_ok">अनुमति ठीक है</string>
+    <string name="server_copy_diag_short">डायग कॉपी</string>
+    <string name="server_copy_diagnostic">डायग्नोस्टिक कॉपी करें</string>
+    <string name="server_interfaces">इंटरफेस: %1$s</string>
+    <string name="server_no_devices_title">कोई USB OTG डिवाइस नहीं मिला</string>
+    <string name="server_no_devices_body">OTG एडाप्टर या USB-C हब से कंट्रोलर, माउस या USB डिवाइस लगाएं।</string>
+    <string name="server_hubs_only">केवल %1$d USB हब मिले; डाउनस्ट्रीम डिवाइस एन्यूमरेट नहीं हुए।</string>
+
+    <!-- Client tab -->
+    <string name="client_status_scanning">लोकल सबनेट स्कैन हो रहा है (mDNS Zeroconf + UDP 3241)...</string>
+    <string name="client_status_scan_complete">स्कैन पूरा। %1$d सर्वर मिले।</string>
+    <string name="client_status_querying">%1$s:%2$d क्वेरी हो रही है...</string>
+    <string name="client_status_connected">%1$s से कनेक्ट हुआ! %2$d डिवाइस मिले।</string>
+    <string name="client_status_no_devices">%1$s पर कोई एक्सपोर्टेड डिवाइस नहीं मिला।</string>
+    <string name="client_status_attaching">रिमोट डिवाइस %1$s अटैच हो रहा है...</string>
+    <string name="client_status_attached">%1$s (%2$s) अटैच हुआ!</string>
+    <string name="client_status_attach_failed">रिमोट डिवाइस %1$s अटैच नहीं हुआ।</string>
+    <string name="client_status_reconnecting">कनेक्शन टूट गया। %1$s से फिर कनेक्ट हो रहा है (प्रयास %2$d/%3$d)...</string>
+    <string name="client_status_reconnected">%1$s से फिर कनेक्ट हो गया!</string>
+    <string name="client_status_reconnect_failed">%2$d प्रयासों के बाद %1$s से फिर कनेक्ट नहीं हो सका।</string>
+    <string name="client_status_detached">डिवाइस डिटैच हुआ।</string>
+    <string name="client_connect_header">रिमोट होस्ट से कनेक्ट करें</string>
+    <string name="client_ip_placeholder">जैसे 192.168.1.100</string>
+    <string name="client_connect">कनेक्ट</string>
+    <string name="client_scanning">स्कैन हो रहा है (mDNS + UDP)...</string>
+    <string name="client_auto_scan">लोकल नेटवर्क ऑटो-स्कैन (mDNS + UDP 3241)</string>
+    <string name="client_discovered_servers">खोजे गए सर्वर (%1$d)</string>
+    <string name="client_exported_devices_on">%1$s पर एक्सपोर्ट किए गए USB डिवाइस</string>
+    <string name="client_devices_available">%1$d उपलब्ध</string>
+    <string name="client_category_chip">%1$s %2$s (%3$d)</string>
+    <string name="client_reconnecting_banner">पुनः कनेक्ट हो रहा है (प्रयास %1$d/%2$d)...</string>
+    <string name="client_active_tunnel">सक्रिय USB टनल</string>
+    <string name="client_host_remote">रिमोट</string>
+    <string name="client_host_restoring">होस्ट: %1$s • Wi-Fi कनेक्शन बहाल हो रहा है...</string>
+    <string name="client_host_details">होस्ट: %1$s • बस %2$s • %3$s</string>
+    <string name="client_detach">अलग करें</string>
+    <string name="client_server_selected">चयनित</string>
+    <string name="client_server_inspect">जांचें</string>
+    <string name="client_attached">जुड़ा हुआ</string>
+    <string name="client_attach">अटैच करें</string>
+    <string name="client_instructions_title">रिमोट USB सर्वर से कनेक्ट करें</string>
+    <string name="client_instructions_body">अपने PC या Linux होस्ट पर एक ही नेटवर्क में USBAnywhere शुरू करें, फिर साझा USB पेरिफेरल देखने और अटैच करने के लिए \'Auto-Scan\' टैप करें या उसका IP पता दर्ज करें।</string>
+
+    <!-- Gamepad tab -->
+    <string name="gamepad_stop">रोकें</string>
+    <string name="gamepad_reset">रीसेट</string>
+    <string name="gamepad_live_polling_rate">लाइव पोलिंग रेट</string>
+    <string name="gamepad_stat_average">औसत</string>
+    <string name="gamepad_stat_peak_max">पीक मैक्स</string>
+    <string name="gamepad_stat_jitter">जिटर</string>
+    <string name="gamepad_stat_reports">रिपोर्ट्स</string>
+    <string name="gamepad_visual_tester">विज़ुअल इनपुट टेस्टर</string>
+    <string name="gamepad_left_stick">लेफ्ट स्टिक</string>
+    <string name="gamepad_right_stick">राइट स्टिक</string>
+    <string name="gamepad_active_profile">सक्रिय ईस्पोर्ट्स प्रोफ़ाइल</string>
+    <string name="gamepad_hardware_tuned">हार्डवेयर ट्यून्ड</string>
+    <string name="gamepad_sunshine_title">SUNSHINE और MOONLIGHT सिनर्जी</string>
+    <string name="gamepad_quick_toggle">क्विक-टॉगल (गाइड + सिलेक्ट दबाए रखें)</string>
+    <string name="gamepad_webhook_label">SUNSHINE वेबहुक हुक:</string>
+    <string name="gamepad_switch_to_pc">PC स्ट्रीमिंग पर स्विच करें</string>
+    <string name="gamepad_switch_to_tv">TV नेविगेशन पर स्विच करें</string>
+    <string name="gamepad_multiplayer_title">मल्टीप्लेयर हब (P1 - P4)</string>
+    <string name="gamepad_multiplayer_subtitle">निर्धारित प्लेयर स्लॉट • दोबारा कनेक्ट होने पर कोई फेरबदल नहीं</string>
+    <string name="gamepad_slot_empty">खाली</string>
+    <string name="gamepad_latency">विलंब: %1$.2f ms</string>
+
+    <!-- Settings tab -->
+    <string name="settings_update_verification_failed">सत्यापन विफल</string>
+    <string name="settings_diag_exporting">डायग्नोस्टिक बंडल निर्यात हो रहा है...</string>
+    <string name="settings_diag_ready">डायग्नोस्टिक्स तैयार: %1$s</string>
+    <string name="settings_diag_error">डायग्नोस्टिक निर्यात त्रुटि: %1$s</string>
+    <string name="settings_section_esports">ईस्पोर्ट्स और कम-विलंब ट्यूनिंग</string>
+    <string name="settings_esports_title">ईस्पोर्ट्स 8000 Hz / अति कम विलंब</string>
+    <string name="settings_esports_subtitle">TCP_NODELAY, 64KB रिंग बफ़र और सीधा URB डिस्पैच (1ms OS टाइमर बैचिंग को बायपास करता है)</string>
+    <string name="settings_wakelock_title">WakeLock और हाई-परफ़ॉर्मेंस Wi-Fi</string>
+    <string name="settings_wakelock_subtitle">गेमप्ले के दौरान OS द्वारा Wi-Fi स्लीप थ्रॉटलिंग और बैकग्राउंड CPU क्लॉक गिरावट को रोकता है</string>
+    <string name="settings_oled_title">OLED डिम मोड (बर्न-इन सुरक्षा)</string>
+    <string name="settings_oled_subtitle">लंबे हेडलेस सत्रों के लिए USB/IP सर्वर को सक्रिय रखते हुए स्क्रीन की चमक कम करता है</string>
+    <string name="settings_section_startup">स्टार्टअप और सिस्टम एकीकरण (वैकल्पिक और गैर-हस्तक्षेपी)</string>
+    <string name="settings_zero_intrusion_title">शून्य-हस्तक्षेप नीति</string>
+    <string name="settings_zero_intrusion_body">सभी ऑटो-स्टार्ट हुक डिफ़ॉल्ट रूप से पूरी तरह बंद हैं। USBAnywhere कभी भी चुपचाप बैकग्राउंड में नहीं चलता, बूट पर शुरू नहीं होता और OS पॉपअप तभी दिखाता है जब आप स्पष्ट रूप से अनुमति दें।</string>
+    <string name="settings_autostart_boot_title">डिवाइस बूट पर ऑटो-स्टार्ट</string>
+    <string name="settings_autostart_boot_subtitle">बूट होने पर USB/IP सर्वर सेवा को बैकग्राउंड में चुपचाप शुरू करता है (हेडलेस Shield/TV बॉक्स के लिए आदर्श)</string>
+    <string name="settings_autostart_usb_title">USB प्लग-इन पर ऑटो-स्टार्ट</string>
+    <string name="settings_autostart_usb_subtitle">USB-C पोर्ट से OTG डिवाइस जुड़ते ही सर्वर अपने आप शुरू करता है</string>
+    <string name="settings_kiosk_title">कियोस्क मोड / समर्पित उपकरण</string>
+    <string name="settings_kiosk_subtitle">समर्पित 24/7 गेमिंग सेटअप के लिए नेविगेशन को बेहतर बनाता है और गलती से UI से बाहर निकलने से रोकता है</string>
+    <string name="settings_section_ux">उपयोगकर्ता अनुभव और फ़ीडबैक</string>
+    <string name="settings_toasts_title">मोड बदलने पर HUD सूचनाएँ</string>
+    <string name="settings_toasts_subtitle">PC स्ट्रीमिंग और स्थानीय TV नियंत्रण के बीच बदलते समय बिना रुकावट वाले Android अलर्ट दिखाता है</string>
+    <string name="settings_haptics_title">हैप्टिक फ़ीडबैक और कंपन</string>
+    <string name="settings_haptics_subtitle">हार्डवेयर परीक्षण और कनेक्शन घटनाओं के दौरान कंट्रोलर के वाइब्रेशन मोटर चलाता है</string>
+    <string name="settings_section_network">नेटवर्क पोर्ट और सेवाएँ</string>
+    <string name="settings_usbip_port_title">USB/IP सर्वर डेमन पोर्ट</string>
+    <string name="settings_usbip_port_subtitle">क्लाइंट URB मध्यस्थता के लिए RFC मानक USB/IP लिसनिंग सॉकेट</string>
+    <string name="settings_sunshine_port_title">Sunshine हैंडऑफ वेबहुक पोर्ट</string>
+    <string name="settings_sunshine_port_subtitle">Moonlight/Sunshine स्ट्रीम ऑटो-हैंडऑफ के लिए लोकल एम्बेडेड HTTP डेमन</string>
+    <string name="settings_bind_ip_label">बाइंड इंटरफ़ेस IP (खाली = सभी)</string>
+    <string name="settings_bind_ip_placeholder">0.0.0.0 (सभी इंटरफ़ेस)</string>
+    <string name="settings_save">सहेजें</string>
+    <string name="settings_section_updates">ऐप अपडेट (GITHUB RELEASES + SHA-256)</string>
+    <string name="settings_update_check">अपडेट जांचें</string>
+    <string name="settings_update_checking">GitHub Releases जांच रहा है...</string>
+    <string name="settings_update_download_install">डाउनलोड और इंस्टॉल</string>
+    <string name="settings_section_architecture">सिस्टम आर्किटेक्चर</string>
+    <string name="settings_root_detected">रूट विशेषाधिकार मिले</string>
+    <string name="settings_root_userspace">स्टैंडर्ड यूज़रस्पेस (रूट आवश्यक नहीं)</string>
+    <string name="settings_root_detected_body">कर्नल /dev/vhci_hcd ड्राइवर तक पूरा एक्सेस सक्षम। नेटिव सिस्टम-स्तर USB अटैचमेंट उपलब्ध।</string>
+    <string name="settings_root_userspace_body">Android android.hardware.usb.UsbManager होस्ट API के माध्यम से काम। OTG डिवाइस एक्सपोर्ट और स्ट्रीमिंग 100% बिना रूट अनुमति चलता है।</string>
+    <string name="settings_usbfs_active">नेटिव usbfs ISO / CLEAR_HALT: सक्रिय</string>
+    <string name="settings_usbfs_fallback">नेटिव usbfs ISO / CLEAR_HALT: Java UsbRequest फ़ॉलबैक</string>
+    <string name="settings_section_remembered">याद रखे गए USB डिवाइस</string>
+    <string name="settings_clear_all">सभी हटाएं</string>
+    <string name="settings_remembered_empty">अभी तक कोई याद रखा USB डिवाइस नहीं। डिवाइस पर Share टॉगल करने से रीकनेक्ट पर उसका ऑटो-शेयर प्रेफ़रेंस सहेजा जाता है।</string>
+    <string name="settings_auto_share">ऑटो-शेयर</string>
+    <string name="settings_blocked">ब्लॉक्ड</string>
+    <string name="settings_forget_device">डिवाइस भूलें</string>
+    <string name="settings_section_log">लाइव डायग्नोस्टिक लॉग</string>
+    <string name="settings_export_diagnostics">डायग्नोस्टिक्स एक्सपोर्ट</string>
+    <string name="settings_export">एक्सपोर्ट</string>
+    <string name="settings_copy_diagnostics">डायग्नोस्टिक्स कॉपी</string>
+    <string name="settings_clear">साफ़ करें</string>
+    <string name="settings_footer_tagline">फ्री VirtualHere विकल्प • हाई-स्पीड USB/IP इंजन</string>
+    <string name="settings_reset_port">पोर्ट रीसेट</string>
+    <string name="settings_wan_title">WAN MESH और TAILSCALE ZERO-CONFIG</string>
+    <string name="settings_wan_body">अपने घर से बाहर Tailscale (100.x.y.z) या WireGuard पर बिना पोर्ट फ़ॉरवर्डिंग के रिमोट खेलें।</string>
+    <string name="settings_wan_hide_qr">QR कोड छिपाएँ</string>
+    <string name="settings_wan_show_qr">QR कोड दिखाएँ</string>
+    <string name="settings_wan_new_code">नया 6-अंकीय कोड</string>
+    <string name="settings_audio_title">UAC2 USB ऑडियो और माइक ब्रिज</string>
+    <string name="settings_audio_enabled_desc">48 kHz • 16-बिट PCM स्टीरियो / वॉइस चैट</string>
+    <string name="settings_audio_disabled">ऑडियो ब्रिज बंद</string>
+    <string name="settings_audio_jitter_label">जिटर बफ़र लेटेंसी लक्ष्य:</string>
+    <string name="settings_update_up_to_date">अप टू डेट (v%1$s) — फिर जाँचें</string>
+    <string name="settings_update_error_retry">त्रुटि: %1$s — फिर कोशिश करें</string>
+    <string name="settings_update_available">v%1$s उपलब्ध</string>
+    <string name="settings_update_downloading">डाउनलोड और SHA-256 सत्यापन: %1$d%%</string>
+    <string name="settings_update_ready">सत्यापित v%1$s — इंस्टॉलर लॉन्च हुआ।</string>
+    <string name="settings_serial_suffix"> • SN: %1$s</string>
+    <string name="settings_footer_version">USBAnywhere Android v%1$s • ओपन सोर्स</string>
+    <string name="settings_wan_pairing_code">पेयरिंग कोड: %1$s  •  UA2 टोकन:</string>
+
+    <!-- Notifications -->
+    <string name="notif_channel_name">USBAnywhere USB/IP सर्वर</string>
+    <string name="notif_channel_description">लोकल USB OTG डिवाइस एक्सपोर्ट करने के लिए बैकग्राउंड USB/IP सर्वर</string>
+    <string name="notif_server_active_title">USBAnywhere सर्वर सक्रिय</string>
+    <string name="notif_server_active_text">पोर्ट %1$d पर सुन रहा है (OTG USB/IP)</string>
+
+    <!-- Language -->
+    <string name="language_title">भाषा</string>
+    <string name="language_using_system">सिस्टम भाषा उपयोग में (%1$s)</string>
+    <string name="language_using_english">अंग्रेज़ी उपयोग में</string>
+    <string name="language_switch_to_english">अंग्रेज़ी पर स्विच करें</string>
+    <string name="language_switch_to_system">सिस्टम भाषा पर स्विच करें</string>
+</resources>
