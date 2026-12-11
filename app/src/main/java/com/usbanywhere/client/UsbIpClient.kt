@@ -86,23 +86,30 @@ class UsbIpClient {
                     Log.w(TAG, "Invalid response from $host: ver=$version, op=$opcode, status=$status")
                     mutableListOf()
                 }
-                val dynamicDevs = queryDynamicInventory(host)
-                for (dyn in dynamicDevs) {
+                val dynamic = queryDynamicInventory(host)
+                for (dyn in dynamic.devices) {
                     if (exported.none { it.busId == dyn.busId }) {
                         exported.add(dyn)
                     }
                 }
-                exported
+                DescriptorNames.apply(exported, dynamic.descriptorNames)
             } catch (e: Exception) {
                 Log.e(TAG, "Failed to list devices from $host:$port: ${e.message}")
-                queryDynamicInventory(host)
+                val dynamic = queryDynamicInventory(host)
+                DescriptorNames.apply(dynamic.devices, dynamic.descriptorNames)
             } finally {
                 try { socket.close() } catch (_: Exception) {}
             }
         }
 
-    private fun queryDynamicInventory(host: String): List<UsbExportedDevice> {
+    private class DynamicInventory(
+        val devices: List<UsbExportedDevice>,
+        val descriptorNames: Map<String, DescriptorName>
+    )
+
+    private fun queryDynamicInventory(host: String): DynamicInventory {
         val result = mutableListOf<UsbExportedDevice>()
+        var descriptorNames: Map<String, DescriptorName> = emptyMap()
         val sock = Socket()
         try {
             sock.tcpNoDelay = true
@@ -114,6 +121,8 @@ class UsbIpClient {
             val jsonStr = sock.getInputStream().bufferedReader(Charsets.UTF_8).readText().trim()
             if (jsonStr.isNotEmpty()) {
                 val root = org.json.JSONObject(jsonStr)
+                // Optional iManufacturer/iProduct names (newer servers); a naming fallback only.
+                descriptorNames = try { DescriptorNames.parse(root) } catch (_: Exception) { emptyMap() }
                 val arr = root.optJSONArray("devices")
                 if (arr != null) {
                     for (i in 0 until arr.length()) {
@@ -150,7 +159,7 @@ class UsbIpClient {
         } finally {
             try { sock.close() } catch (_: Exception) {}
         }
-        return result
+        return DynamicInventory(result, descriptorNames)
     }
 
     private fun tryDynamicBind(host: String, busId: String): Boolean {

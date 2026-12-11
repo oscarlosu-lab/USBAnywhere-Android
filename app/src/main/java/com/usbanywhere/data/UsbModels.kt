@@ -33,7 +33,10 @@ data class UsbExportedDevice(
     val hasPermission: Boolean = false,
     var isAttached: Boolean = false,
     var packetsTransferred: Long = 0,
-    var bytesTransferred: Long = 0
+    var bytesTransferred: Long = 0,
+    /** iManufacturer / iProduct a remote server read from the device (LIST "descriptor_names"). */
+    val descriptorManufacturer: String = "",
+    val descriptorProduct: String = ""
 ) {
     val identity: DeviceIdentity by lazy {
         UsbDeviceCatalog.resolve(
@@ -49,12 +52,9 @@ data class UsbExportedDevice(
     val category: UsbCategory
         get() = identity.category
 
+    // productName from the server -> catalog (usb.ids) -> usb.ids.extra -> descriptor -> placeholder
     val friendlyName: String
-        get() = if (productName.isNotBlank() && productName != "USB Device") {
-            productName
-        } else {
-            identity.productName
-        }
+        get() = resolveFriendlyName(productName, identity, descriptorProduct)
 
     val displayName: String
         get() = "$friendlyName ($vendorHex:$productHex)"
@@ -102,4 +102,16 @@ enum class TunnelState {
     CONNECTING,
     ACTIVE,
     RECONNECTING
+}
+
+/** Naming fallback chain used by [UsbExportedDevice.friendlyName]. */
+internal fun resolveFriendlyName(
+    productName: String,
+    identity: DeviceIdentity,
+    descriptorProduct: String
+): String = when {
+    productName.isNotBlank() && productName != "USB Device" -> productName
+    identity.isProductKnown -> identity.productName
+    descriptorProduct.isNotBlank() -> descriptorProduct
+    else -> identity.productName
 }

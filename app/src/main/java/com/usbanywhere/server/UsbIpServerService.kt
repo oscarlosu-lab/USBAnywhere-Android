@@ -416,7 +416,8 @@ class UsbIpServerService : Service() {
                                 }
                                 "LIST" -> {
                                     val arr = org.json.JSONArray()
-                                    for (d in hm.connectedDevices.value) {
+                                    val devices = hm.connectedDevices.value
+                                    for (d in devices) {
                                         val obj = org.json.JSONObject()
                                         obj.put("busid", d.busId)
                                         obj.put("vid", d.vendorHex.lowercase())
@@ -424,9 +425,24 @@ class UsbIpServerService : Service() {
                                         obj.put("description", d.friendlyName)
                                         obj.put("shared", d.isShared)
                                         obj.put("attached", d.isAttached)
+                                        // Optional descriptor strings; older clients ignore extra keys.
+                                        DescriptorNameExport.manufacturer(d).takeIf { it.isNotEmpty() }?.let { obj.put("manufacturer", it) }
+                                        DescriptorNameExport.product(d).takeIf { it.isNotEmpty() }?.let { obj.put("product", it) }
                                         arr.put(obj)
                                     }
-                                    org.json.JSONObject().put("devices", arr).toString()
+                                    val reply = org.json.JSONObject().put("devices", arr)
+                                    val names = DescriptorNameExport.collect(devices)
+                                    if (names.isNotEmpty()) {
+                                        val map = org.json.JSONObject()
+                                        for ((busId, pair) in names) {
+                                            val entry = org.json.JSONObject()
+                                            if (pair.first.isNotEmpty()) entry.put("manufacturer", pair.first)
+                                            if (pair.second.isNotEmpty()) entry.put("product", pair.second)
+                                            map.put(busId, entry)
+                                        }
+                                        reply.put("descriptor_names", map)
+                                    }
+                                    reply.toString()
                                 }
                                 "BIND" -> {
                                     if (!isValidBusId(arg)) {

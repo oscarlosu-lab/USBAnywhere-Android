@@ -21,7 +21,9 @@ enum class UsbCategory(
 data class DeviceIdentity(
     val productName: String,
     val vendorName: String,
-    val category: UsbCategory
+    val category: UsbCategory,
+    /** False when no name source knew the product and [productName] is a category placeholder. */
+    val isProductKnown: Boolean = true
 ) {
     val fullDisplayName: String
         get() = if (vendorName.isNotBlank() && vendorName != "Generic" && !productName.contains(vendorName, ignoreCase = true)) {

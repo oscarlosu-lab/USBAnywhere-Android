@@ -57,6 +57,8 @@ object UsbDeviceCatalog {
         } catch (e: Exception) {
             Log.w(TAG, "Could not open $DB_NAME from assets (using fallback catalog): ${e.message}")
         }
+        UsbIdsExtra.initialize(context)
+        identityCache.clear()
     }
 
     fun resolve(
@@ -108,7 +110,15 @@ object UsbDeviceCatalog {
             }
         }
 
-        // 3. Fallbacks if name still empty
+        // 3. usb.ids.extra fills names usb.ids (the database) does not have
+        if (productName.isBlank()) {
+            UsbIdsExtra.productName(vendorId, productId)?.let { productName = it }
+        }
+        if (vendorName.isBlank()) {
+            UsbIdsExtra.vendorName(vendorId)?.let { vendorName = it }
+        }
+
+        // 4. Fallbacks if name still empty
         if (vendorName.isBlank()) {
             vendorName = when (vendorId) {
                 0x054C -> "Sony"
@@ -124,7 +134,7 @@ object UsbDeviceCatalog {
             }
         }
 
-        // 4. Classify category
+        // 5. Classify category
         val category = UsbCategoryClassifier.classify(
             deviceClass = deviceClass,
             deviceSubclass = deviceSubclass,
@@ -134,6 +144,7 @@ object UsbDeviceCatalog {
             vendorName = vendorName
         )
 
+        val isProductKnown = productName.isNotBlank()
         if (productName.isBlank()) {
             productName = "${category.title} (${String.format("%04X:%04X", vendorId, productId)})"
         }
@@ -141,7 +152,8 @@ object UsbDeviceCatalog {
         val identity = DeviceIdentity(
             productName = productName,
             vendorName = vendorName,
-            category = category
+            category = category,
+            isProductKnown = isProductKnown
         )
 
         identityCache[cacheKey] = identity
