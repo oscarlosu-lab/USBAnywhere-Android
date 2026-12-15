@@ -145,7 +145,7 @@
     <string name="settings_root_detected">Wykryto uprawnienia roota</string>
     <string name="settings_root_userspace">Standardowa przestrzeń użytkownika (bez roota)</string>
     <string name="settings_root_detected_body">Włączono pełny dostęp do sterownika jądra /dev/vhci_hcd. Dostępne natywne podłączanie USB na poziomie systemu.</string>
-    <string name="settings_root_userspace_body">Działa przez API hosta Androida android.hardware.usb.UsbManager. Udostępnianie i streaming urządzeń OTG działa w 100% bez uprawnień roota.</string>
+    <string name="settings_root_userspace_body" formatted="false">Działa przez API hosta Androida android.hardware.usb.UsbManager. Udostępnianie i streaming urządzeń OTG działa w 100% bez uprawnień roota.</string>
     <string name="settings_usbfs_active">Natywne usbfs ISO / CLEAR_HALT: aktywne</string>
     <string name="settings_usbfs_fallback">Natywne usbfs ISO / CLEAR_HALT: zastępczo Java UsbRequest</string>
     <string name="settings_section_remembered">ZAPAMIĘTANE URZĄDZENIA USB</string>

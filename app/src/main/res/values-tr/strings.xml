@@ -145,7 +145,7 @@
     <string name="settings_root_detected">Root Yetkisi Algılandı</string>
     <string name="settings_root_userspace">Standart Kullanıcı Alanı (Root Gerekmez)</string>
     <string name="settings_root_detected_body">Çekirdek /dev/vhci_hcd sürücüsüne tam erişim etkin. Yerel sistem düzeyinde USB bağlama kullanılabilir.</string>
-    <string name="settings_root_userspace_body">Android android.hardware.usb.UsbManager Host API üzerinden çalışır. OTG cihazlarını dışa aktarma ve yayınlama %100 root izni olmadan çalışır.</string>
+    <string name="settings_root_userspace_body" formatted="false">Android android.hardware.usb.UsbManager Host API üzerinden çalışır. OTG cihazlarını dışa aktarma ve yayınlama %100 root izni olmadan çalışır.</string>
     <string name="settings_usbfs_active">Yerel usbfs ISO / CLEAR_HALT: Etkin</string>
     <string name="settings_usbfs_fallback">Yerel usbfs ISO / CLEAR_HALT: Java UsbRequest Yedeği</string>
     <string name="settings_section_remembered">HATIRLANAN USB CİHAZLARI</string>

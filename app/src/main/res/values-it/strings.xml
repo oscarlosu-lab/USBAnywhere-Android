@@ -145,7 +145,7 @@
     <string name="settings_root_detected">Privilegi root rilevati</string>
     <string name="settings_root_userspace">Userspace standard (root non richiesto)</string>
     <string name="settings_root_detected_body">Accesso completo al driver kernel /dev/vhci_hcd abilitato. Collegamento USB a livello di sistema nativo disponibile.</string>
-    <string name="settings_root_userspace_body">Funzionamento tramite API host Android android.hardware.usb.UsbManager. Esportazione e streaming di dispositivi OTG funzionano al 100% senza permessi root.</string>
+    <string name="settings_root_userspace_body" formatted="false">Funzionamento tramite API host Android android.hardware.usb.UsbManager. Esportazione e streaming di dispositivi OTG funzionano al 100% senza permessi root.</string>
     <string name="settings_usbfs_active">usbfs nativo ISO / CLEAR_HALT: attivo</string>
     <string name="settings_usbfs_fallback">usbfs nativo ISO / CLEAR_HALT: fallback Java UsbRequest</string>
     <string name="settings_section_remembered">DISPOSITIVI USB MEMORIZZATI</string>

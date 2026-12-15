@@ -145,7 +145,7 @@
     <string name="settings_root_detected">已检测到 Root 权限</string>
     <string name="settings_root_userspace">标准用户空间（无需 Root）</string>
     <string name="settings_root_detected_body">已启用对内核 /dev/vhci_hcd 驱动的完全访问。原生系统级 USB 附加可用。</string>
-    <string name="settings_root_userspace_body">通过 Android android.hardware.usb.UsbManager 主机 API 运行。导出和流式传输 OTG 设备 100% 无需 Root 权限。</string>
+    <string name="settings_root_userspace_body" formatted="false">通过 Android android.hardware.usb.UsbManager 主机 API 运行。导出和流式传输 OTG 设备 100% 无需 Root 权限。</string>
     <string name="settings_usbfs_active">原生 usbfs ISO / CLEAR_HALT：已启用</string>
     <string name="settings_usbfs_fallback">原生 usbfs ISO / CLEAR_HALT：Java UsbRequest 回退</string>
     <string name="settings_section_remembered">已记住的 USB 设备</string>

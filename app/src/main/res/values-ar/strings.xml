@@ -145,7 +145,7 @@
     <string name="settings_root_detected">تم اكتشاف صلاحيات Root</string>
     <string name="settings_root_userspace">فضاء المستخدم القياسي (لا يتطلب Root)</string>
     <string name="settings_root_detected_body">تم تفعيل الوصول الكامل إلى مشغل النواة /dev/vhci_hcd. يتوفر ربط USB على مستوى النظام أصليًا.</string>
-    <string name="settings_root_userspace_body">العمل عبر Android android.hardware.usb.UsbManager Host API. تصدير وبث أجهزة OTG يعمل 100% بدون صلاحيات root.</string>
+    <string name="settings_root_userspace_body" formatted="false">العمل عبر Android android.hardware.usb.UsbManager Host API. تصدير وبث أجهزة OTG يعمل 100% بدون صلاحيات root.</string>
     <string name="settings_usbfs_active">usbfs أصلي ISO / CLEAR_HALT: نشط</string>
     <string name="settings_usbfs_fallback">usbfs أصلي ISO / CLEAR_HALT: احتياطي Java UsbRequest</string>
     <string name="settings_section_remembered">أجهزة USB المحفوظة</string>

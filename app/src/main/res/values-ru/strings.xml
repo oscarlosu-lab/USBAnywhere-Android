@@ -145,7 +145,7 @@
     <string name="settings_root_detected">Обнаружены root-привилегии</string>
     <string name="settings_root_userspace">Стандартное пользовательское пространство (root не требуется)</string>
     <string name="settings_root_detected_body">Включён полный доступ к драйверу ядра /dev/vhci_hcd. Доступно нативное системное подключение USB.</string>
-    <string name="settings_root_userspace_body">Работа через Android android.hardware.usb.UsbManager Host API. Экспорт и потоковая передача OTG-устройств работает на 100% без root-прав.</string>
+    <string name="settings_root_userspace_body" formatted="false">Работа через Android android.hardware.usb.UsbManager Host API. Экспорт и потоковая передача OTG-устройств работает на 100% без root-прав.</string>
     <string name="settings_usbfs_active">Нативный usbfs ISO / CLEAR_HALT: Активно</string>
     <string name="settings_usbfs_fallback">Нативный usbfs ISO / CLEAR_HALT: резервный Java UsbRequest</string>
     <string name="settings_section_remembered">ЗАПОМНЕННЫЕ USB-УСТРОЙСТВА</string>

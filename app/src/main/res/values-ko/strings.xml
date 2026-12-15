@@ -145,7 +145,7 @@
     <string name="settings_root_detected">Root 권한 감지됨</string>
     <string name="settings_root_userspace">표준 사용자 공간 (Root 불필요)</string>
     <string name="settings_root_detected_body">커널 /dev/vhci_hcd 드라이버에 대한 전체 접근이 활성화되었습니다. 네이티브 시스템 수준 USB 연결을 사용할 수 있습니다.</string>
-    <string name="settings_root_userspace_body">Android android.hardware.usb.UsbManager 호스트 API를 통해 동작합니다. OTG 장치 내보내기 및 스트리밍은 root 권한 없이 100% 실행됩니다.</string>
+    <string name="settings_root_userspace_body" formatted="false">Android android.hardware.usb.UsbManager 호스트 API를 통해 동작합니다. OTG 장치 내보내기 및 스트리밍은 root 권한 없이 100% 실행됩니다.</string>
     <string name="settings_usbfs_active">네이티브 usbfs ISO / CLEAR_HALT: 활성</string>
     <string name="settings_usbfs_fallback">네이티브 usbfs ISO / CLEAR_HALT: Java UsbRequest 폴백</string>
     <string name="settings_section_remembered">기억된 USB 장치</string>

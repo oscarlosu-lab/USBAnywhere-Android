@@ -1,5 +1,6 @@
 package com.usbanywhere
 
+import android.annotation.SuppressLint
 import android.app.UiModeManager
 import android.content.Context
 import android.content.res.Configuration
@@ -94,6 +95,7 @@ class MainActivity : ComponentActivity() {
         return super.dispatchGenericMotionEvent(event)
     }
 
+    @SuppressLint("RestrictedApi")
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
         if (SunshineHandoffManager.processKeyEvent(event)) {
             return true

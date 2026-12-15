@@ -145,7 +145,7 @@
     <string name="settings_root_detected">रूट विशेषाधिकार मिले</string>
     <string name="settings_root_userspace">स्टैंडर्ड यूज़रस्पेस (रूट आवश्यक नहीं)</string>
     <string name="settings_root_detected_body">कर्नल /dev/vhci_hcd ड्राइवर तक पूरा एक्सेस सक्षम। नेटिव सिस्टम-स्तर USB अटैचमेंट उपलब्ध।</string>
-    <string name="settings_root_userspace_body">Android android.hardware.usb.UsbManager होस्ट API के माध्यम से काम। OTG डिवाइस एक्सपोर्ट और स्ट्रीमिंग 100% बिना रूट अनुमति चलता है।</string>
+    <string name="settings_root_userspace_body" formatted="false">Android android.hardware.usb.UsbManager होस्ट API के माध्यम से काम। OTG डिवाइस एक्सपोर्ट और स्ट्रीमिंग 100% बिना रूट अनुमति चलता है।</string>
     <string name="settings_usbfs_active">नेटिव usbfs ISO / CLEAR_HALT: सक्रिय</string>
     <string name="settings_usbfs_fallback">नेटिव usbfs ISO / CLEAR_HALT: Java UsbRequest फ़ॉलबैक</string>
     <string name="settings_section_remembered">याद रखे गए USB डिवाइस</string>

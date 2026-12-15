@@ -145,7 +145,7 @@
     <string name="settings_root_detected">Root権限を検出</string>
     <string name="settings_root_userspace">標準ユーザースペース（root不要）</string>
     <string name="settings_root_detected_body">カーネルの/dev/vhci_hcdドライバーへのフルアクセスが有効です。ネイティブなシステムレベルのUSB接続が利用可能です。</string>
-    <string name="settings_root_userspace_body">Androidのandroid.hardware.usb.UsbManagerホストAPI経由で動作します。OTGデバイスのエクスポートとストリーミングはroot権限なしで100%動作します。</string>
+    <string name="settings_root_userspace_body" formatted="false">Androidのandroid.hardware.usb.UsbManagerホストAPI経由で動作します。OTGデバイスのエクスポートとストリーミングはroot権限なしで100%動作します。</string>
     <string name="settings_usbfs_active">ネイティブusbfs ISO / CLEAR_HALT: 有効</string>
     <string name="settings_usbfs_fallback">ネイティブusbfs ISO / CLEAR_HALT: Java UsbRequestフォールバック</string>
     <string name="settings_section_remembered">記憶済みUSBデバイス</string>

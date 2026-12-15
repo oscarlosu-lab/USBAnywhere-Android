@@ -16,3 +16,8 @@ updates:
       gradle-dependencies:
         patterns:
           - "*"
+    ignore:
+      - dependency-name: "androidx.compose:compose-bom"
+        versions: [">= 2026.12.00"]
+      - dependency-name: "org.jetbrains.kotlin.*"
+        versions: [">= 2.5.0"]

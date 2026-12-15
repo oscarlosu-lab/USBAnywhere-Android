@@ -145,7 +145,7 @@
     <string name="settings_root_detected">Root-Rechte erkannt</string>
     <string name="settings_root_userspace">Standard-Benutzerbereich (Kein Root erforderlich)</string>
     <string name="settings_root_detected_body">Vollzugriff auf Kernel-Treiber /dev/vhci_hcd aktiviert. Native USB-Anbindung auf Systemebene verfügbar.</string>
-    <string name="settings_root_userspace_body">Betrieb über Android android.hardware.usb.UsbManager-Host-API. Export und Streaming von OTG-Geräten laufen zu 100 % ohne Root-Rechte.</string>
+    <string name="settings_root_userspace_body" formatted="false">Betrieb über Android android.hardware.usb.UsbManager-Host-API. Export und Streaming von OTG-Geräten laufen zu 100 % ohne Root-Rechte.</string>
     <string name="settings_usbfs_active">Native usbfs ISO / CLEAR_HALT: Aktiv</string>
     <string name="settings_usbfs_fallback">Native usbfs ISO / CLEAR_HALT: Java-UsbRequest-Fallback</string>
     <string name="settings_section_remembered">GEMERKTE USB-GERÄTE</string>

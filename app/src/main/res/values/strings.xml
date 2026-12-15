@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">USBAnywhere</string>
+    <string name="app_name" translatable="false">USBAnywhere</string>
 
     <!-- Navigation -->
     <string name="nav_server">Server</string>
@@ -146,7 +146,7 @@
     <string name="settings_root_detected">Root Privileges Detected</string>
     <string name="settings_root_userspace">Standard Userspace (No-Root Required)</string>
     <string name="settings_root_detected_body">Full access to kernel /dev/vhci_hcd driver enabled. Native system-level USB attachment available.</string>
-    <string name="settings_root_userspace_body">Operating via Android android.hardware.usb.UsbManager Host API. Exporting and streaming OTG devices runs 100% without root permissions.</string>
+    <string name="settings_root_userspace_body" formatted="false">Operating via Android android.hardware.usb.UsbManager Host API. Exporting and streaming OTG devices runs 100% without root permissions.</string>
     <string name="settings_usbfs_active">Native usbfs ISO / CLEAR_HALT: Active</string>
     <string name="settings_usbfs_fallback">Native usbfs ISO / CLEAR_HALT: Java UsbRequest Fallback</string>
     <string name="settings_section_remembered">REMEMBERED USB DEVICES</string>

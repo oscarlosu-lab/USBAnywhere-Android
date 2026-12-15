@@ -145,7 +145,7 @@
     <string name="settings_root_detected">Hak Akses Root Terdeteksi</string>
     <string name="settings_root_userspace">Ruang Pengguna Standar (Tanpa Root)</string>
     <string name="settings_root_detected_body">Akses penuh ke driver kernel /dev/vhci_hcd diaktifkan. Lampiran USB tingkat sistem native tersedia.</string>
-    <string name="settings_root_userspace_body">Beroperasi melalui Android android.hardware.usb.UsbManager Host API. Mengekspor dan streaming perangkat OTG berjalan 100% tanpa izin root.</string>
+    <string name="settings_root_userspace_body" formatted="false">Beroperasi melalui Android android.hardware.usb.UsbManager Host API. Mengekspor dan streaming perangkat OTG berjalan 100% tanpa izin root.</string>
     <string name="settings_usbfs_active">Native usbfs ISO / CLEAR_HALT: Aktif</string>
     <string name="settings_usbfs_fallback">Native usbfs ISO / CLEAR_HALT: Cadangan Java UsbRequest</string>
     <string name="settings_section_remembered">PERANGKAT USB YANG DIINGAT</string>
