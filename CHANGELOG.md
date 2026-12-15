@@ -1,11 +1,11 @@
 # CHANGELOG - USBAnywhere Android
 
-## [3.5.5-rc.1] - 2026-12-13
+## [3.5.5] - 2026-12-15
 
 ### Added & Fixed
 - **Interface in 15 languages**: English, Spanish, Simplified Chinese, Japanese, Korean, German, French, Portuguese, Hindi, Arabic (right-to-left), Russian, Italian, Indonesian, Turkish and Polish, detected from the system language, with a one-click English ↔ System toggle.
 - **Better device names**: an extra USB ID database plus a fallback to the device's own descriptor strings when a VID:PID is unknown.
-- **Hardening**: diagnostics export runs logcat by absolute path; Spanish security policy (SECURITY_ES.md).
+- **Hardening & Android Lint**: diagnostics export runs `/system/bin/logcat` by absolute path, `ContextCompat.registerReceiver(..., RECEIVER_NOT_EXPORTED)` in `UsbHostManager`, zero lint errors (`formatted="false"` / `app_name`), Gradle `ignore` guards, and Spanish security policy (`SECURITY_ES.md`).
 
 ## [3.5.4] - 2026-12-10
 

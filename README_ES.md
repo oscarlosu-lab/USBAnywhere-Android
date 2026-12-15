@@ -2,7 +2,7 @@
 
 🌐 **Idioma / Language:** [English](README.md) | **Español**
 
-**v3.5.4** | **Parte del [Ecosistema USBAnywhere](https://github.com/oscarlosu-lab/USBAnywhere)**  
+**v3.5.5** | **Parte del [Ecosistema USBAnywhere](https://github.com/oscarlosu-lab/USBAnywhere)**  
 [🌍 Web Oficial](https://oscarlosu-lab.github.io/USBAnywhere/) | [📦 Releases y APK](https://github.com/oscarlosu-lab/USBAnywhere-Android/releases/latest) | [🔗 USBAnywhere Cliente Windows](https://github.com/oscarlosu-lab/USBAnywhere) | [🖥️ USBAnywhere Servidor Windows](https://github.com/oscarlosu-lab/USBAnywhere-Server) | [💬 Comunidad Reddit](https://www.reddit.com/r/UsbAnywhere/) | [☀️ Guía Sunshine & Moonlight](docs/SUNSHINE_MOONLIGHT_INTEGRATION_ES.md) | [📖 Roadmap Estratégico](ROADMAP.md) | [🔄 Workflow de Ingeniería](WORKFLOW.md)
 
 [![Android CI](https://github.com/oscarlosu-lab/USBAnywhere-Android/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/oscarlosu-lab/USBAnywhere-Android/actions/workflows/ci.yml)
@@ -173,6 +173,12 @@ La interfaz de usuario está desarrollada íntegramente en **Jetpack Compose Mat
 ```
 
 ---
+
+## 🆕 Novedades en v3.5.5
+
+- 🌍 **Interfaz en 15 idiomas**: `es`, `en`, `zh-CN`, `ja`, `ko`, `de`, `fr`, `pt`, `hi`, `ar` (RTL), `ru`, `it`, `id`, `tr` y `pl` con autodetección del idioma del sistema y botón **Inglés ↔ Sistema**.
+- 🏷️ **Mejores nombres de dispositivos**: suplemento `usb.ids.extra` incluido más fallback de descriptores `iManufacturer`/`iProduct` para dispositivos desconocidos.
+- 🛡️ **Hardening y Lint**: ruta absoluta `/system/bin/logcat` al exportar diagnóstico, `RECEIVER_NOT_EXPORTED` en `UsbHostManager`, cero errores de lint y política de seguridad en español (`SECURITY_ES.md`).
 
 ## 🆕 Novedades en v3.5.4
 
