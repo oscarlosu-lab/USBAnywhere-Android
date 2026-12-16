@@ -1,5 +1,11 @@
 # CHANGELOG - USBAnywhere Android
 
+## [3.6.0] - 2026-12-16
+
+### Added & Updated
+- **Anonymous Hardware Fingerprint in Diagnostic ZIP (`AndroidDiagnosticsExporter`)**: Added `hardware_fingerprint.json` inside `createDiagnosticZip(...)` containing `app_version`, `android_sdk`, `device_model`, and a redacted `usb_devices` summary without IPs, hostnames, file paths, or raw serials, covered by unit tests in `AndroidDiagnosticsExporterTest`.
+- **Platform & Build Toolchain**: Updated `compileSdk` to `37` (keeping `targetSdk = 36`), bumped `versionCode` to `16` and `versionName` to `"3.6.0"`, and upgraded Gradle Wrapper to `9.9.4` with SHA-256 checksum verification.
+
 ## [3.5.5] - 2026-12-15
 
 ### Added & Fixed

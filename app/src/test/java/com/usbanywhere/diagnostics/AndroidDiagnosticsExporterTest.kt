@@ -54,6 +54,57 @@ class AndroidDiagnosticsExporterTest {
                 val zipSummary = zip.getInputStream(summaryEntry).bufferedReader(Charsets.UTF_8).readText()
                 assertTrue(zipSummary.contains("Dream Air"))
                 assertFalse(zipSummary.isBlank())
+
+                val fingerprintEntry = zip.getEntry("hardware_fingerprint.json")
+                assertNotNull(fingerprintEntry)
+            }
+        } finally {
+            tempZip.delete()
+        }
+    }
+
+    @Test
+    fun createDiagnosticZip_includesRedactedHardwareFingerprintJson() {
+        val snapshot = DiagnosticSnapshot(
+            appName = "USBAnywhere",
+            appVersion = "3.6.0",
+            versionCode = 16,
+            deviceModel = "Pixel 9",
+            androidVersion = "16",
+            sdkInt = 36,
+            serverPort = 3240,
+            sunshinePort = 47989,
+            bindAddress = "",
+            isRootAvailable = false,
+            esports8000Hz = false,
+            keepAwake = true,
+            autostartOnBoot = false,
+            autostartOnUsb = false,
+            kioskMode = false,
+            usbDevicesSummary = listOf(
+                "34A4:0001 | /dev/bus/usb/001/002 | Dream Air | serial=ABC123456 | host=shield.local | 192.168.1.41"
+            ),
+            appLogs = emptyList(),
+            logcatLines = emptyList()
+        )
+
+        val tempZip = File.createTempFile("usbanywhere_android_fp_", ".zip")
+        try {
+            val out = AndroidDiagnosticsExporter.createDiagnosticZip(tempZip, snapshot)
+            ZipFile(out).use { zip ->
+                val entry = zip.getEntry("hardware_fingerprint.json")
+                assertNotNull(entry)
+                val json = zip.getInputStream(entry).bufferedReader(Charsets.UTF_8).readText()
+                assertTrue(json.contains("\"app_version\": \"3.6.0\""))
+                assertTrue(json.contains("\"android_sdk\": 36"))
+                assertTrue(json.contains("\"device_model\": \"Pixel 9\""))
+                assertTrue(json.contains("\"usb_devices\""))
+                assertTrue(json.contains("34A4:0001"))
+                assertTrue(json.contains("Dream Air"))
+                assertFalse(json.contains("/dev/bus/usb/001/002"))
+                assertFalse(json.contains("ABC123456"))
+                assertFalse(json.contains("shield.local"))
+                assertFalse(json.contains("192.168.1.41"))
             }
         } finally {
             tempZip.delete()

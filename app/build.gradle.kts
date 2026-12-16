@@ -6,13 +6,13 @@ plugins {
 
 android {
     namespace = "com.usbanywhere"
-    compileSdk = 36
+    compileSdk = 37
     defaultConfig {
         applicationId = "com.usbanywhere"
         minSdk = 26
         targetSdk = 36
-        versionCode = 15
-        versionName = "3.5.5"
+        versionCode = 16
+        versionName = "3.6.0"
         ndk {
             abiFilters += listOf("armeabi-v7a", "arm64-v8a", "x86", "x86_64")
         }

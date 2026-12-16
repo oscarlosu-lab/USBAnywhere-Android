@@ -66,6 +66,67 @@ object AndroidDiagnosticsExporter {
         return sb.toString()
     }
 
+    private val ipv4Regex = Regex("""\b(?:\d{1,3}\.){3}\d{1,3}\b""")
+    private val ipv6Regex = Regex("""(?i)\b(?:[0-9a-f]{1,4}:){2,}[0-9a-f]{0,4}\b""")
+    private val unixPathRegex = Regex("""(?<![A-Za-z0-9_])/(?:[A-Za-z0-9._-]+/)+[A-Za-z0-9._-]*""")
+    private val windowsPathRegex = Regex("""[A-Za-z]:\\(?:[^\\|\r\n]+\\)*[^\\|\r\n]*""")
+    private val serialFieldRegex = Regex("""(?i)\b(serial(?:_?number)?|sn)\s*[:=]\s*[^\s|,;]+""")
+    private val hostFieldRegex = Regex("""(?i)\b(host(?:name)?)\s*[:=]\s*[^\s|,;]+""")
+    private val localDomainRegex = Regex("""(?i)\b[a-z0-9-]+(?:\.[a-z0-9-]+)*\.(?:local|lan|home|internal|arpa)\b""")
+
+    internal fun redactUsbSummaryEntry(entry: String): String {
+        return entry
+            .replace(unixPathRegex, "[redacted-path]")
+            .replace(windowsPathRegex, "[redacted-path]")
+            .replace(ipv4Regex, "[redacted-ip]")
+            .replace(ipv6Regex, "[redacted-ip]")
+            .replace(serialFieldRegex) { "${it.groupValues[1]}=[redacted]" }
+            .replace(hostFieldRegex) { "${it.groupValues[1]}=[redacted]" }
+            .replace(localDomainRegex, "[redacted-host]")
+    }
+
+    private fun escapeJsonString(value: String): String {
+        val sb = StringBuilder(value.length + 8)
+        for (ch in value) {
+            when (ch) {
+                '\\' -> sb.append("\\\\")
+                '"' -> sb.append("\\\"")
+                '\b' -> sb.append("\\b")
+                '\u000C' -> sb.append("\\f")
+                '\n' -> sb.append("\\n")
+                '\r' -> sb.append("\\r")
+                '\t' -> sb.append("\\t")
+                else -> if (ch.code < 0x20) {
+                    sb.append(String.format(Locale.US, "\\u%04x", ch.code))
+                } else {
+                    sb.append(ch)
+                }
+            }
+        }
+        return sb.toString()
+    }
+
+    fun buildHardwareFingerprintJson(snapshot: DiagnosticSnapshot): String {
+        val redactedDevices = snapshot.usbDevicesSummary.map { redactUsbSummaryEntry(it) }
+        val sb = StringBuilder()
+        sb.appendLine("{")
+        sb.appendLine("  \"app_version\": \"${escapeJsonString(snapshot.appVersion)}\",")
+        sb.appendLine("  \"android_sdk\": ${snapshot.sdkInt},")
+        sb.appendLine("  \"device_model\": \"${escapeJsonString(snapshot.deviceModel)}\",")
+        if (redactedDevices.isEmpty()) {
+            sb.appendLine("  \"usb_devices\": []")
+        } else {
+            sb.appendLine("  \"usb_devices\": [")
+            redactedDevices.forEachIndexed { index, device ->
+                val comma = if (index < redactedDevices.lastIndex) "," else ""
+                sb.appendLine("    \"${escapeJsonString(device)}\"$comma")
+            }
+            sb.appendLine("  ]")
+        }
+        sb.append("}")
+        return sb.toString()
+    }
+
     fun createDiagnosticZip(outputZip: File, snapshot: DiagnosticSnapshot): File {
         outputZip.parentFile?.mkdirs()
         if (outputZip.exists()) {
@@ -75,6 +136,7 @@ object AndroidDiagnosticsExporter {
         val summaryBytes = buildSummaryText(snapshot).toByteArray(Charsets.UTF_8)
         val appLogsBytes = snapshot.appLogs.joinToString("\n").toByteArray(Charsets.UTF_8)
         val logcatBytes = snapshot.logcatLines.joinToString("\n").toByteArray(Charsets.UTF_8)
+        val fingerprintBytes = buildHardwareFingerprintJson(snapshot).toByteArray(Charsets.UTF_8)
 
         ZipOutputStream(BufferedOutputStream(FileOutputStream(outputZip))).use { zos ->
             zos.putNextEntry(ZipEntry("summary.txt"))
@@ -87,6 +149,10 @@ object AndroidDiagnosticsExporter {
 
             zos.putNextEntry(ZipEntry("logcat.txt"))
             zos.write(logcatBytes)
+            zos.closeEntry()
+
+            zos.putNextEntry(ZipEntry("hardware_fingerprint.json"))
+            zos.write(fingerprintBytes)
             zos.closeEntry()
         }
 
