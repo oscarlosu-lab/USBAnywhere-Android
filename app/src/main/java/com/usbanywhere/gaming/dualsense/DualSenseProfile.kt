@@ -23,6 +23,18 @@ object DualSenseProfile {
     const val REPORT_ID_OUTPUT_USB = 0x02
     const val USB_INPUT_REPORT_SIZE = 64
     const val USB_OUTPUT_REPORT_SIZE = 64
+    const val AUDIO_0X91_TARGET_DEPTH = 4
+    const val AUDIO_0X91_FADE_IN_FRAMES = 64
+
+    fun isDs4TouchActive(report: ByteArray): Boolean {
+        if (report.size <= 35 || (report[0].toInt() and 0xFF) != REPORT_ID_INPUT_USB) return false
+        return (report[35].toInt() and 0x80) == 0
+    }
+
+    fun isDualSenseTouchActive(report: ByteArray): Boolean {
+        if (report.size <= 33 || (report[0].toInt() and 0xFF) != REPORT_ID_INPUT_USB) return false
+        return (report[33].toInt() and 0x80) == 0
+    }
 
     fun isSonyController(vendorId: Int, productId: Int): Boolean {
         if (vendorId != SONY_VENDOR_ID) return false

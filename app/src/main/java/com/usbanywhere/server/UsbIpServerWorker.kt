@@ -11,12 +11,34 @@ import java.io.DataOutputStream
 import java.io.EOFException
 import java.net.Socket
 import java.net.SocketException
+import java.util.UUID
+import java.util.concurrent.ConcurrentHashMap
+
+class ActiveBusSessionRegistry {
+    private data class Entry(val sessionId: String, val closeForTakeover: () -> Unit)
+    private val active = ConcurrentHashMap<String, Entry>()
+
+    fun registerOrTakeover(busId: String, sessionId: String, closeForTakeover: () -> Unit): Boolean {
+        val next = Entry(sessionId, closeForTakeover)
+        val prev = active.put(busId, next)
+        if (prev != null && prev.sessionId != sessionId) {
+            try { prev.closeForTakeover() } catch (_: Exception) {}
+            return true
+        }
+        return false
+    }
+
+    fun release(busId: String, sessionId: String) {
+        active.entries.removeIf { it.key == busId && it.value.sessionId == sessionId }
+    }
+}
 
 class UsbIpServerWorker(
     private val socket: Socket,
     private val hostManager: UsbHostManager,
     private val onPacketTransferred: (packets: Long, bytes: Long) -> Unit,
-    private val onClientDisconnected: (worker: UsbIpServerWorker) -> Unit
+    private val onClientDisconnected: (worker: UsbIpServerWorker) -> Unit,
+    private val sessionRegistry: ActiveBusSessionRegistry = ActiveBusSessionRegistry()
 ) : Runnable {
 
     companion object {
@@ -30,6 +52,7 @@ class UsbIpServerWorker(
     @Volatile
     private var isRunning = true
     private var attachedBusId: String? = null
+    private val sessionId = UUID.randomUUID().toString()
 
     override fun run() {
         try {
@@ -68,6 +91,15 @@ class UsbIpServerWorker(
                             Log.i(TAG, "Client ${socket.inetAddress} requested attach of device $busId")
 
                             val dev = hostManager.connectedDevices.value.find { it.busId == busId }
+                            val tookOver = if (dev != null && dev.isShared) {
+                                sessionRegistry.registerOrTakeover(busId, sessionId) { close() }
+                            } else {
+                                false
+                            }
+                            if (tookOver) {
+                                Log.i(TAG, "Took over stale session for $busId")
+                                try { Thread.sleep(120) } catch (_: InterruptedException) {}
+                            }
                             // Enforce export policy: only devices explicitly shared may be imported
                             val conn = if (dev != null && dev.isShared) hostManager.openDevice(busId) else null
 
@@ -80,6 +112,7 @@ class UsbIpServerWorker(
                                 streamUrbs(input, output, busId, conn)
                                 break // Streaming finished or disconnected
                             } else {
+                                sessionRegistry.release(busId, sessionId)
                                 Log.w(TAG, "Failed to attach device $busId (no permission or device missing)")
                                 UsbIpPackets.writeRepImport(output, UsbIpConstants.USBIP_STATUS_ERROR, null)
                             }

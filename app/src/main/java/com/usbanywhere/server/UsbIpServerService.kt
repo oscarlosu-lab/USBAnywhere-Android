@@ -99,6 +99,7 @@ class UsbIpServerService : Service() {
     private var wifiLock: WifiManager.WifiLock? = null
 
     private val activeWorkers = CopyOnWriteArrayList<UsbIpServerWorker>()
+    private val sessionRegistry = ActiveBusSessionRegistry()
     private val totalPackets = AtomicLong(0)
     private val totalBytes = AtomicLong(0)
     private var lastPacketCount = 0L
@@ -264,7 +265,8 @@ class UsbIpServerService : Service() {
                         onClientDisconnected = { deadWorker ->
                             activeWorkers.remove(deadWorker)
                             updateClientCount()
-                        }
+                        },
+                        sessionRegistry = sessionRegistry
                     )
                     activeWorkers.add(worker)
                     updateClientCount()

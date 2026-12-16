@@ -10,8 +10,33 @@ import java.util.concurrent.atomic.AtomicLong
  */
 class IsochronousJitterBuffer(
     val targetQueueDepth: Int = 4,
-    val maxQueueDepth: Int = 16
+    val maxQueueDepth: Int = 16,
+    val primeDepth: Int = 0
 ) {
+    private var primed = primeDepth <= 0
+
+    companion object {
+        /** Apply a linear PCM 16-bit LE fade-in ramp to suppress clicks/static on stream start. */
+        fun applyFadeInPcm16(pcmBytes: ByteArray, fadeFrames: Int = 64, channels: Int = 2): ByteArray {
+            if (pcmBytes.size < 2 || fadeFrames <= 0 || channels <= 0) return pcmBytes
+            val out = pcmBytes.copyOf()
+            val frameBytes = channels * 2
+            val totalFrames = minOf(fadeFrames, out.size / frameBytes)
+            for (frame in 0 until totalFrames) {
+                val gain = frame.toFloat() / fadeFrames.toFloat()
+                for (ch in 0 until channels) {
+                    val idx = frame * frameBytes + ch * 2
+                    val lo = out[idx].toInt() and 0xFF
+                    val hi = out[idx + 1].toInt()
+                    val sample = ((hi shl 8) or lo).toShort().toInt()
+                    val scaled = (sample * gain).toInt().coerceIn(Short.MIN_VALUE.toInt(), Short.MAX_VALUE.toInt())
+                    out[idx] = (scaled and 0xFF).toByte()
+                    out[idx + 1] = ((scaled ushr 8) and 0xFF).toByte()
+                }
+            }
+            return out
+        }
+    }
 
     data class IsoPacket(
         val sequenceNumber: Long,
@@ -54,8 +79,16 @@ class IsochronousJitterBuffer(
     }
 
     fun popNext(): IsoPacket? {
+        if (primeDepth > 0 && !primed) {
+            if (queue.size < primeDepth) {
+                underflowCount.incrementAndGet()
+                return null
+            }
+            primed = true
+        }
         val packet = queue.poll()
         if (packet == null) {
+            if (primeDepth > 0) primed = false
             underflowCount.incrementAndGet()
             return null
         }
@@ -65,6 +98,7 @@ class IsochronousJitterBuffer(
 
     fun clear() {
         queue.clear()
+        primed = primeDepth <= 0
     }
 
     fun getStats(): JitterStats {

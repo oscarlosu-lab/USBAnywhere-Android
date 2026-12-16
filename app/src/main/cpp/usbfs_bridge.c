@@ -75,6 +75,7 @@ static int32_t canonical_neg_errno(int err) {
         case EILSEQ:
             return -84;
         case ECONNRESET:
+        case ECANCELED:
             return -104;
         case ESHUTDOWN:
             return -108;
@@ -179,6 +180,10 @@ static jint JNICALL nativeClearHalt(JNIEnv *env, jclass clazz, jint fd, jint end
         return -19;
     }
     unsigned int ep = (unsigned int)(endpointAddress & 0xFF);
+    /* Never issue USBDEVFS_CLEAR_HALT on default control endpoint EP0. */
+    if ((ep & 0x0FU) == 0U) {
+        return 0;
+    }
     if (ioctl((int)fd, USBDEVFS_CLEAR_HALT, &ep) < 0) {
         return canonical_neg_errno(errno);
     }

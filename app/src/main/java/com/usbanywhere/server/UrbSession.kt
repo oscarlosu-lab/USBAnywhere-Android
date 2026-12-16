@@ -38,6 +38,8 @@ class UrbSession(
         private const val TAG = "UrbSession"
         private const val CONTROL_TIMEOUT_MS = 5000
         private const val REAP_POLL_MS = 250L
+        const val SLOW_OUT_DRAIN_TIMEOUT_MS = 30_000L
+        const val CLEAN_CLOSE_OUT_DRAIN_MS = 500L
 
         const val ACTION_PASSTHROUGH = 0
         const val ACTION_SET_CONFIGURATION = 1
@@ -56,6 +58,19 @@ class UrbSession(
                 else -> ACTION_PASSTHROUGH
             }
         }
+
+        /** Returns true when CLEAR_HALT targets default control endpoint EP0 (must be skipped). */
+        fun isEp0ClearHalt(endpointAddress: Int): Boolean = (endpointAddress and 0x0F) == 0
+
+        /** Maps a native transfer error, guaranteeing cancellations never turn into EPIPE stalls. */
+        fun mapTransferErrorStatus(errno: Int, wasCanceled: Boolean): Int =
+            if (wasCanceled || errno == -125 || errno == UsbIpConstants.ECONNRESET) {
+                UsbIpConstants.ECONNRESET
+            } else if (errno == 0) {
+                UsbIpConstants.USBIP_STATUS_OK
+            } else {
+                errno
+            }
 
         /** Returns true when a native submit error indicates device removal or revoked USB permission. */
         fun isFatalDeviceGoneError(rc: Int): Boolean =
@@ -542,6 +557,9 @@ class UrbSession(
                 return Triple(if (ok) UsbIpConstants.USBIP_STATUS_OK else UsbIpConstants.EPIPE, null, 0)
             }
             ACTION_CLEAR_HALT -> {
+                if (isEp0ClearHalt(wIndex)) {
+                    return Triple(UsbIpConstants.USBIP_STATUS_OK, null, 0)
+                }
                 if (NativeUsbfsBridge.isAvailable && fd >= 0) {
                     val rc = NativeUsbfsBridge.nativeClearHalt(fd, wIndex and 0xFF)
                     if (rc == 0) {
@@ -770,7 +788,19 @@ class UrbSession(
     // ---------------------------------------------------------------- shutdown
 
     fun close() {
+        close(cleanShutdown = true)
+    }
+
+    fun close(cleanShutdown: Boolean) {
         if (!running) return
+        if (cleanShutdown) {
+            val deadline = System.currentTimeMillis() + CLEAN_CLOSE_OUT_DRAIN_MS
+            while (System.currentTimeMillis() < deadline &&
+                pending.values.any { it.cmd.endpoint != 0 && it.cmd.direction == UsbIpConstants.USBIP_DIR_OUT }
+            ) {
+                try { Thread.sleep(25) } catch (_: InterruptedException) { break }
+            }
+        }
         running = false
         controlExecutor.shutdownNow()
         val handle = nativeHandle
