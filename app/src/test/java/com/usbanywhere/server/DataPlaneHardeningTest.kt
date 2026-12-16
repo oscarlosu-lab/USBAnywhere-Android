@@ -91,4 +91,19 @@ class DataPlaneHardeningTest {
         assertEquals(0, firstSample)
         assertEquals(10000, lastSample)
     }
+
+    @Test
+    fun `activeBusSessionRegistryClearAllClosesEveryActiveSession`() {
+        val registry = ActiveBusSessionRegistry()
+        var closedA = false
+        var closedB = false
+        registry.registerOrTakeover("1-1", "a") { closedA = true }
+        registry.registerOrTakeover("1-2", "b") { closedB = true }
+
+        val closedCount = registry.clearAll()
+        assertEquals(2, closedCount)
+        assertTrue(closedA)
+        assertTrue(closedB)
+        assertFalse(registry.registerOrTakeover("1-1", "c") {})
+    }
 }

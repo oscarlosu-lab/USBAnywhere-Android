@@ -31,6 +31,19 @@ class ActiveBusSessionRegistry {
     fun release(busId: String, sessionId: String) {
         active.entries.removeIf { it.key == busId && it.value.sessionId == sessionId }
     }
+
+    fun clearAll(): Int {
+        val snapshot = active.values.toList()
+        active.clear()
+        var closed = 0
+        for (entry in snapshot) {
+            try {
+                entry.closeForTakeover()
+            } catch (_: Exception) {}
+            closed++
+        }
+        return closed
+    }
 }
 
 class UsbIpServerWorker(

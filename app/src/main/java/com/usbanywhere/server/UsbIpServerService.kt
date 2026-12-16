@@ -529,19 +529,41 @@ class UsbIpServerService : Service() {
         )
     }
 
+    private fun removeForegroundNotification() {
+        try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+                stopForeground(STOP_FOREGROUND_REMOVE)
+            } else {
+                @Suppress("DEPRECATION")
+                stopForeground(true)
+            }
+            val nm = getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager
+            nm?.cancel(NOTIFICATION_ID)
+        } catch (_: Exception) {}
+    }
+
     private fun stopServer() {
         unregisterNsdService()
         stopUdpResponder()
+        tcpControlJob?.cancel()
+        tcpControlJob = null
+        try {
+            tcpControlSocket?.close()
+        } catch (_: Exception) {}
+        tcpControlSocket = null
         acceptJob?.cancel()
         statsJob?.cancel()
         for (w in activeWorkers) {
             w.close()
         }
         activeWorkers.clear()
+        sessionRegistry.clearAll()
         try {
             serverSocket?.close()
         } catch (_: Exception) {}
         serverSocket = null
+        releaseLocks()
+        removeForegroundNotification()
 
         _serverStats.value = ServerRuntimeStats(
             isRunning = false,
