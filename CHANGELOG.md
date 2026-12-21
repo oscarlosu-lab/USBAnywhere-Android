@@ -1,5 +1,12 @@
 # CHANGELOG - USBAnywhere Android
 
+## [3.6.1] - 2026-12-21
+### Fixed & Hardened
+- Enforced complete `CMD_SUBMIT` frame reassembly (`readCmdSubmitFrame` with `readFully`) to tolerate arbitrarily fragmented TCP reads without desynchronizing the stream.
+- Added strict upper bounds on `OP_REP_DEVLIST` device/interface counts, transfer buffer lengths (1 MB), transfer directions, and ISO packet counts.
+- Added High-Speed `bInterval` microframe conversion (`2^(bInterval - 1) * 125 us`) and descriptor sanitization clamping `0 -> 1` and HS `>16 -> 16`.
+- Updated `androidx.core:core-ktx` to `1.20.0`.
+
 ## [3.6.0] - 2026-12-16
 
 ### Added & Updated

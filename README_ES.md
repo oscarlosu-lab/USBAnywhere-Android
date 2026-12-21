@@ -2,7 +2,7 @@
 
 🌐 **Idioma / Language:** [English](README.md) | **Español**
 
-**v3.6.0** | **Parte del [Ecosistema USBAnywhere](https://github.com/oscarlosu-lab/USBAnywhere)**  
+**v3.6.1** | **Parte del [Ecosistema USBAnywhere](https://github.com/oscarlosu-lab/USBAnywhere)**  
 [🌍 Web Oficial](https://oscarlosu-lab.github.io/USBAnywhere/) | [📦 Releases y APK](https://github.com/oscarlosu-lab/USBAnywhere-Android/releases/latest) | [🔗 USBAnywhere Cliente Windows](https://github.com/oscarlosu-lab/USBAnywhere) | [🖥️ USBAnywhere Servidor Windows](https://github.com/oscarlosu-lab/USBAnywhere-Server) | [💬 Comunidad Reddit](https://www.reddit.com/r/UsbAnywhere/) | [☀️ Guía Sunshine & Moonlight](docs/SUNSHINE_MOONLIGHT_INTEGRATION_ES.md) | [📖 Roadmap Estratégico](ROADMAP.md) | [🔄 Workflow de Ingeniería](WORKFLOW.md)
 
 [![Android CI](https://github.com/oscarlosu-lab/USBAnywhere-Android/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/oscarlosu-lab/USBAnywhere-Android/actions/workflows/ci.yml)
@@ -174,10 +174,10 @@ La interfaz de usuario está desarrollada íntegramente en **Jetpack Compose Mat
 
 ---
 
-## 🆕 Novedades en v3.6.0
+## 🆕 Novedades en v3.6.1
 
 - 🩺 **`hardware_fingerprint.json` anónimo en Diagnósticos (`AndroidDiagnosticsExporter`)**: Los paquetes `.zip` de diagnóstico ahora incluyen `hardware_fingerprint.json` con `app_version`, `android_sdk`, `device_model` y un resumen sanitizado de `usb_devices` (sin rutas de archivo, IPs, hostnames ni números de serie).
-- ⚙️ **Android SDK 37 y Gradle 9.9.4**: Actualizado `compileSdk` a `37` (manteniendo `targetSdk = 36`), `versionCode = 16`, `versionName = "3.6.0"` y Gradle Wrapper a `9.9.4` con verificación SHA-256.
+- ⚙️ **Android SDK 37 y Gradle 9.9.4**: Actualizado `compileSdk` a `37` (manteniendo `targetSdk = 36`), `versionCode = 16`, `versionName = "3.6.1"` y Gradle Wrapper a `9.9.4` con verificación SHA-256.
 
 ## 🆕 Novedades en v3.5.5
 

@@ -2,7 +2,7 @@
 
 🌐 **Language / Idioma:** **English** | [Español](README_ES.md)
 
-**v3.6.0** | **Part of the [USBAnywhere Ecosystem](https://github.com/oscarlosu-lab/USBAnywhere)**  
+**v3.6.1** | **Part of the [USBAnywhere Ecosystem](https://github.com/oscarlosu-lab/USBAnywhere)**  
 [🌍 Official Website](https://oscarlosu-lab.github.io/USBAnywhere/) | [📦 Releases & APK](https://github.com/oscarlosu-lab/USBAnywhere-Android/releases/latest) | [🔗 USBAnywhere Windows Client](https://github.com/oscarlosu-lab/USBAnywhere) | [🖥️ USBAnywhere Windows Server](https://github.com/oscarlosu-lab/USBAnywhere-Server) | [💬 Reddit Community](https://www.reddit.com/r/UsbAnywhere/) | [☀️ Sunshine & Moonlight Setup](docs/SUNSHINE_MOONLIGHT_INTEGRATION_EN.md) | [📖 Strategic Roadmap](ROADMAP.md) | [🔄 Engineering Workflow](WORKFLOW.md)
 
 [![Android CI](https://github.com/oscarlosu-lab/USBAnywhere-Android/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/oscarlosu-lab/USBAnywhere-Android/actions/workflows/ci.yml)
@@ -213,10 +213,10 @@ app/src/main/
 
 ---
 
-## 🆕 What's New in v3.6.0
+## 🆕 What's New in v3.6.1
 
 - 🩺 **Anonymous `hardware_fingerprint.json` in Diagnostics (`AndroidDiagnosticsExporter`)**: Diagnostic `.zip` bundles now include a sanitized `hardware_fingerprint.json` with `app_version`, `android_sdk`, `device_model`, and redacted `usb_devices` summaries (stripping file paths, IPs, hostnames, and raw serials).
-- ⚙️ **Android SDK 37 & Gradle 9.9.4**: Updated `compileSdk` to `37` (keeping `targetSdk = 36`), `versionCode = 16`, `versionName = "3.6.0"`, and Gradle Wrapper to `9.9.4` with SHA-256 verification.
+- ⚙️ **Android SDK 37 & Gradle 9.9.4**: Updated `compileSdk` to `37` (keeping `targetSdk = 36`), `versionCode = 16`, `versionName = "3.6.1"`, and Gradle Wrapper to `9.9.4` with SHA-256 verification.
 
 ## 🆕 What's New in v3.5.5
 
