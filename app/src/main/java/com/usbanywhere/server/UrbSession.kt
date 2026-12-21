@@ -171,10 +171,25 @@ class UrbSession(
         ).map { it.toByte() }.toByteArray()
 
         /**
-         * Clamps zero bInterval on Interrupt (0x03) and Isochronous (0x01) endpoints in a
-         * Configuration descriptor bundle to 1 so Windows USBHUB3 validation succeeds.
+         * Converts endpoint bInterval into microseconds according to USB 2.0/3.x rules.
+         * High-Speed Interrupt/Isochronous endpoints use 2^(bInterval - 1) * 125 us (1..16).
          */
-        fun sanitizeConfigDescriptor(raw: ByteArray): ByteArray {
+        fun effectivePollIntervalUs(endpointType: Int, bInterval: Int, isHighSpeed: Boolean): Int {
+            if (endpointType != 1 && endpointType != 3) return 0
+            return if (isHighSpeed) {
+                val clamped = bInterval.coerceIn(1, 16)
+                (1 shl (clamped - 1)) * 125
+            } else {
+                bInterval.coerceAtLeast(1) * 1000
+            }
+        }
+
+        /**
+         * Clamps zero bInterval on Interrupt (0x03) and Isochronous (0x01) endpoints in a
+         * Configuration descriptor bundle to 1 (and >16 to 16 on High-Speed) so Windows
+         * USBHUB3 validation succeeds while preserving valid HS 1000 Hz / 8000 Hz intervals.
+         */
+        fun sanitizeConfigDescriptor(raw: ByteArray, isHighSpeed: Boolean = false): ByteArray {
             if (raw.size < 9 || (raw[1].toInt() and 0xFF) != 0x02) return raw
             var out: ByteArray? = null
             var pos = 0
@@ -185,9 +200,16 @@ class UrbSession(
                 if (bType == 0x05 && bLen >= 7) { // USB_DT_ENDPOINT
                     val xferType = raw[pos + 3].toInt() and 0x03
                     val bInterval = raw[pos + 6].toInt() and 0xFF
-                    if ((xferType == 1 || xferType == 3) && bInterval == 0) {
-                        val copy = out ?: raw.copyOf().also { out = it }
-                        copy[pos + 6] = 1
+                    if (xferType == 1 || xferType == 3) {
+                        val sanitized = when {
+                            bInterval == 0 -> 1
+                            isHighSpeed && bInterval > 16 -> 16
+                            else -> bInterval
+                        }
+                        if (sanitized != bInterval) {
+                            val copy = out ?: raw.copyOf().also { out = it }
+                            copy[pos + 6] = sanitized.toByte()
+                        }
                     }
                 }
                 pos += bLen
@@ -209,7 +231,8 @@ class UrbSession(
             wLength: Int,
             manufacturer: String? = null,
             product: String? = null,
-            serialNumber: String? = null
+            serialNumber: String? = null,
+            isHighSpeed: Boolean = false
         ): ByteArray? {
             if (bRequest != 0x06 || wLength <= 0 || raw == null || raw.size < 18) return null
             val descType = (wValue ushr 8) and 0xFF
@@ -233,7 +256,7 @@ class UrbSession(
                             if (cfgIdx == descIndex) {
                                 val totalLen = (raw[pos + 2].toInt() and 0xFF) or ((raw[pos + 3].toInt() and 0xFF) shl 8)
                                 val end = minOf(raw.size, pos + totalLen, pos + wLength)
-                                return sanitizeConfigDescriptor(raw.copyOfRange(pos, end))
+                                return sanitizeConfigDescriptor(raw.copyOfRange(pos, end), isHighSpeed = isHighSpeed)
                             }
                             cfgIdx++
                         }
@@ -575,6 +598,7 @@ class UrbSession(
         }
 
         val isIn = (bmRequestType and 0x80) != 0
+        val isHighSpeed = (hostManager.connectedDevices.value.find { it.busId == busId }?.speed ?: 0) >= UsbIpConstants.USB_SPEED_HIGH
         return if (isIn) {
             val buffer = ByteArray(wLength)
             val n = connection.controlTransfer(bmRequestType, bRequest, wValue, wIndex, buffer, wLength, CONTROL_TIMEOUT_MS)
@@ -582,7 +606,7 @@ class UrbSession(
                 val actual = minOf(n, cmd.transferBufferLength.coerceAtLeast(0))
                 val payload = buffer.copyOf(actual)
                 val sanitized = if (bRequest == 0x06 && ((wValue ushr 8) and 0xFF) == 0x02) {
-                    sanitizeConfigDescriptor(payload)
+                    sanitizeConfigDescriptor(payload, isHighSpeed = isHighSpeed)
                 } else {
                     payload
                 }
@@ -602,7 +626,8 @@ class UrbSession(
                         wLength,
                         manufacturer = mfg,
                         product = prod,
-                        serialNumber = ser
+                        serialNumber = ser,
+                        isHighSpeed = isHighSpeed
                     )
                 } catch (_: Exception) {
                     null

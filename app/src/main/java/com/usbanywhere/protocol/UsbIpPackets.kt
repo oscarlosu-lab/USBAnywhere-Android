@@ -4,6 +4,7 @@ import com.usbanywhere.data.UsbExportedDevice
 import com.usbanywhere.data.UsbInterfaceInfo
 import java.io.DataInputStream
 import java.io.DataOutputStream
+import java.io.IOException
 import java.nio.charset.StandardCharsets
 
 object UsbIpPackets {
@@ -70,6 +71,9 @@ object UsbIpPackets {
      */
     fun readRepDevlist(input: DataInputStream): List<UsbExportedDevice> {
         val numDevices = input.readInt()
+        if (numDevices !in 0..UsbIpConstants.MAX_DEVLIST_DEVICES) {
+            throw IOException("Invalid OP_REP_DEVLIST device count: $numDevices")
+        }
         val devices = mutableListOf<UsbExportedDevice>()
 
         for (i in 0 until numDevices) {
@@ -87,6 +91,9 @@ object UsbIpPackets {
             val configValue = input.readUnsignedByte()
             val numConfigs = input.readUnsignedByte()
             val numInterfaces = input.readUnsignedByte()
+            if (numInterfaces > UsbIpConstants.MAX_INTERFACES_PER_DEVICE) {
+                throw IOException("Invalid interface count $numInterfaces for $busId")
+            }
 
             val interfaces = mutableListOf<UsbInterfaceInfo>()
             for (j in 0 until numInterfaces) {

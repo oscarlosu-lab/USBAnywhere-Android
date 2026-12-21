@@ -11,6 +11,8 @@ import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
 import java.io.DataInputStream
 import java.io.DataOutputStream
+import java.io.IOException
+import java.io.InputStream
 
 class UsbIpProtocolTest {
 
@@ -152,5 +154,111 @@ class UsbIpProtocolTest {
         assertEquals(-1f, state.leftStickY, 0.01f)
         assertTrue(state.buttonA)
         assertEquals(false, state.buttonB)
+    }
+
+    private class OneByteStream(private val data: ByteArray) : InputStream() {
+        private var pos = 0
+        override fun read(): Int = if (pos < data.size) data[pos++].toInt() and 0xFF else -1
+        override fun read(b: ByteArray, off: Int, len: Int): Int {
+            if (pos >= data.size) return -1
+            if (len <= 0) return 0
+            b[off] = data[pos++]
+            return 1
+        }
+    }
+
+    @Test
+    fun testEmptyRepDevlistAndBounds() {
+        val bos = ByteArrayOutputStream()
+        val dos = DataOutputStream(bos)
+        UsbIpPackets.writeRepDevlist(dos, emptyList())
+        dos.flush()
+        val bytes = bos.toByteArray()
+        assertEquals(12, bytes.size)
+
+        val dis = DataInputStream(OneByteStream(bytes))
+        assertEquals(UsbIpConstants.USBIP_VERSION, dis.readShort().toInt())
+        assertEquals(UsbIpConstants.OP_REP_DEVLIST, dis.readShort())
+        assertEquals(UsbIpConstants.USBIP_STATUS_OK, dis.readInt())
+        assertTrue(UsbIpPackets.readRepDevlist(dis).isEmpty())
+
+        val badBos = ByteArrayOutputStream()
+        DataOutputStream(badBos).use { it.writeInt(UsbIpConstants.MAX_DEVLIST_DEVICES + 1) }
+        var rejected = false
+        try {
+            UsbIpPackets.readRepDevlist(DataInputStream(ByteArrayInputStream(badBos.toByteArray())))
+        } catch (_: IOException) {
+            rejected = true
+        }
+        assertTrue(rejected)
+    }
+
+    @Test
+    fun testFragmentedCmdSubmitFrameAndBounds() {
+        val payload = byteArrayOf(0x11, 0x22, 0x33, 0x44)
+        val iso = ByteArray(16) { 0x05 }
+        val bos = ByteArrayOutputStream()
+        val dos = DataOutputStream(bos)
+        dos.writeInt(UsbIpConstants.USBIP_CMD_SUBMIT)
+        dos.writeInt(42) // seqNum
+        dos.writeInt(7)  // devId
+        dos.writeInt(UsbIpConstants.USBIP_DIR_OUT)
+        dos.writeInt(2)  // ep
+        dos.writeInt(0)  // flags
+        dos.writeInt(payload.size)
+        dos.writeInt(0)  // startFrame
+        dos.writeInt(1)  // numPackets
+        dos.writeInt(4)  // interval
+        dos.write(ByteArray(8))
+        dos.write(payload)
+        dos.write(iso)
+        dos.flush()
+
+        val frame = UsbIpUrb.readCmdSubmitFrame(DataInputStream(OneByteStream(bos.toByteArray())))
+        assertEquals(42, frame.cmd.seqNum)
+        assertEquals(4, frame.outPayload?.size)
+        assertEquals(0x44.toByte(), frame.outPayload?.get(3))
+        assertEquals(16, frame.isoDescriptors?.size)
+
+        val oversized = ByteArrayOutputStream()
+        DataOutputStream(oversized).apply {
+            writeInt(UsbIpConstants.USBIP_CMD_SUBMIT)
+            writeInt(1); writeInt(1); writeInt(0); writeInt(1); writeInt(0)
+            writeInt(UsbIpConstants.MAX_TRANSFER_BUFFER_LENGTH + 1)
+            writeInt(0); writeInt(0); writeInt(0)
+            write(ByteArray(8))
+            flush()
+        }
+        var rejected = false
+        try {
+            UsbIpUrb.readCmdSubmitFrame(DataInputStream(ByteArrayInputStream(oversized.toByteArray())))
+        } catch (_: IOException) {
+            rejected = true
+        }
+        assertTrue(rejected)
+    }
+
+    @Test
+    fun testHighSpeedBIntervalSanitizerAndMath() {
+        assertEquals(125, com.usbanywhere.server.UrbSession.effectivePollIntervalUs(3, 1, true))
+        assertEquals(1000, com.usbanywhere.server.UrbSession.effectivePollIntervalUs(3, 4, true))
+        assertEquals(4_096_000, com.usbanywhere.server.UrbSession.effectivePollIntervalUs(3, 16, true))
+        assertEquals(8000, com.usbanywhere.server.UrbSession.effectivePollIntervalUs(3, 8, false))
+        assertEquals(0, com.usbanywhere.server.UrbSession.effectivePollIntervalUs(2, 4, true))
+
+        val cfg = byteArrayOf(
+            9, 2, 16, 0, 1, 1, 0, 0x80.toByte(), 50,
+            7, 5, 0x81.toByte(), 3, 64, 0, 200.toByte()
+        )
+        val sanitizedHs = com.usbanywhere.server.UrbSession.sanitizeConfigDescriptor(cfg, isHighSpeed = true)
+        assertEquals(16, sanitizedHs[15].toInt() and 0xFF)
+
+        val cfgZero = cfg.copyOf().also { it[15] = 0 }
+        val sanitizedZero = com.usbanywhere.server.UrbSession.sanitizeConfigDescriptor(cfgZero, isHighSpeed = true)
+        assertEquals(1, sanitizedZero[15].toInt() and 0xFF)
+
+        val cfgFast = cfg.copyOf().also { it[15] = 4 }
+        val sanitizedFast = com.usbanywhere.server.UrbSession.sanitizeConfigDescriptor(cfgFast, isHighSpeed = true)
+        assertEquals(4, sanitizedFast[15].toInt() and 0xFF)
     }
 }

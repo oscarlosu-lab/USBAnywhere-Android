@@ -173,55 +173,13 @@ class UsbIpServerWorker(
 
                 when (cmdCode) {
                     UsbIpConstants.USBIP_CMD_SUBMIT -> {
-                        val seqNum = input.readInt()
-                        val devId = input.readInt()
-                        val direction = input.readInt()
-                        val endpoint = input.readInt()
-                        val transferFlags = input.readInt()
-                        val bufferLength = input.readInt()
-                        if (bufferLength !in 0..(1024 * 1024)) {
-                            Log.w(TAG, "URB submit rejected: bufferLength $bufferLength exceeds 1MB limit")
+                        val frame = try {
+                            com.usbanywhere.protocol.UsbIpUrb.readCmdSubmitFrame(input, cmdCode)
+                        } catch (e: Exception) {
+                            Log.w(TAG, "URB submit rejected: ${e.message}")
                             break
                         }
-                        val startFrame = input.readInt()
-                        val numPackets = input.readInt()
-                        if (!isValidIsoPacketCount(numPackets)) {
-                            Log.w(TAG, "URB submit rejected: invalid iso packet count $numPackets")
-                            break
-                        }
-                        val interval = input.readInt()
-                        val setup = ByteArray(8)
-                        input.readFully(setup)
-
-                        val cmd = com.usbanywhere.protocol.UsbIpCmdSubmit(
-                            command = cmdCode,
-                            seqNum = seqNum,
-                            devId = devId,
-                            direction = direction,
-                            endpoint = endpoint,
-                            transferFlags = transferFlags,
-                            transferBufferLength = bufferLength,
-                            startFrame = startFrame,
-                            numberOfPackets = numPackets,
-                            interval = interval,
-                            setup = setup
-                        )
-
-                        var outPayload: ByteArray? = null
-                        if (direction == UsbIpConstants.USBIP_DIR_OUT && bufferLength > 0) {
-                            outPayload = ByteArray(bufferLength)
-                            input.readFully(outPayload)
-                        }
-
-                        // ISO URBs carry an iso_packet_descriptor array after the payload;
-                        // it must be consumed or the stream desynchronizes.
-                        var isoDescriptors: ByteArray? = null
-                        if (numPackets in 1..MAX_ISO_PACKETS) {
-                            isoDescriptors = ByteArray(numPackets * 16)
-                            input.readFully(isoDescriptors)
-                        }
-
-                        session.submit(cmd, outPayload, isoDescriptors)
+                        session.submit(frame.cmd, frame.outPayload, frame.isoDescriptors)
                     }
                     UsbIpConstants.USBIP_CMD_UNLINK -> {
                         val seqNum = input.readInt()

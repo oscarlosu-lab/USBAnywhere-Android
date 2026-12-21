@@ -49,4 +49,8 @@ object UsbIpConstants {
     // Sizes
     const val SYSFS_PATH_MAX = 256
     const val SYSFS_BUSID_SIZE = 32
+    const val MAX_TRANSFER_BUFFER_LENGTH: Int = 1024 * 1024
+    const val MAX_ISO_PACKETS: Int = 1024
+    const val MAX_DEVLIST_DEVICES: Int = 128
+    const val MAX_INTERFACES_PER_DEVICE: Int = 32
 }
