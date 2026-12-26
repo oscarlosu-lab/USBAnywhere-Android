@@ -1,5 +1,11 @@
 # CHANGELOG - USBAnywhere Android
 
+## [3.6.2] - 2026-12-26
+
+### Added & Hardened
+- **URB Backpressure & Decoupled Reply Writer (`UrbSession`)**: Added `EAGAIN = -11`, `EndpointBackpressureTracker` (global `128`, per-endpoint `32`, `8 MiB`), bounded `ReplyWriteQueue` (`256` queue, `5 s` timeout) so slow sockets cannot stall the reaper thread, and `30 s` timeout expiry for stalled async OUT `UsbRequest` transfers.
+- **Socket Hardening, NSD Audio Metadata & Compact Server Controls (`UsbIpServerService`, `ServerTab`)**: Enabled `tcpNoDelay` and `keepAlive` on accepted USB/IP sockets, added `ACTION_DISCONNECT_CLIENTS`, NSD TXT attributes (`proto=usbip`, `platform=android`, optional `audio=1`), and a compact device summary + **Disconnect** button across all 15 languages (`97/97` unit tests, `0` lint errors).
+
 ## [3.6.1] - 2026-12-21
 ### Fixed & Hardened
 - Enforced complete `CMD_SUBMIT` frame reassembly (`readCmdSubmitFrame` with `readFully`) to tolerate arbitrarily fragmented TCP reads without desynchronizing the stream.

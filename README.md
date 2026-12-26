@@ -2,7 +2,7 @@
 
 🌐 **Language / Idioma:** **English** | [Español](README_ES.md)
 
-**v3.6.1** | **Part of the [USBAnywhere Ecosystem](https://github.com/oscarlosu-lab/USBAnywhere)**  
+**v3.6.2** | **Part of the [USBAnywhere Ecosystem](https://github.com/oscarlosu-lab/USBAnywhere)**  
 [🌍 Official Website](https://oscarlosu-lab.github.io/USBAnywhere/) | [📦 Releases & APK](https://github.com/oscarlosu-lab/USBAnywhere-Android/releases/latest) | [🔗 USBAnywhere Windows Client](https://github.com/oscarlosu-lab/USBAnywhere) | [🖥️ USBAnywhere Windows Server](https://github.com/oscarlosu-lab/USBAnywhere-Server) | [💬 Reddit Community](https://www.reddit.com/r/UsbAnywhere/) | [☀️ Sunshine & Moonlight Setup](docs/SUNSHINE_MOONLIGHT_INTEGRATION_EN.md) | [📖 Strategic Roadmap](ROADMAP.md) | [🔄 Engineering Workflow](WORKFLOW.md)
 
 [![Android CI](https://github.com/oscarlosu-lab/USBAnywhere-Android/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/oscarlosu-lab/USBAnywhere-Android/actions/workflows/ci.yml)
@@ -207,11 +207,16 @@ app/src/main/
 
 ### Automated Testing & Quality Gate
 ```powershell
-# Execute the full unit test suite (71 tests)
+# Execute the full unit test suite (97 tests)
 .\gradlew.bat test
 ```
 
 ---
+
+## 🆕 What's New in v3.6.2
+
+- 🛡️ **URB Backpressure & Decoupled Socket Writer**: Bounded global/per-endpoint/byte quotas (`128`/`32`/`8 MiB`), async `ReplyWriteQueue` (`256`, `5 s` timeout), and `30 s` timeout expiry for stalled async OUT transfers (`97/97` unit tests).
+- 📶 **Compact Server Controls & mDNS Audio Metadata**: Enabled `tcpNoDelay`/`keepAlive` on accepted sockets, added NSD TXT metadata (`proto=usbip`, `platform=android`, optional `audio=1`), and added a compact device summary + **Disconnect** button localized across all 15 languages.
 
 ## 🆕 What's New in v3.6.1
 

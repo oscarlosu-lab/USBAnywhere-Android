@@ -6,9 +6,9 @@
 
 | Versión | Soportada | Estado |
 | --- | --- | --- |
-| 3.5.5 | Sí | Última versión estable |
-| 3.4.x | Sí | Estable activa |
-| < 3.4 | No | Sin soporte |
+| 3.6.2 | Sí | Última versión estable |
+| 3.5.x | Sí | Estable activa |
+| < 3.5 | No | Sin soporte |
 
 ## Modelo de Seguridad
 - **Componentes No Intrusivos**: `BootCompletedReceiver` y `UsbAttachedReceiver` están desactivados por defecto y solo se activan si el usuario lo elige.

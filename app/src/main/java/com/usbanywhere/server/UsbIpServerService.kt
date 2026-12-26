@@ -496,9 +496,9 @@ class UsbIpServerService : Service() {
                                 "STATUS" -> {
                                     val versionName = try {
                                         @Suppress("DEPRECATION")
-                                        packageManager.getPackageInfo(packageName, 0).versionName ?: "3.5.0"
+                                        packageManager.getPackageInfo(packageName, 0).versionName ?: "3.6.2"
                                     } catch (_: Exception) {
-                                        "3.5.0"
+                                        "3.6.2"
                                     }
                                     org.json.JSONObject()
                                         .put("status", "OK")

@@ -6,9 +6,9 @@
 
 | Version | Supported | Status |
 | --- | --- | --- |
-| 3.5.5 | Yes | Latest Stable Release |
-| 3.4.x | Yes | Active Stable |
-| < 3.4 | No | Unsupported |
+| 3.6.2 | Yes | Latest Stable Release |
+| 3.5.x | Yes | Active Stable |
+| < 3.5 | No | Unsupported |
 
 ## Security Model
 - **Non-Intrusive Components**: `BootCompletedReceiver` and `UsbAttachedReceiver` are disabled by default and opt-in only.

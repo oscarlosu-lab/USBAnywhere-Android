@@ -2,7 +2,7 @@
 
 🌐 **Idioma / Language:** [English](README.md) | **Español**
 
-**v3.6.1** | **Parte del [Ecosistema USBAnywhere](https://github.com/oscarlosu-lab/USBAnywhere)**  
+**v3.6.2** | **Parte del [Ecosistema USBAnywhere](https://github.com/oscarlosu-lab/USBAnywhere)**  
 [🌍 Web Oficial](https://oscarlosu-lab.github.io/USBAnywhere/) | [📦 Releases y APK](https://github.com/oscarlosu-lab/USBAnywhere-Android/releases/latest) | [🔗 USBAnywhere Cliente Windows](https://github.com/oscarlosu-lab/USBAnywhere) | [🖥️ USBAnywhere Servidor Windows](https://github.com/oscarlosu-lab/USBAnywhere-Server) | [💬 Comunidad Reddit](https://www.reddit.com/r/UsbAnywhere/) | [☀️ Guía Sunshine & Moonlight](docs/SUNSHINE_MOONLIGHT_INTEGRATION_ES.md) | [📖 Roadmap Estratégico](ROADMAP.md) | [🔄 Workflow de Ingeniería](WORKFLOW.md)
 
 [![Android CI](https://github.com/oscarlosu-lab/USBAnywhere-Android/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/oscarlosu-lab/USBAnywhere-Android/actions/workflows/ci.yml)
@@ -173,6 +173,11 @@ La interfaz de usuario está desarrollada íntegramente en **Jetpack Compose Mat
 ```
 
 ---
+
+## 🆕 Novedades en v3.6.2
+
+- 🛡️ **Backpressure URB y Escritor TCP Desacoplado**: Cuotas acotadas global/por endpoint/bytes (`128`/`32`/`8 MiB`), `ReplyWriteQueue` asíncrona (`256`, timeout `5 s`) y expiración de `30 s` para transferencias OUT asíncronas colgadas (`97/97` tests unitarios).
+- 📶 **Controles Compactos y Metadatos mDNS de Audio**: `tcpNoDelay`/`keepAlive` en sockets aceptados, atributos TXT NSD (`proto=usbip`, `platform=android`, `audio=1` opcional) y resumen compacto + botón **Desconectar** en los 15 idiomas.
 
 ## 🆕 Novedades en v3.6.1
 
