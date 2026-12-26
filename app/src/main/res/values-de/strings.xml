@@ -44,6 +44,8 @@
     <string name="server_no_devices_title">Keine USB-OTG-Geräte erkannt</string>
     <string name="server_no_devices_body">Schließe einen Controller, eine Maus oder ein USB-Gerät über einen OTG-Adapter oder USB-C-Hub an.</string>
     <string name="server_hubs_only">Nur %1$d USB-Hub(s) erkannt; nachgeschaltete Peripheriegeräte wurden nicht aufgelistet.</string>
+    <string name="server_devices_summary">%1$d erkannt • %2$d freigegeben</string>
+    <string name="server_disconnect_all">Trennen</string>
 
     <!-- Client tab -->
     <string name="client_status_scanning">Scanne lokales Subnetz (mDNS Zeroconf + UDP 3241)...</string>

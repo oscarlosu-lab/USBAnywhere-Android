@@ -106,4 +106,90 @@ class DataPlaneHardeningTest {
         assertTrue(closedB)
         assertFalse(registry.registerOrTakeover("1-1", "c") {})
     }
+
+    @Test
+    fun `endpointBackpressureTrackerIsolatesOutBurstFromInEndpoint`() {
+        val tracker = EndpointBackpressureTracker(maxGlobal = 128, maxPerEndpoint = 32, maxBytes = 8 * 1024 * 1024)
+        for (seq in 1..32) {
+            assertTrue(tracker.tryAcquire(seq, endpoint = 2, direction = UsbIpConstants.USBIP_DIR_OUT, byteCost = 64))
+        }
+        assertFalse(tracker.tryAcquire(33, endpoint = 2, direction = UsbIpConstants.USBIP_DIR_OUT, byteCost = 64))
+        assertTrue(tracker.tryAcquire(100, endpoint = 1, direction = UsbIpConstants.USBIP_DIR_IN, byteCost = 64))
+        assertEquals(32, tracker.endpointCount(endpoint = 2, direction = UsbIpConstants.USBIP_DIR_OUT))
+        assertEquals(1, tracker.endpointCount(endpoint = 1, direction = UsbIpConstants.USBIP_DIR_IN))
+        assertEquals(33, tracker.globalCount())
+
+        tracker.release(1)
+        assertEquals(31, tracker.endpointCount(endpoint = 2, direction = UsbIpConstants.USBIP_DIR_OUT))
+        assertTrue(tracker.tryAcquire(34, endpoint = 2, direction = UsbIpConstants.USBIP_DIR_OUT, byteCost = 64))
+
+        tracker.clear()
+        assertEquals(0, tracker.globalCount())
+        assertEquals(0, tracker.totalBytes())
+    }
+
+    @Test
+    fun `replyWriteQueuePreservesOrderAndTriggersFailureOnStall`() {
+        val received = java.util.Collections.synchronizedList(mutableListOf<Int>())
+        val okQueue = ReplyWriteQueue<Int>(
+            capacity = 8,
+            enqueueTimeoutMs = 1000L,
+            threadName = "TestReplyQueueOk",
+            writer = { received.add(it) },
+            onFailure = {}
+        )
+        for (i in 0 until 20) {
+            assertTrue(okQueue.enqueue(i))
+        }
+        okQueue.close(2000L)
+        assertEquals((0 until 20).toList(), received)
+
+        val gate = java.util.concurrent.CountDownLatch(1)
+        val failed = java.util.concurrent.CountDownLatch(1)
+        val stalled = ReplyWriteQueue<Int>(
+            capacity = 1,
+            enqueueTimeoutMs = 80L,
+            threadName = "TestReplyQueueStall",
+            writer = { gate.await(2, java.util.concurrent.TimeUnit.SECONDS) },
+            onFailure = { failed.countDown() }
+        )
+        assertTrue(stalled.enqueue(1))
+        assertTrue(stalled.enqueue(2))
+        assertFalse(stalled.enqueue(3))
+        assertTrue(failed.await(2, java.util.concurrent.TimeUnit.SECONDS))
+        gate.countDown()
+        stalled.close(2000L)
+    }
+
+    @Test
+    fun `isTimedOutOutTransferAppliesOnlyToSlowOutTransfers`() {
+        assertFalse(UrbSession.isTimedOutOutTransfer(UsbIpConstants.USBIP_DIR_OUT, UrbSession.SLOW_OUT_DRAIN_TIMEOUT_MS - 1))
+        assertTrue(UrbSession.isTimedOutOutTransfer(UsbIpConstants.USBIP_DIR_OUT, UrbSession.SLOW_OUT_DRAIN_TIMEOUT_MS))
+        assertFalse(UrbSession.isTimedOutOutTransfer(UsbIpConstants.USBIP_DIR_IN, UrbSession.SLOW_OUT_DRAIN_TIMEOUT_MS * 2))
+    }
+
+    @Test
+    fun `hasAudioClassDeviceDetectsDeviceOrInterfaceAudioClass`() {
+        val hidOnly = com.usbanywhere.data.UsbExportedDevice(
+            busId = "1-1",
+            path = "/dev/bus/usb/001/001",
+            busNum = 1,
+            devNum = 1,
+            speed = 2,
+            vendorId = 0x046D,
+            productId = 0xC52B,
+            deviceClass = 0x00,
+            deviceSubclass = 0x00,
+            deviceProtocol = 0x00,
+            interfaces = listOf(com.usbanywhere.data.UsbInterfaceInfo(0, 0x03, 0, 0))
+        )
+        val audioByDevice = hidOnly.copy(busId = "1-2", deviceClass = 0x01)
+        val audioByInterface = hidOnly.copy(
+            busId = "1-3",
+            interfaces = listOf(com.usbanywhere.data.UsbInterfaceInfo(0, 0x01, 1, 0))
+        )
+        assertFalse(UsbIpServerService.hasAudioClassDevice(listOf(hidOnly)))
+        assertTrue(UsbIpServerService.hasAudioClassDevice(listOf(hidOnly, audioByDevice)))
+        assertTrue(UsbIpServerService.hasAudioClassDevice(listOf(audioByInterface)))
+    }
 }

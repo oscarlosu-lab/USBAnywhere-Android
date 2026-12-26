@@ -44,6 +44,8 @@
     <string name="server_no_devices_title">USB OTG устройства не обнаружены</string>
     <string name="server_no_devices_body">Подключите контроллер, мышь или USB-устройство через OTG-адаптер или USB-C хаб.</string>
     <string name="server_hubs_only">Обнаружено только %1$d USB-хабов; периферийные устройства не определены.</string>
+    <string name="server_devices_summary">Обнаружено: %1$d • Общих: %2$d</string>
+    <string name="server_disconnect_all">Отключить</string>
 
     <!-- Client tab -->
     <string name="client_status_scanning">Сканирование локальной подсети (mDNS Zeroconf + UDP 3241)...</string>

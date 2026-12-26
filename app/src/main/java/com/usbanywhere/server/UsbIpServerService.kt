@@ -54,6 +54,10 @@ class UsbIpServerService : Service() {
 
         const val ACTION_START = "com.usbanywhere.server.START"
         const val ACTION_STOP  = "com.usbanywhere.server.STOP"
+        const val ACTION_DISCONNECT_CLIENTS = "com.usbanywhere.server.DISCONNECT_CLIENTS"
+
+        fun hasAudioClassDevice(devices: List<com.usbanywhere.data.UsbExportedDevice>): Boolean =
+            devices.any { it.deviceClass == 0x01 || it.interfaces.any { i -> i.interfaceClass == 0x01 } }
 
         private val _serverStats = MutableStateFlow(ServerRuntimeStats())
         val serverStats: StateFlow<ServerRuntimeStats> = _serverStats.asStateFlow()
@@ -79,6 +83,15 @@ class UsbIpServerService : Service() {
                 action = ACTION_STOP
             }
             context.startService(intent)
+        }
+
+        fun disconnectAllClients(context: Context) {
+            val intent = Intent(context, UsbIpServerService::class.java).apply {
+                action = ACTION_DISCONNECT_CLIENTS
+            }
+            try {
+                context.startService(intent)
+            } catch (_: Exception) {}
         }
     }
 
@@ -121,6 +134,10 @@ class UsbIpServerService : Service() {
                 stopServer()
                 stopSelf()
                 return START_NOT_STICKY
+            }
+            ACTION_DISCONNECT_CLIENTS -> {
+                disconnectClients()
+                return START_STICKY
             }
             ACTION_START, null -> {
                 startForegroundNotification()
@@ -253,6 +270,10 @@ class UsbIpServerService : Service() {
 
                 while (isActive && !socket.isClosed) {
                     val clientSocket: Socket = socket.accept()
+                    try {
+                        clientSocket.tcpNoDelay = true
+                        clientSocket.keepAlive = true
+                    } catch (_: Exception) {}
                     Log.i(TAG, "Accepted connection from ${clientSocket.inetAddress}")
 
                     val worker = UsbIpServerWorker(
@@ -292,6 +313,11 @@ class UsbIpServerService : Service() {
                 serviceName = rawName
                 serviceType = NSD_SERVICE_TYPE
                 setPort(port)
+                setAttribute("proto", "usbip")
+                setAttribute("platform", "android")
+                if (hasAudioClassDevice(hostManager?.connectedDevices?.value ?: emptyList())) {
+                    setAttribute("audio", "1")
+                }
             }
 
             registrationListener = object : NsdManager.RegistrationListener {
@@ -521,6 +547,15 @@ class UsbIpServerService : Service() {
                 )
             }
         }
+    }
+
+    private fun disconnectClients() {
+        for (w in activeWorkers) {
+            try { w.close() } catch (_: Exception) {}
+        }
+        activeWorkers.clear()
+        sessionRegistry.clearAll()
+        updateClientCount()
     }
 
     private fun updateClientCount() {

@@ -44,6 +44,8 @@
     <string name="server_no_devices_title">USB OTGデバイスが検出されません</string>
     <string name="server_no_devices_body">OTGアダプターまたはUSB-Cハブを使って、コントローラー、マウス、またはUSBデバイスを接続してください。</string>
     <string name="server_hubs_only">USBハブのみ %1$d 個検出されました。下流の周辺機器は列挙されませんでした。</string>
+    <string name="server_devices_summary">%1$d 件検出 • %2$d 件共有中</string>
+    <string name="server_disconnect_all">切断</string>
 
     <!-- Client tab -->
     <string name="client_status_scanning">ローカルサブネットをスキャン中 (mDNS Zeroconf + UDP 3241)...</string>

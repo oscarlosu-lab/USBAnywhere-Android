@@ -39,6 +39,10 @@ class ServerViewModel(application: Application) : AndroidViewModel(application) 
         }
     }
 
+    fun disconnectAllClients() {
+        UsbIpServerService.disconnectAllClients(getApplication())
+    }
+
     fun refreshDevices() {
         viewModelScope.launch {
             _isRefreshing.value = true

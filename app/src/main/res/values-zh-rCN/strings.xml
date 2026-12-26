@@ -44,6 +44,8 @@
     <string name="server_no_devices_title">未检测到 OTG 设备</string>
     <string name="server_no_devices_body">请将控制器、鼠标或 USB 设备插入 OTG 适配器或 USB-C 集合器。</string>
     <string name="server_hubs_only">仅检测到 %1$d 个 USB 集合器；下游外设未枚举。</string>
+    <string name="server_devices_summary">检测到 %1$d 个 • 已共享 %2$d 个</string>
+    <string name="server_disconnect_all">断开连接</string>
 
     <!-- Client tab -->
     <string name="client_status_scanning">扫描本地子网 (mDNS 零配置 + UDP 3241)...</string>

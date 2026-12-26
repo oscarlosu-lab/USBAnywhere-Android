@@ -44,6 +44,8 @@
     <string name="server_no_devices_title">कोई USB OTG डिवाइस नहीं मिला</string>
     <string name="server_no_devices_body">OTG एडाप्टर या USB-C हब से कंट्रोलर, माउस या USB डिवाइस लगाएं।</string>
     <string name="server_hubs_only">केवल %1$d USB हब मिले; डाउनस्ट्रीम डिवाइस एन्यूमरेट नहीं हुए।</string>
+    <string name="server_devices_summary">%1$d मिले • %2$d साझा</string>
+    <string name="server_disconnect_all">डिस्कनेक्ट</string>
 
     <!-- Client tab -->
     <string name="client_status_scanning">लोकल सबनेट स्कैन हो रहा है (mDNS Zeroconf + UDP 3241)...</string>

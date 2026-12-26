@@ -126,7 +126,10 @@ fun ServerTab(viewModel: ServerViewModel) {
         item {
             ServerStatusHeroCard(
                 stats = stats,
-                onToggle = { viewModel.toggleServer() }
+                devicesCount = devices.size,
+                sharedCount = devices.count { it.isShared },
+                onToggle = { viewModel.toggleServer() },
+                onDisconnectAll = { viewModel.disconnectAllClients() }
             )
         }
 
@@ -219,7 +222,10 @@ fun ServerTab(viewModel: ServerViewModel) {
 @Composable
 fun ServerStatusHeroCard(
     stats: ServerRuntimeStats,
-    onToggle: () -> Unit
+    devicesCount: Int,
+    sharedCount: Int,
+    onToggle: () -> Unit,
+    onDisconnectAll: () -> Unit
 ) {
     Card(
         modifier = Modifier.fillMaxWidth(),
@@ -290,6 +296,39 @@ fun ServerStatusHeroCard(
                         maxLines = 1,
                         softWrap = false
                     )
+                }
+            }
+
+            Spacer(modifier = Modifier.height(10.dp))
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = stringResource(R.string.server_devices_summary, devicesCount, sharedCount),
+                    color = Color.LightGray,
+                    fontSize = 12.sp,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f).padding(end = 8.dp)
+                )
+                if (stats.isRunning && stats.activeClientsCount > 0) {
+                    OutlinedButton(
+                        onClick = onDisconnectAll,
+                        contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
+                        shape = RoundedCornerShape(8.dp),
+                        modifier = Modifier.tvFocusRing(RoundedCornerShape(8.dp))
+                    ) {
+                        Text(
+                            text = stringResource(R.string.server_disconnect_all),
+                            color = AccentWarning,
+                            fontSize = 11.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            maxLines = 1,
+                            softWrap = false
+                        )
+                    }
                 }
             }
 

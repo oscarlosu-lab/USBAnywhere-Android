@@ -44,6 +44,8 @@
     <string name="server_no_devices_title">Aucun périphérique USB OTG détecté</string>
     <string name="server_no_devices_body">Branchez une manette, une souris ou un périphérique USB avec un adaptateur OTG ou un hub USB-C.</string>
     <string name="server_hubs_only">Seulement %1$d hub(s) USB détecté(s) ; les périphériques en aval n\'ont pas été énumérés.</string>
+    <string name="server_devices_summary">%1$d détectés • %2$d partagés</string>
+    <string name="server_disconnect_all">Déconnecter</string>
 
     <!-- Client tab -->
     <string name="client_status_scanning">Analyse du sous-réseau local (mDNS Zeroconf + UDP 3241)...</string>

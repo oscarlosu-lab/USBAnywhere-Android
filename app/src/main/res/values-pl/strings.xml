@@ -44,6 +44,8 @@
     <string name="server_no_devices_title">Nie wykryto urządzeń USB OTG</string>
     <string name="server_no_devices_body">Podłącz kontroler, mysz lub urządzenie USB przez adapter OTG lub hub USB-C.</string>
     <string name="server_hubs_only">Wykryto tylko huby USB (%1$d); urządzenia podłączone za nimi nie zostały wyliczone.</string>
+    <string name="server_devices_summary">Wykryto: %1$d • Udostępniono: %2$d</string>
+    <string name="server_disconnect_all">Rozłącz</string>
 
     <!-- Client tab -->
     <string name="client_status_scanning">Skanowanie podsieci lokalnej (mDNS Zeroconf + UDP 3241)...</string>

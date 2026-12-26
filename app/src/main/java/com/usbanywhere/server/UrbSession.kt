@@ -14,7 +14,158 @@ import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
 import java.util.concurrent.Future
+import java.util.concurrent.LinkedBlockingQueue
+import java.util.concurrent.TimeUnit
 import java.util.concurrent.TimeoutException
+import java.util.concurrent.atomic.AtomicBoolean
+
+/**
+ * Enforces bounded global, per-endpoint, and total-byte quotas for in-flight URBs
+ * so a burst of OUT/feedback traffic cannot starve other endpoints (such as IN reports).
+ */
+class EndpointBackpressureTracker(
+    val maxGlobal: Int = UrbSession.MAX_PENDING_URBS,
+    val maxPerEndpoint: Int = UrbSession.MAX_PENDING_PER_ENDPOINT,
+    val maxBytes: Int = UrbSession.MAX_PENDING_BYTES
+) {
+    private data class Reservation(val pipeKey: Int, val byteCost: Int)
+
+    private val entries = HashMap<Int, Reservation>()
+    private val pipeCounts = HashMap<Int, Int>()
+    private var totalBytesInFlight: Long = 0L
+
+    companion object {
+        fun pipeKey(endpoint: Int, direction: Int): Int =
+            if (endpoint == 0) 0 else ((endpoint and 0x0F) shl 1) or (if (direction == UsbIpConstants.USBIP_DIR_IN) 1 else 0)
+    }
+
+    @Synchronized
+    fun tryAcquire(seqNum: Int, endpoint: Int, direction: Int, byteCost: Int): Boolean {
+        if (entries.containsKey(seqNum)) return false
+        val safeCost = byteCost.coerceAtLeast(0)
+        val key = pipeKey(endpoint, direction)
+        val currentPipeCount = pipeCounts[key] ?: 0
+        if (entries.size >= maxGlobal) return false
+        if (currentPipeCount >= maxPerEndpoint) return false
+        if (totalBytesInFlight + safeCost.toLong() > maxBytes.toLong()) return false
+        entries[seqNum] = Reservation(key, safeCost)
+        pipeCounts[key] = currentPipeCount + 1
+        totalBytesInFlight += safeCost.toLong()
+        return true
+    }
+
+    @Synchronized
+    fun release(seqNum: Int) {
+        val removed = entries.remove(seqNum) ?: return
+        val nextPipeCount = (pipeCounts[removed.pipeKey] ?: 1) - 1
+        if (nextPipeCount <= 0) {
+            pipeCounts.remove(removed.pipeKey)
+        } else {
+            pipeCounts[removed.pipeKey] = nextPipeCount
+        }
+        totalBytesInFlight = (totalBytesInFlight - removed.byteCost.toLong()).coerceAtLeast(0L)
+    }
+
+    @Synchronized
+    fun clear() {
+        entries.clear()
+        pipeCounts.clear()
+        totalBytesInFlight = 0L
+    }
+
+    @Synchronized
+    fun globalCount(): Int = entries.size
+
+    @Synchronized
+    fun endpointCount(endpoint: Int, direction: Int): Int = pipeCounts[pipeKey(endpoint, direction)] ?: 0
+
+    @Synchronized
+    fun totalBytes(): Int = totalBytesInFlight.toInt()
+}
+
+/**
+ * Bounded FIFO writer queue that decouples socket writes from the USB reaper and control threads,
+ * triggering [onFailure] outside internal locks when enqueue times out or the writer throws.
+ */
+class ReplyWriteQueue<T>(
+    capacity: Int = UrbSession.REPLY_QUEUE_CAPACITY,
+    private val enqueueTimeoutMs: Long = UrbSession.REPLY_ENQUEUE_TIMEOUT_MS,
+    threadName: String,
+    private val writer: (T) -> Unit,
+    private val onFailure: () -> Unit
+) {
+    private val queue = LinkedBlockingQueue<Any>(capacity.coerceAtLeast(1))
+    private val poison = Any()
+    private val closed = AtomicBoolean(false)
+    private val failed = AtomicBoolean(false)
+    private val worker = Thread({ drainLoop() }, threadName).apply {
+        isDaemon = true
+        start()
+    }
+
+    fun enqueue(item: T): Boolean {
+        if (closed.get() || failed.get()) return false
+        val offered = try {
+            queue.offer(item as Any, enqueueTimeoutMs.coerceAtLeast(1L), TimeUnit.MILLISECONDS)
+        } catch (_: InterruptedException) {
+            Thread.currentThread().interrupt()
+            false
+        }
+        if (!offered) {
+            val notify = failed.compareAndSet(false, true)
+            closed.set(true)
+            queue.clear()
+            if (notify) onFailure()
+            return false
+        }
+        return true
+    }
+
+    @Suppress("UNCHECKED_CAST")
+    private fun drainLoop() {
+        while (true) {
+            val next = try {
+                queue.take()
+            } catch (_: InterruptedException) {
+                break
+            }
+            if (next === poison) break
+            if (failed.get()) break
+            try {
+                writer(next as T)
+            } catch (_: Throwable) {
+                val notify = failed.compareAndSet(false, true)
+                closed.set(true)
+                queue.clear()
+                if (notify) onFailure()
+                break
+            }
+        }
+    }
+
+    fun close(joinTimeoutMs: Long = 1000L) {
+        if (closed.compareAndSet(false, true)) {
+            if (failed.get()) {
+                worker.interrupt()
+            } else {
+                val sent = try {
+                    queue.offer(poison, joinTimeoutMs.coerceAtLeast(1L).coerceAtMost(500L), TimeUnit.MILLISECONDS)
+                } catch (_: InterruptedException) {
+                    Thread.currentThread().interrupt()
+                    false
+                }
+                if (!sent) {
+                    worker.interrupt()
+                }
+            }
+        }
+        try {
+            worker.join(joinTimeoutMs.coerceAtLeast(1L))
+        } catch (_: InterruptedException) {
+            Thread.currentThread().interrupt()
+        }
+    }
+}
 
 /**
  * Executes the URBs of one attached device, the way the Linux usbip stub does:
@@ -40,6 +191,14 @@ class UrbSession(
         private const val REAP_POLL_MS = 250L
         const val SLOW_OUT_DRAIN_TIMEOUT_MS = 30_000L
         const val CLEAN_CLOSE_OUT_DRAIN_MS = 500L
+        const val MAX_PENDING_URBS = 128
+        const val MAX_PENDING_PER_ENDPOINT = 32
+        const val MAX_PENDING_BYTES = 8 * 1024 * 1024
+        const val REPLY_QUEUE_CAPACITY = 256
+        const val REPLY_ENQUEUE_TIMEOUT_MS = 5_000L
+
+        fun isTimedOutOutTransfer(direction: Int, elapsedMs: Long): Boolean =
+            direction == UsbIpConstants.USBIP_DIR_OUT && elapsedMs >= SLOW_OUT_DRAIN_TIMEOUT_MS
 
         const val ACTION_PASSTHROUGH = 0
         const val ACTION_SET_CONFIGURATION = 1
@@ -334,7 +493,12 @@ class UrbSession(
     }
 
     private sealed class Pending(val cmd: UsbIpCmdSubmit) {
-        class Async(cmd: UsbIpCmdSubmit, val request: UsbRequest, val buffer: ByteBuffer) : Pending(cmd)
+        class Async(
+            cmd: UsbIpCmdSubmit,
+            val request: UsbRequest,
+            val buffer: ByteBuffer,
+            val submittedAtMs: Long = System.currentTimeMillis()
+        ) : Pending(cmd)
         class Native(cmd: UsbIpCmdSubmit) : Pending(cmd)
         /** Runs on the control thread. */
         class Sync(cmd: UsbIpCmdSubmit) : Pending(cmd) {
@@ -342,7 +506,29 @@ class UrbSession(
         }
     }
 
+    private sealed class OutboundFrame {
+        class RetSubmit(
+            val cmd: UsbIpCmdSubmit,
+            val status: Int,
+            val actualLength: Int,
+            val data: ByteArray?,
+            val errorCount: Int,
+            val isoDescriptors: ByteArray?,
+            val startFrame: Int
+        ) : OutboundFrame()
+
+        class RetUnlink(val seqNum: Int, val status: Int) : OutboundFrame()
+    }
+
     private val pending = ConcurrentHashMap<Int, Pending>()
+    private val backpressure = EndpointBackpressureTracker()
+    private val replyQueue = ReplyWriteQueue<OutboundFrame>(
+        capacity = REPLY_QUEUE_CAPACITY,
+        enqueueTimeoutMs = REPLY_ENQUEUE_TIMEOUT_MS,
+        threadName = "UsbIpWriter-$busId",
+        writer = { frame -> writeOutboundFrame(frame) },
+        onFailure = { onFatal() }
+    )
     private val controlExecutor: ExecutorService = Executors.newSingleThreadExecutor { r ->
         Thread(r, "UsbIpControl-$busId")
     }
@@ -368,6 +554,11 @@ class UrbSession(
 
     fun submit(cmd: UsbIpCmdSubmit, outPayload: ByteArray?, isoDescriptors: ByteArray?) {
         if (!running) return
+        if (!backpressure.tryAcquire(cmd.seqNum, cmd.endpoint, cmd.direction, cmd.transferBufferLength)) {
+            Log.w(TAG, "seq=${cmd.seqNum}: backpressure limit reached on ep ${cmd.endpoint} dir=${cmd.direction}")
+            reply(cmd, UsbIpConstants.EAGAIN, 0, null)
+            return
+        }
         if (cmd.endpoint == 0) {
             submitControl(cmd, outPayload)
             return
@@ -375,6 +566,7 @@ class UrbSession(
 
         val ep = hostManager.findEndpoint(busId, cmd.endpoint, cmd.direction)
         if (ep == null) {
+            backpressure.release(cmd.seqNum)
             Log.w(TAG, "seq=${cmd.seqNum}: endpoint ${cmd.endpoint} dir=${cmd.direction} not found on $busId")
             reply(cmd, UsbIpConstants.EPIPE, 0, null)
             return
@@ -388,6 +580,7 @@ class UrbSession(
 
         if (ep.type == UsbConstants.USB_ENDPOINT_XFER_ISOC || isoDescriptors != null) {
             // Android's public API has no isochronous transfers.
+            backpressure.release(cmd.seqNum)
             val n = cmd.numberOfPackets.coerceAtLeast(0)
             Log.w(TAG, "seq=${cmd.seqNum}: isochronous transfers require native usbfs bridge (ep ${cmd.endpoint})")
             reply(cmd, 0, 0, null, errorCount = n,
@@ -406,6 +599,7 @@ class UrbSession(
         if (!request.initialize(connection, ep)) {
             Log.w(TAG, "seq=${cmd.seqNum}: UsbRequest.initialize failed for ep ${cmd.endpoint}")
             request.close()
+            backpressure.release(cmd.seqNum)
             failSubmit(cmd)
             return
         }
@@ -413,6 +607,7 @@ class UrbSession(
         request.clientData = p
         if (pending.putIfAbsent(cmd.seqNum, p) != null) {
             request.close()
+            backpressure.release(cmd.seqNum)
             Log.w(TAG, "seq=${cmd.seqNum}: duplicate seqNum rejected")
             reply(cmd, UsbIpConstants.EPIPE, 0, null)
             return
@@ -427,6 +622,7 @@ class UrbSession(
         if (!queued) {
             if (pending.remove(cmd.seqNum, p)) {
                 request.close()
+                backpressure.release(cmd.seqNum)
                 failSubmit(cmd)
             }
         }
@@ -443,6 +639,7 @@ class UrbSession(
         val epAddr = (cmd.endpoint and 0x0F) or (if (isIn) 0x80 else 0x00)
         val p = Pending.Native(cmd)
         if (pending.putIfAbsent(cmd.seqNum, p) != null) {
+            backpressure.release(cmd.seqNum)
             Log.w(TAG, "seq=${cmd.seqNum}: duplicate seqNum rejected")
             reply(cmd, UsbIpConstants.EPIPE, 0, null)
             return
@@ -452,6 +649,7 @@ class UrbSession(
         val rc = if (isIso) {
             if (!validateIsoDescriptors(isoDescriptors, cmd.numberOfPackets, cmd.transferBufferLength)) {
                 if (pending.remove(cmd.seqNum, p)) {
+                    backpressure.release(cmd.seqNum)
                     val n = cmd.numberOfPackets.coerceAtLeast(0)
                     Log.w(TAG, "seq=${cmd.seqNum}: invalid ISO descriptors")
                     reply(
@@ -489,6 +687,7 @@ class UrbSession(
         }
 
         if (rc != 0 && pending.remove(cmd.seqNum, p)) {
+            backpressure.release(cmd.seqNum)
             if (isFatalDeviceGoneError(rc) || hostManager.findNativeDevice(busId) == null) {
                 Log.w(TAG, "Device $busId disappeared during submit (rc=$rc), closing session")
                 reply(cmd, UsbIpConstants.ENODEV, 0, null)
@@ -526,24 +725,31 @@ class UrbSession(
     private fun submitControl(cmd: UsbIpCmdSubmit, outPayload: ByteArray?) {
         val p = Pending.Sync(cmd)
         if (pending.putIfAbsent(cmd.seqNum, p) != null) {
+            backpressure.release(cmd.seqNum)
             Log.w(TAG, "seq=${cmd.seqNum}: duplicate control seqNum rejected")
             reply(cmd, UsbIpConstants.EPIPE, 0, null)
             return
         }
         try {
             p.future = controlExecutor.submit {
-                if (pending[cmd.seqNum] !== p) return@submit // unlinked before it started
-                val result = runControl(cmd, outPayload)
-                if (pending.remove(cmd.seqNum, p)) {
-                    if (result.first != UsbIpConstants.USBIP_STATUS_OK) {
-                        reply(cmd, result.first, 0, null, actualOverride = 0)
-                    } else {
-                        reply(cmd, result.first, result.second?.size ?: 0, result.second, actualOverride = result.third)
+                try {
+                    if (pending[cmd.seqNum] !== p) return@submit // unlinked before it started
+                    val result = runControl(cmd, outPayload)
+                    if (pending.remove(cmd.seqNum, p)) {
+                        backpressure.release(cmd.seqNum)
+                        if (result.first != UsbIpConstants.USBIP_STATUS_OK) {
+                            reply(cmd, result.first, 0, null, actualOverride = 0)
+                        } else {
+                            reply(cmd, result.first, result.second?.size ?: 0, result.second, actualOverride = result.third)
+                        }
                     }
+                } finally {
+                    backpressure.release(cmd.seqNum)
                 }
             }
         } catch (e: Exception) {
             pending.remove(cmd.seqNum, p)
+            backpressure.release(cmd.seqNum)
         }
     }
 
@@ -665,6 +871,7 @@ class UrbSession(
     fun unlink(seqNum: Int, unlinkSeqNum: Int) {
         val p = pending.remove(unlinkSeqNum)
         val status = if (p != null) {
+            backpressure.release(unlinkSeqNum)
             when (p) {
                 is Pending.Async -> try { p.request.cancel() } catch (_: Exception) {}
                 is Pending.Native -> if (nativeHandle != 0L) NativeUsbfsBridge.nativeCancelUrb(nativeHandle, unlinkSeqNum)
@@ -674,14 +881,7 @@ class UrbSession(
         } else {
             0 // already completed: its RET_SUBMIT was (or is being) sent
         }
-        try {
-            synchronized(output) {
-                UsbIpUrb.writeRetUnlink(output, seqNum, 0, 0, 0, status)
-            }
-        } catch (e: Exception) {
-            Log.d(TAG, "RET_UNLINK write failed: ${e.message}")
-            onFatal()
-        }
+        replyQueue.enqueue(OutboundFrame.RetUnlink(seqNum, status))
     }
 
     // ---------------------------------------------------------------- completion
@@ -716,6 +916,7 @@ class UrbSession(
                     val numPkts = meta[5]
                     val errCount = meta[6]
                     val p = pending.remove(seqNum) as? Pending.Native ?: continue
+                    backpressure.release(seqNum)
                     val inData = if (status == UsbIpConstants.USBIP_STATUS_OK || numPkts > 0) arrays?.getOrNull(0) else null
                     val isoDesc = arrays?.getOrNull(1)
                     reply(
@@ -732,19 +933,40 @@ class UrbSession(
         }
     }
 
+    private fun expireTimedOutAsyncOutTransfers(nowMs: Long) {
+        val iterator = pending.entries.iterator()
+        while (iterator.hasNext()) {
+            val entry = iterator.next()
+            val p = entry.value
+            if (p is Pending.Async && isTimedOutOutTransfer(p.cmd.direction, nowMs - p.submittedAtMs)) {
+                if (pending.remove(entry.key, p)) {
+                    backpressure.release(entry.key)
+                    try { p.request.cancel() } catch (_: Exception) {}
+                    try { p.request.close() } catch (_: Exception) {}
+                    Log.w(TAG, "seq=${entry.key}: async OUT transfer timed out on ep ${p.cmd.endpoint}")
+                    reply(p.cmd, UsbIpConstants.ETIMEDOUT, 0, null)
+                }
+            }
+        }
+    }
+
     private fun reapUsbRequestLoop() {
         while (running) {
             val req = try {
                 connection.requestWait(REAP_POLL_MS)
             } catch (_: TimeoutException) {
+                expireTimedOutAsyncOutTransfers(System.currentTimeMillis())
                 continue
             } catch (e: Exception) {
                 if (running) Log.w(TAG, "requestWait failed: ${e.javaClass.simpleName}: ${e.message}")
                 if (!running) break
                 try { Thread.sleep(50) } catch (_: InterruptedException) { break }
                 continue
-            } ?: continue
-            complete(req)
+            }
+            if (req != null) {
+                complete(req)
+            }
+            expireTimedOutAsyncOutTransfers(System.currentTimeMillis())
         }
     }
 
@@ -759,6 +981,7 @@ class UrbSession(
         val owned = pending.remove(cmd.seqNum, p)
         try { req.close() } catch (_: Exception) {}
         if (!owned) return // unlinked: the client already got RET_UNLINK
+        backpressure.release(cmd.seqNum)
 
         if (cmd.direction == UsbIpConstants.USBIP_DIR_IN) {
             val data = ByteArray(transferred)
@@ -774,6 +997,37 @@ class UrbSession(
         }
     }
 
+    private fun writeOutboundFrame(frame: OutboundFrame) {
+        synchronized(output) {
+            when (frame) {
+                is OutboundFrame.RetSubmit -> {
+                    UsbIpUrb.writeRetSubmit(
+                        output = output,
+                        seqNum = frame.cmd.seqNum,
+                        devId = 0,
+                        direction = frame.cmd.direction,
+                        endpoint = 0,
+                        status = frame.status,
+                        actualLength = frame.actualLength,
+                        startFrame = frame.startFrame,
+                        numberOfPackets = frame.cmd.numberOfPackets,
+                        errorCount = frame.errorCount,
+                        setup = null,
+                        data = frame.data,
+                        isoDescriptors = frame.isoDescriptors
+                    )
+                    onPacketTransferred(
+                        1,
+                        if (frame.cmd.direction == UsbIpConstants.USBIP_DIR_IN) frame.actualLength.toLong() else frame.cmd.transferBufferLength.toLong()
+                    )
+                }
+                is OutboundFrame.RetUnlink -> {
+                    UsbIpUrb.writeRetUnlink(output, frame.seqNum, 0, 0, 0, frame.status)
+                }
+            }
+        }
+    }
+
     private fun reply(
         cmd: UsbIpCmdSubmit,
         status: Int,
@@ -785,29 +1039,17 @@ class UrbSession(
         startFrame: Int = 0
     ) {
         val actual = actualOverride ?: actualLength
-        try {
-            synchronized(output) {
-                UsbIpUrb.writeRetSubmit(
-                    output = output,
-                    seqNum = cmd.seqNum,
-                    devId = 0,
-                    direction = cmd.direction,
-                    endpoint = 0,
-                    status = status,
-                    actualLength = actual,
-                    startFrame = startFrame,
-                    numberOfPackets = cmd.numberOfPackets,
-                    errorCount = errorCount,
-                    setup = null,
-                    data = data,
-                    isoDescriptors = isoDescriptors
-                )
-            }
-            onPacketTransferred(1, if (cmd.direction == UsbIpConstants.USBIP_DIR_IN) actual.toLong() else cmd.transferBufferLength.toLong())
-        } catch (e: Exception) {
-            Log.d(TAG, "RET_SUBMIT write failed: ${e.message}")
-            onFatal()
-        }
+        replyQueue.enqueue(
+            OutboundFrame.RetSubmit(
+                cmd = cmd,
+                status = status,
+                actualLength = actual,
+                data = data,
+                errorCount = errorCount,
+                isoDescriptors = isoDescriptors,
+                startFrame = startFrame
+            )
+        )
     }
 
     // ---------------------------------------------------------------- shutdown
@@ -836,7 +1078,9 @@ class UrbSession(
             if (p is Pending.Async) try { p.request.cancel() } catch (_: Exception) {}
         }
         pending.clear()
+        backpressure.clear()
         try { reaper.join(1000) } catch (_: InterruptedException) {}
+        replyQueue.close()
         if (handle != 0L) {
             NativeUsbfsBridge.nativeDestroySession(handle)
             nativeHandle = 0L

@@ -44,6 +44,8 @@
     <string name="server_no_devices_title">Nessun dispositivo USB OTG rilevato</string>
     <string name="server_no_devices_body">Collega un controller, un mouse o un dispositivo USB tramite adattatore OTG o hub USB-C.</string>
     <string name="server_hubs_only">Rilevati solo %1$d hub USB; le periferiche downstream non sono state enumerate.</string>
+    <string name="server_devices_summary">%1$d rilevati • %2$d condivisi</string>
+    <string name="server_disconnect_all">Disconnetti</string>
 
     <!-- Client tab -->
     <string name="client_status_scanning">Scansione subnet locale (mDNS Zeroconf + UDP 3241)...</string>

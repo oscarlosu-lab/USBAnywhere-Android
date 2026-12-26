@@ -44,6 +44,8 @@
     <string name="server_no_devices_title">لم يتم اكتشاف أجهزة USB OTG</string>
     <string name="server_no_devices_body">قم بتوصيل وحدة تحكم أو فأرة أو جهاز USB باستخدام محول OTG أو محور USB-C.</string>
     <string name="server_hubs_only">تم اكتشاف %1$d محور USB فقط؛ لم يتم تعداد الأجهزة الطرفية الموصولة.</string>
+    <string name="server_devices_summary">تم اكتشاف %1$d • تمت مشاركة %2$d</string>
+    <string name="server_disconnect_all">قطع الاتصال</string>
 
     <!-- Client tab -->
     <string name="client_status_scanning">جارٍ فحص الشبكة الفرعية المحلية (mDNS Zeroconf + UDP 3241)...</string>

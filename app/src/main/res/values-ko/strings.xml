@@ -44,6 +44,8 @@
     <string name="server_no_devices_title">USB OTG 장치가 감지되지 않음</string>
     <string name="server_no_devices_body">OTG 어댑터 또는 USB-C 허브를 사용해 컨트롤러, 마우스 또는 USB 장치를 연결하세요.</string>
     <string name="server_hubs_only">USB 허브 %1$d개만 감지됨; 하위 주변 장치가 열거되지 않았습니다.</string>
+    <string name="server_devices_summary">%1$d개 감지됨 • %2$d개 공유됨</string>
+    <string name="server_disconnect_all">연결 해제</string>
 
     <!-- Client tab -->
     <string name="client_status_scanning">로컬 서브넷 스캔 중 (mDNS Zeroconf + UDP 3241)...</string>

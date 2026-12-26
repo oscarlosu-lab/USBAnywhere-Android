@@ -44,6 +44,8 @@
     <string name="server_no_devices_title">No se detectan dispositivos USB OTG</string>
     <string name="server_no_devices_body">Conecta un mando, ratón o dispositivo USB mediante un adaptador OTG o un hub USB-C.</string>
     <string name="server_hubs_only">Solo se detectaron %1$d hub(s) USB; los periféricos aguas abajo no se enumeraron.</string>
+    <string name="server_devices_summary">%1$d detectados • %2$d compartidos</string>
+    <string name="server_disconnect_all">Desconectar</string>
 
     <!-- Client tab -->
     <string name="client_status_scanning">Escaneando subred local (mDNS Zeroconf + UDP 3241)...</string>

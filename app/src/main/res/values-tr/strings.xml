@@ -44,6 +44,8 @@
     <string name="server_no_devices_title">USB OTG Cihazları Algılanmadı</string>
     <string name="server_no_devices_body">OTG adaptörü veya USB-C hub kullanarak bir denetleyici, fare veya USB cihazı takın.</string>
     <string name="server_hubs_only">Yalnızca %1$d USB hub algılandı; alt cihazlar listelenmedi.</string>
+    <string name="server_devices_summary">%1$d algılandı • %2$d paylaşıldı</string>
+    <string name="server_disconnect_all">Bağlantıyı kes</string>
 
     <!-- Client tab -->
     <string name="client_status_scanning">Yerel alt ağ taranıyor (mDNS Zeroconf + UDP 3241)...</string>

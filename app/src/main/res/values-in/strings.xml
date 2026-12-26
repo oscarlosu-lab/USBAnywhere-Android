@@ -44,6 +44,8 @@
     <string name="server_no_devices_title">Tidak Ada Perangkat USB OTG Terdeteksi</string>
     <string name="server_no_devices_body">Colokkan pengontrol, mouse, atau perangkat USB menggunakan adaptor OTG atau hub USB-C.</string>
     <string name="server_hubs_only">Hanya terdeteksi %1$d hub USB; perangkat downstream tidak terenumerasi.</string>
+    <string name="server_devices_summary">%1$d terdeteksi • %2$d dibagikan</string>
+    <string name="server_disconnect_all">Putuskan</string>
 
     <!-- Client tab -->
     <string name="client_status_scanning">Memindai subnet lokal (mDNS Zeroconf + UDP 3241)...</string>
