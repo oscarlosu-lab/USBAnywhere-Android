@@ -267,4 +267,36 @@ class UsbIpServerLogicTest {
         assertTrue(UrbSession.isFatalDeviceGoneError(-13))
         assertFalse(UrbSession.isFatalDeviceGoneError(UsbIpConstants.EPIPE))
     }
+
+    @Test
+    fun selectBulkEndpointAddressesForResetFiltersStrictlyToNonEp0Bulk() {
+        val endpoints = listOf(
+            UsbConstants.USB_ENDPOINT_XFER_CONTROL to 0x00,
+            UsbConstants.USB_ENDPOINT_XFER_BULK to 0x80,
+            UsbConstants.USB_ENDPOINT_XFER_BULK to 0x81,
+            UsbConstants.USB_ENDPOINT_XFER_BULK to 0x02,
+            UsbConstants.USB_ENDPOINT_XFER_BULK to 0x81, // duplicate
+            UsbConstants.USB_ENDPOINT_XFER_INT to 0x83,  // must stay untouched (HID/joystick)
+            UsbConstants.USB_ENDPOINT_XFER_ISOC to 0x84  // must stay untouched (audio/camera)
+        )
+        assertEquals(listOf(0x81, 0x02), UsbHostManager.selectBulkEndpointAddressesForReset(endpoints))
+    }
+
+    @Test
+    fun sessionRegistryReleasePreventsFalseTakeoverAndProtectsNewerSession() {
+        val registry = ActiveBusSessionRegistry()
+        var closedFirst = 0
+        var closedSecond = 0
+
+        assertFalse(registry.registerOrTakeover("1-14", "s1") { closedFirst++ })
+        registry.release("1-14", "s1")
+        // Clean release must not trigger takeover on next attach
+        assertFalse(registry.registerOrTakeover("1-14", "s2") { closedSecond++ })
+        assertEquals(0, closedFirst)
+
+        // Late release from old session s1 must not evict active session s2
+        registry.release("1-14", "s1")
+        assertTrue(registry.registerOrTakeover("1-14", "s3") {})
+        assertEquals(1, closedSecond)
+    }
 }

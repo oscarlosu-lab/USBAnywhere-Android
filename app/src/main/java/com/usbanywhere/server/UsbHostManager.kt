@@ -76,6 +76,21 @@ class UsbHostManager private constructor(private val context: Context) {
         }
 
         /**
+         * Selects non-EP0 Bulk endpoint addresses for USB 2.0 §9.4.7 data-toggle reset on SET_CONFIGURATION.
+         * Strictly skips Interrupt and Isochronous endpoints so HID/joystick/gamepad/audio/camera devices
+         * are never disturbed.
+         */
+        fun selectBulkEndpointAddressesForReset(endpoints: List<Pair<Int, Int>>): List<Int> {
+            val seen = LinkedHashSet<Int>()
+            for ((type, address) in endpoints) {
+                if (type == UsbConstants.USB_ENDPOINT_XFER_BULK && (address and 0x0F) != 0) {
+                    seen.add(address and 0xFF)
+                }
+            }
+            return seen.toList()
+        }
+
+        /**
          * Android does not expose the negotiated speed of a host-mode device, so it is
          * deduced from the endpoint descriptors (which Android reports for the speed the
          * device is actually running at):
@@ -455,12 +470,16 @@ class UsbHostManager private constructor(private val context: Context) {
      * Opens USB connection and claims all interfaces (detaching Android's own drivers).
      */
     @Synchronized
-    fun openDevice(busId: String): UsbDeviceConnection? {
+    fun openDevice(busId: String, forceReopen: Boolean = false): UsbDeviceConnection? {
         if (sharedStates.getOrDefault(busId, true).not()) {
             Log.w(TAG, "Refusing to open device $busId: not shared")
             return null
         }
-        activeConnections[busId]?.let { return it }
+        if (forceReopen) {
+            closeDevice(busId)
+        } else {
+            activeConnections[busId]?.let { return it }
+        }
 
         val rawDev = findNativeDevice(busId) ?: return null
         if (!usbManager.hasPermission(rawDev)) {
@@ -528,16 +547,44 @@ class UsbHostManager private constructor(private val context: Context) {
     }
 
     @Synchronized
-    fun closeDevice(busId: String) {
-        val conn = activeConnections.remove(busId)
+    fun getClaimedBulkEndpointAddresses(busId: String): List<Int> {
+        val interfaces = claimedInterfaces[busId] ?: run {
+            val rawDev = findNativeDevice(busId) ?: return emptyList()
+            val seenIfaces = HashSet<Int>()
+            val list = mutableListOf<UsbInterface>()
+            for (i in 0 until rawDev.interfaceCount) {
+                val iface = rawDev.getInterface(i)
+                if (iface.alternateSetting == 0 && seenIfaces.add(iface.id)) {
+                    list.add(iface)
+                }
+            }
+            list
+        }
+        val pairs = mutableListOf<Pair<Int, Int>>()
+        for (iface in interfaces) {
+            for (e in 0 until iface.endpointCount) {
+                val ep = iface.getEndpoint(e)
+                pairs.add(ep.type to ep.address)
+            }
+        }
+        return selectBulkEndpointAddressesForReset(pairs)
+    }
+
+    @Synchronized
+    fun closeDevice(busId: String, expectedConnection: UsbDeviceConnection? = null): Boolean {
+        val current = activeConnections[busId] ?: return false
+        if (expectedConnection != null && current !== expectedConnection) {
+            Log.d(TAG, "Skipping closeDevice($busId): connection already replaced by newer session")
+            return false
+        }
+        activeConnections.remove(busId)
         val claimed = claimedInterfaces.remove(busId)
         currentAlt.remove(busId)
-        if (conn != null) {
-            for (iface in claimed.orEmpty()) {
-                try { conn.releaseInterface(iface) } catch (_: Exception) {}
-            }
-            try { conn.close() } catch (_: Exception) {}
+        for (iface in claimed.orEmpty()) {
+            try { current.releaseInterface(iface) } catch (_: Exception) {}
         }
+        try { current.close() } catch (_: Exception) {}
+        return true
     }
 
     @Synchronized

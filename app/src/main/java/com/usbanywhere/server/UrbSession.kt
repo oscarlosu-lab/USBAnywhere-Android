@@ -774,6 +774,11 @@ class UrbSession(
                     Log.w(TAG, "SET_CONFIGURATION($wValue) on $busId: only the default configuration is supported, faking success")
                 }
                 hostManager.resetAltSettings(busId)
+                val resetRc = resetBulkEndpointToggles()
+                if (resetRc == UsbIpConstants.ENODEV) {
+                    onFatal()
+                    return Triple(UsbIpConstants.ENODEV, null, 0)
+                }
                 return Triple(UsbIpConstants.USBIP_STATUS_OK, null, 0)
             }
             ACTION_SET_INTERFACE -> {
@@ -1050,6 +1055,25 @@ class UrbSession(
                 startFrame = startFrame
             )
         )
+    }
+
+    private fun resetBulkEndpointToggles(): Int {
+        val bulkEndpoints = hostManager.getClaimedBulkEndpointAddresses(busId)
+        if (bulkEndpoints.isEmpty()) return 0
+        for (epAddr in bulkEndpoints) {
+            if (NativeUsbfsBridge.isAvailable && fd >= 0) {
+                val rc = NativeUsbfsBridge.nativeClearHalt(fd, epAddr)
+                if (rc == UsbIpConstants.ENODEV) {
+                    return UsbIpConstants.ENODEV
+                }
+                if (rc != 0) {
+                    Log.d(TAG, "SET_CONFIGURATION clearHalt(ep=0x${epAddr.toString(16)}) returned $rc on $busId")
+                }
+            } else {
+                connection.controlTransfer(0x02, 0x01, 0x0000, epAddr, null, 0, 500)
+            }
+        }
+        return 0
     }
 
     // ---------------------------------------------------------------- shutdown

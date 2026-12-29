@@ -495,10 +495,13 @@ fun OtgDeviceCard(
             } else {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
+                    Row(
+                        modifier = Modifier.weight(1f),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
                         Icon(
                             imageVector = Icons.Default.CheckCircle,
                             contentDescription = stringResource(R.string.server_permission_ok),
@@ -510,7 +513,9 @@ fun OtgDeviceCard(
                             text = "UsbManager.hasPermission: true (No-Root)",
                             color = NeonGreen,
                             fontSize = 11.sp,
-                            fontWeight = FontWeight.Medium
+                            fontWeight = FontWeight.Medium,
+                            maxLines = 2,
+                            overflow = TextOverflow.Ellipsis
                         )
                     }
                     OutlinedButton(
@@ -524,12 +529,18 @@ fun OtgDeviceCard(
                             )
                             copiedFeedback = true
                         },
-                        contentPadding = PaddingValues(horizontal = 8.dp, vertical = 2.dp),
-                        modifier = Modifier.defaultMinSize(minWidth = 1.dp, minHeight = 26.dp)
+                        contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
+                        modifier = Modifier.defaultMinSize(minWidth = 1.dp, minHeight = 28.dp)
                     ) {
                         Icon(Icons.Default.ContentCopy, contentDescription = null, modifier = Modifier.size(12.dp), tint = NeonCyan)
                         Spacer(modifier = Modifier.width(4.dp))
-                        Text(if (copiedFeedback) stringResource(R.string.common_copied) else stringResource(R.string.server_copy_diag_short), fontSize = 10.sp, color = NeonCyan)
+                        Text(
+                            text = if (copiedFeedback) stringResource(R.string.common_copied) else stringResource(R.string.server_copy_diag_short),
+                            fontSize = 10.sp,
+                            color = NeonCyan,
+                            maxLines = 1,
+                            softWrap = false
+                        )
                     }
                 }
             }

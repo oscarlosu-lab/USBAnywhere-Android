@@ -64,7 +64,11 @@ class UsbIpServerWorker(
 
     @Volatile
     private var isRunning = true
+    private val closeLock = Any()
+    @Volatile
     private var attachedBusId: String? = null
+    @Volatile
+    private var attachedConnection: UsbDeviceConnection? = null
     private val sessionId = UUID.randomUUID().toString()
 
     override fun run() {
@@ -114,10 +118,23 @@ class UsbIpServerWorker(
                                 try { Thread.sleep(120) } catch (_: InterruptedException) {}
                             }
                             // Enforce export policy: only devices explicitly shared may be imported
-                            val conn = if (dev != null && dev.isShared) hostManager.openDevice(busId) else null
+                            val conn = if (dev != null && dev.isShared) hostManager.openDevice(busId, forceReopen = tookOver) else null
 
                             if (conn != null && dev != null) {
-                                attachedBusId = busId
+                                val registered = synchronized(closeLock) {
+                                    if (!isRunning) {
+                                        false
+                                    } else {
+                                        attachedBusId = busId
+                                        attachedConnection = conn
+                                        true
+                                    }
+                                }
+                                if (!registered) {
+                                    sessionRegistry.release(busId, sessionId)
+                                    hostManager.closeDevice(busId, conn)
+                                    break
+                                }
                                 dev.isAttached = true
                                 val refined = hostManager.refineDevice(busId, conn) ?: dev
                                 UsbIpPackets.writeRepImport(output, UsbIpConstants.USBIP_STATUS_OK, refined)
@@ -205,11 +222,21 @@ class UsbIpServerWorker(
     }
 
     fun close() {
-        isRunning = false
-        attachedBusId?.let { busId ->
-            hostManager.connectedDevices.value.find { it.busId == busId }?.isAttached = false
-            hostManager.closeDevice(busId)
+        val busIdToRelease: String?
+        val connToClose: UsbDeviceConnection?
+        synchronized(closeLock) {
+            isRunning = false
+            busIdToRelease = attachedBusId
+            connToClose = attachedConnection
             attachedBusId = null
+            attachedConnection = null
+        }
+        if (busIdToRelease != null) {
+            sessionRegistry.release(busIdToRelease, sessionId)
+            val closed = hostManager.closeDevice(busIdToRelease, connToClose)
+            if (closed) {
+                hostManager.connectedDevices.value.find { it.busId == busIdToRelease }?.isAttached = false
+            }
         }
         try { socket.close() } catch (_: Exception) {}
         onClientDisconnected(this)
