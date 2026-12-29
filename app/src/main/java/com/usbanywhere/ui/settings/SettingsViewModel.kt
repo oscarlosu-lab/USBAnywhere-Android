@@ -141,8 +141,7 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
         identityStore.setSecureOnlyEnabled(enabled)
         _secureOnlyEnabled.value = enabled
         if (UsbIpServerService.serverStats.value.isRunning) {
-            UsbIpServerService.stopService(context)
-            UsbIpServerService.startService(context)
+            UsbIpServerService.restartService(context)
         }
         _securePairingStatus.value = if (enabled) {
             context.getString(R.string.secure_status_mode_mtls)
@@ -181,8 +180,7 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
             _securePairingStatus.value = context.getString(R.string.secure_status_key_rotated)
             addLog("Rotated Android mTLS key (pin=${PinFormatter.shortPreview(fresh.pinSha256)}...) and revoked all PCs")
             if (UsbIpServerService.serverStats.value.isRunning && _secureOnlyEnabled.value) {
-                UsbIpServerService.stopService(context)
-                UsbIpServerService.startService(context)
+                UsbIpServerService.restartService(context)
             }
         }
     }

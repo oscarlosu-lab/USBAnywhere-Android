@@ -139,6 +139,75 @@ class SecureMutualTlsTest {
         assertEquals(1L, connectedLatch.count)
     }
 
+    @Test
+    fun loopbackMutualTlsDisconnectPinRevokesActivePeerImmediately() {
+        val serverKp = generateEcP256()
+        val serverCert = issueLeaf(serverKp, "USBAnywhere Android Test", LeafCertificateVerifier.SERVER_AUTH_OID)
+        val serverPin = LeafCertificateVerifier.computeSha256Pin(serverCert)
+        val serverIdentity = ServerIdentity(serverKp.private, serverCert, serverPin)
+
+        val clientKp = generateEcP256()
+        val clientCert = issueLeaf(clientKp, "USBAnywhere PC Revoke", LeafCertificateVerifier.CLIENT_AUTH_OID)
+        val clientPin = LeafCertificateVerifier.computeSha256Pin(clientCert)
+
+        val peerStarted = CountDownLatch(1)
+        val workerClosed = CountDownLatch(1)
+
+        val server = SecureTlsUsbServer(
+            identity = serverIdentity,
+            approvedPinsProvider = { setOf(clientPin) },
+            bindAddress = "127.0.0.1",
+            port = 0,
+            workerFactory = { sslSocket, _ ->
+                object : PeerWorker {
+                    override fun run() {
+                        peerStarted.countDown()
+                        try {
+                            val buf = ByteArray(16)
+                            while (sslSocket.inputStream.read(buf) != -1) {
+                                // Hold connection open until revoked.
+                            }
+                        } catch (_: Exception) {
+                            // Expected on socket teardown.
+                        }
+                    }
+
+                    override fun close() {
+                        workerClosed.countDown()
+                        try { sslSocket.close() } catch (_: Exception) {}
+                    }
+                }
+            }
+        )
+
+        val clientCtx = buildClientSslContext(clientKp.private, clientCert, serverPin)
+        server.use { srv ->
+            srv.start()
+            (clientCtx.socketFactory.createSocket("127.0.0.1", srv.localPort) as SSLSocket).use { s ->
+                s.enabledProtocols = arrayOf("TLSv1.3", "TLSv1.2")
+                s.soTimeout = 3000
+                s.startHandshake()
+
+                assertTrue("Expected PeerWorker to start", peerStarted.await(3, TimeUnit.SECONDS))
+                assertEquals(1, srv.activeClientCount())
+
+                val dropped = srv.disconnectPin(clientPin)
+                assertEquals(1, dropped)
+                assertTrue("Expected worker.close() on revoke", workerClosed.await(3, TimeUnit.SECONDS))
+                assertEquals(0, srv.activeClientCount())
+
+                var clientSawClose = false
+                try {
+                    val readVal = s.inputStream.read()
+                    if (readVal == -1) clientSawClose = true
+                } catch (_: Exception) {
+                    clientSawClose = true
+                }
+                assertTrue("Client socket must observe immediate close after pin revoke", clientSawClose)
+            }
+        }
+    }
+
     private fun buildClientSslContext(priv: PrivateKey, cert: X509Certificate, expectedServerPin: String): SSLContext {
         val km = object : X509ExtendedKeyManager() {
             override fun getClientAliases(keyType: String?, issuers: Array<out Principal>?): Array<String> = arrayOf("c")

@@ -20,6 +20,8 @@ import javax.net.ssl.SSLSocket
 import javax.net.ssl.X509ExtendedKeyManager
 import javax.net.ssl.X509TrustManager
 
+interface PeerWorker : Runnable, Closeable
+
 /**
  * Dual-stack mutual TLS 1.3 (with TLS 1.2 fallback for older OS clients) USB/IP server listener.
  * Enforces pinned client certificates with EKU=clientAuth and supports instant per-pin revocation.
@@ -29,7 +31,7 @@ class SecureTlsUsbServer(
     private val approvedPinsProvider: () -> Set<String>,
     private val bindAddress: String? = null,
     private val port: Int = TlsSocketFactoryHelper.TLS_PORT,
-    private val workerFactory: (SSLSocket, clientPin: String) -> UsbIpServerWorker
+    private val workerFactory: (SSLSocket, clientPin: String) -> PeerWorker
 ) : Closeable {
 
     companion object {
@@ -40,7 +42,7 @@ class SecureTlsUsbServer(
     private data class ActivePeer(
         val clientPin: String,
         val socket: SSLSocket,
-        val worker: UsbIpServerWorker
+        val worker: PeerWorker
     )
 
     private val activePeers = CopyOnWriteArrayList<ActivePeer>()

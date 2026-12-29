@@ -27,12 +27,15 @@ import com.usbanywhere.security.TlsSocketFactoryHelper
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import java.net.DatagramPacket
 import java.net.DatagramSocket
 import java.net.Inet4Address
@@ -58,6 +61,7 @@ class UsbIpServerService : Service() {
 
         const val ACTION_START = "com.usbanywhere.server.START"
         const val ACTION_STOP  = "com.usbanywhere.server.STOP"
+        const val ACTION_RESTART = "com.usbanywhere.server.RESTART"
         const val ACTION_DISCONNECT_CLIENTS = "com.usbanywhere.server.DISCONNECT_CLIENTS"
         const val ACTION_DISCONNECT_PIN = "com.usbanywhere.server.DISCONNECT_PIN"
         const val EXTRA_PIN = "extra_pin"
@@ -89,6 +93,17 @@ class UsbIpServerService : Service() {
                 action = ACTION_STOP
             }
             context.startService(intent)
+        }
+
+        fun restartService(context: Context) {
+            val intent = Intent(context, UsbIpServerService::class.java).apply {
+                action = ACTION_RESTART
+            }
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                context.startForegroundService(intent)
+            } else {
+                context.startService(intent)
+            }
         }
 
         fun disconnectAllClients(context: Context) {
@@ -124,6 +139,7 @@ class UsbIpServerService : Service() {
     private var registrationListener: NsdManager.RegistrationListener? = null
 
     private val serviceScope = CoroutineScope(Dispatchers.IO)
+    private val lifecycleMutex = Mutex()
 
     private var wakeLock: PowerManager.WakeLock? = null
     private var wifiLock: WifiManager.WifiLock? = null
@@ -166,10 +182,24 @@ class UsbIpServerService : Service() {
                 }
                 return START_STICKY
             }
+            ACTION_RESTART -> {
+                startForegroundNotification()
+                acquireLocks()
+                serviceScope.launch(Dispatchers.IO) {
+                    lifecycleMutex.withLock {
+                        stopServerSuspended(releaseWakeAndNotif = false)
+                        startServer()
+                    }
+                }
+            }
             ACTION_START, null -> {
                 startForegroundNotification()
                 acquireLocks()
-                startServer()
+                serviceScope.launch(Dispatchers.IO) {
+                    lifecycleMutex.withLock {
+                        startServer()
+                    }
+                }
             }
         }
         return START_STICKY
@@ -662,6 +692,41 @@ class UsbIpServerService : Service() {
             val nm = getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager
             nm?.cancel(NOTIFICATION_ID)
         } catch (_: Exception) {}
+    }
+
+    private suspend fun stopServerSuspended(releaseWakeAndNotif: Boolean = true) {
+        unregisterNsdService()
+        stopUdpResponder()
+        val oldTcpJob = tcpControlJob
+        tcpControlJob = null
+        try { tcpControlSocket?.close() } catch (_: Exception) {}
+        tcpControlSocket = null
+        try { secureTlsServer?.close() } catch (_: Exception) {}
+        secureTlsServer = null
+        val oldAcceptJob = acceptJob
+        acceptJob = null
+        val oldStatsJob = statsJob
+        statsJob = null
+        for (w in activeWorkers) {
+            try { w.close() } catch (_: Exception) {}
+        }
+        activeWorkers.clear()
+        sessionRegistry.clearAll()
+        try { serverSocket?.close() } catch (_: Exception) {}
+        serverSocket = null
+        try { oldTcpJob?.cancelAndJoin() } catch (_: Exception) {}
+        try { oldAcceptJob?.cancelAndJoin() } catch (_: Exception) {}
+        try { oldStatsJob?.cancelAndJoin() } catch (_: Exception) {}
+        if (releaseWakeAndNotif) {
+            releaseLocks()
+            removeForegroundNotification()
+        }
+        _serverStats.value = ServerRuntimeStats(
+            isRunning = false,
+            listeningIp = "0.0.0.0",
+            activeClientsCount = 0
+        )
+        Log.i(TAG, "USBAnywhere USB/IP Server stopped")
     }
 
     private fun stopServer() {

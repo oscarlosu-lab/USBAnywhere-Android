@@ -6,6 +6,7 @@ import com.usbanywhere.protocol.UsbIpConstants
 import com.usbanywhere.protocol.UsbIpPackets
 import java.io.BufferedInputStream
 import java.io.BufferedOutputStream
+import java.io.Closeable
 import java.io.DataInputStream
 import java.io.DataOutputStream
 import java.io.EOFException
@@ -28,8 +29,8 @@ class ActiveBusSessionRegistry {
         return false
     }
 
-    fun release(busId: String, sessionId: String) {
-        active.entries.removeIf { it.key == busId && it.value.sessionId == sessionId }
+    fun release(busId: String, sessionId: String): Boolean {
+        return active.entries.removeIf { it.key == busId && it.value.sessionId == sessionId }
     }
 
     fun clearAll(): Int {
@@ -52,7 +53,7 @@ class UsbIpServerWorker(
     private val onPacketTransferred: (packets: Long, bytes: Long) -> Unit,
     private val onClientDisconnected: (worker: UsbIpServerWorker) -> Unit,
     private val sessionRegistry: ActiveBusSessionRegistry = ActiveBusSessionRegistry()
-) : Runnable {
+) : com.usbanywhere.security.PeerWorker {
 
     companion object {
         private const val TAG = "UsbIpServerWorker"
@@ -117,6 +118,11 @@ class UsbIpServerWorker(
                                 Log.i(TAG, "Took over stale session for $busId")
                                 try { Thread.sleep(120) } catch (_: InterruptedException) {}
                             }
+                            val stillRunning = synchronized(closeLock) { isRunning }
+                            if (!stillRunning) {
+                                sessionRegistry.release(busId, sessionId)
+                                break
+                            }
                             // Enforce export policy: only devices explicitly shared may be imported
                             val conn = if (dev != null && dev.isShared) hostManager.openDevice(busId, forceReopen = tookOver) else null
 
@@ -131,8 +137,10 @@ class UsbIpServerWorker(
                                     }
                                 }
                                 if (!registered) {
-                                    sessionRegistry.release(busId, sessionId)
-                                    hostManager.closeDevice(busId, conn)
+                                    val wasOwner = sessionRegistry.release(busId, sessionId)
+                                    if (wasOwner) {
+                                        hostManager.closeDevice(busId, conn)
+                                    }
                                     break
                                 }
                                 dev.isAttached = true
@@ -221,7 +229,7 @@ class UsbIpServerWorker(
         }
     }
 
-    fun close() {
+    override fun close() {
         val busIdToRelease: String?
         val connToClose: UsbDeviceConnection?
         synchronized(closeLock) {
