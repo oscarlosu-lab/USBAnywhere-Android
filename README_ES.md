@@ -2,7 +2,7 @@
 
 🌐 **Idioma / Language:** [English](README.md) | **Español**
 
-**v3.6.2** | **Parte del [Ecosistema USBAnywhere](https://github.com/oscarlosu-lab/USBAnywhere)**  
+**v4.0.0** | **Parte del [Ecosistema USBAnywhere](https://github.com/oscarlosu-lab/USBAnywhere)**  
 [🌍 Web Oficial](https://oscarlosu-lab.github.io/USBAnywhere/) | [📦 Releases y APK](https://github.com/oscarlosu-lab/USBAnywhere-Android/releases/latest) | [🔗 USBAnywhere Cliente Windows](https://github.com/oscarlosu-lab/USBAnywhere) | [🖥️ USBAnywhere Servidor Windows](https://github.com/oscarlosu-lab/USBAnywhere-Server) | [💬 Comunidad Reddit](https://www.reddit.com/r/UsbAnywhere/) | [☀️ Guía Sunshine & Moonlight](docs/SUNSHINE_MOONLIGHT_INTEGRATION_ES.md) | [📖 Roadmap Estratégico](ROADMAP.md) | [🔄 Workflow de Ingeniería](WORKFLOW.md)
 
 [![Android CI](https://github.com/oscarlosu-lab/USBAnywhere-Android/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/oscarlosu-lab/USBAnywhere-Android/actions/workflows/ci.yml)
@@ -23,7 +23,7 @@
 [![UI](https://img.shields.io/badge/UI-Jetpack%20Compose%20Material%203-purple.svg)](https://developer.android.com/jetpack/compose)
 [![Protocolo](https://img.shields.io/badge/Protocolo-USB%2FIP%20(Borrador%20RFC)-orange.svg)](https://docs.kernel.org/usb/usbip_protocol.html)
 [![Licencia](https://img.shields.io/badge/Licencia-GPL--3.0-red.svg)](LICENSE)
-[![Pruebas](https://img.shields.io/badge/Pruebas-45%2F45%20Superadas-brightgreen.svg)]()
+[![Pruebas](https://img.shields.io/badge/Pruebas-102%2F102%20Superadas-brightgreen.svg)]()
 [![Tamaño APK](https://img.shields.io/badge/Tamaño%20APK-2.07%20MB%20(90%25%20Reducido)-success.svg)]()
 
 > **¿Por qué conformarte con 1 dispositivo en la edición gratuita o pagar 49,00 $ por servidor?**  
@@ -42,7 +42,7 @@
 | **Conmutador Rápido de Mando** | 🎮 **`Guide + Select` (2.5s)** alterna TV / PC | ❌ Inexistente |
 | **DualSense & Sim Racing** | 🏎️ **Búfer de hápticos dedicado & FFB Jitter-Guard** | ⚠️ Caídas de paquetes y temblores de volante |
 | **Interfaz 10-Foot para Android TV** | 📺 **Foco D-Pad interactivo & Banner Leanback** | 🕰️ Interfaz clásica de teléfono |
-| **Seguridad WAN & Privacidad** | 🔒 **Tailscale, WireGuard & Código QR Cyber** | ❌ Reenvío de puertos manual sin cifrar |
+| **Seguridad WAN & Privacidad** | 🔒 **TLS mutuo 1.3/1.2 (Puerto 3243), Tailscale y WireGuard** | ❌ Reenvío de puertos manual sin cifrar |
 | **Tamaño del Paquete** | 🚀 **APK de 2.07 MB** (Incluye catálogo de 20.5K dispositivos) | ~6 MB |
 
 ---
@@ -174,7 +174,7 @@ La interfaz de usuario está desarrollada íntegramente en **Jetpack Compose Mat
 
 ---
 
-## 🆕 Novedades en v3.6.2
+## 🆕 Novedades en v4.0.0
 
 - 🛡️ **Backpressure URB y Escritor TCP Desacoplado**: Cuotas acotadas global/por endpoint/bytes (`128`/`32`/`8 MiB`), `ReplyWriteQueue` asíncrona (`256`, timeout `5 s`) y expiración de `30 s` para transferencias OUT asíncronas colgadas (`97/97` tests unitarios).
 - 📶 **Controles Compactos y Metadatos mDNS de Audio**: `tcpNoDelay`/`keepAlive` en sockets aceptados, atributos TXT NSD (`proto=usbip`, `platform=android`, `audio=1` opcional) y resumen compacto + botón **Desconectar** en los 15 idiomas.

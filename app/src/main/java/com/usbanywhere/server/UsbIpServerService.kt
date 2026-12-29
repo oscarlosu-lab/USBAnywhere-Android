@@ -159,9 +159,11 @@ class UsbIpServerService : Service() {
             ACTION_DISCONNECT_PIN -> {
                 val pin = intent.getStringExtra(EXTRA_PIN)
                 if (!pin.isNullOrBlank()) {
-                    secureTlsServer?.disconnectPin(pin)
+                    serviceScope.launch(Dispatchers.IO) {
+                        secureTlsServer?.disconnectPin(pin)
+                        updateClientCount()
+                    }
                 }
-                updateClientCount()
                 return START_STICKY
             }
             ACTION_START, null -> {
@@ -581,9 +583,9 @@ class UsbIpServerService : Service() {
                                 "STATUS" -> {
                                     val versionName = try {
                                         @Suppress("DEPRECATION")
-                                        packageManager.getPackageInfo(packageName, 0).versionName ?: "3.6.2"
+                                        packageManager.getPackageInfo(packageName, 0).versionName ?: "4.0.0"
                                     } catch (_: Exception) {
-                                        "3.6.2"
+                                        "4.0.0"
                                     }
                                     org.json.JSONObject()
                                         .put("status", "OK")

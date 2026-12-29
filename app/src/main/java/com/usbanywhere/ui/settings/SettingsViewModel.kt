@@ -284,7 +284,7 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
             @Suppress("DEPRECATION")
             context.packageManager.getPackageInfo(context.packageName, 0).versionName ?: BuildConfig.VERSION_NAME
         } catch (_: Exception) {
-            "3.4.1"
+            "4.0.0"
         }
         _updateState.value = UpdateUiState.Checking
         viewModelScope.launch(Dispatchers.IO) {

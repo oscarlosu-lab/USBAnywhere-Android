@@ -2,7 +2,7 @@
 
 🌐 **Language / Idioma:** **English** | [Español](README_ES.md)
 
-**v3.6.2** | **Part of the [USBAnywhere Ecosystem](https://github.com/oscarlosu-lab/USBAnywhere)**  
+**v4.0.0** | **Part of the [USBAnywhere Ecosystem](https://github.com/oscarlosu-lab/USBAnywhere)**  
 [🌍 Official Website](https://oscarlosu-lab.github.io/USBAnywhere/) | [📦 Releases & APK](https://github.com/oscarlosu-lab/USBAnywhere-Android/releases/latest) | [🔗 USBAnywhere Windows Client](https://github.com/oscarlosu-lab/USBAnywhere) | [🖥️ USBAnywhere Windows Server](https://github.com/oscarlosu-lab/USBAnywhere-Server) | [💬 Reddit Community](https://www.reddit.com/r/UsbAnywhere/) | [☀️ Sunshine & Moonlight Setup](docs/SUNSHINE_MOONLIGHT_INTEGRATION_EN.md) | [📖 Strategic Roadmap](ROADMAP.md) | [🔄 Engineering Workflow](WORKFLOW.md)
 
 [![Android CI](https://github.com/oscarlosu-lab/USBAnywhere-Android/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/oscarlosu-lab/USBAnywhere-Android/actions/workflows/ci.yml)
@@ -23,7 +23,7 @@
 [![UI](https://img.shields.io/badge/UI-Jetpack%20Compose%20Material%203-purple.svg)](https://developer.android.com/jetpack/compose)
 [![Protocol](https://img.shields.io/badge/Protocol-USB%2FIP%20(RFC%20Draft)-orange.svg)](https://docs.kernel.org/usb/usbip_protocol.html)
 [![License](https://img.shields.io/badge/License-GPL--3.0-red.svg)](LICENSE)
-[![Quality Gate](https://img.shields.io/badge/Tests-58%2F58%20Passing-brightgreen.svg)]()
+[![Quality Gate](https://img.shields.io/badge/Tests-102%2F102%20Passing-brightgreen.svg)]()
 [![Footprint](https://img.shields.io/badge/APK%20Size-2.07%20MB%20(90%25%20Shrunk)-success.svg)]()
 
 > **Why settle for a 1-device free limit or pay $49.00 per server?**  
@@ -42,7 +42,7 @@
 | **Gamepad Quick-Toggle** | 🎮 **`Guide + Select` (2.5s)** switch TV/PC | ❌ None |
 | **DualSense & Sim Racing** | 🏎️ **Dedicated Haptics Buffer & FFB Jitter-Guard** | ⚠️ Packet drop & wheel shudder over Wi-Fi |
 | **Android TV / Shield 10-Foot UI** | 📺 **Native D-Pad Focus & Leanback Banner** | 🕰️ Basic Android interface |
-| **WAN & Remote Connectivity** | 🔒 **Tailscale, WireGuard & Cyber QR Token** | ❌ Manual port forwarding |
+| **WAN & Remote Connectivity** | 🔒 **Mutual TLS 1.3/1.2 (Port 3243), Tailscale & WireGuard** | ❌ Manual port forwarding |
 | **Package Size** | 🚀 **2.07 MB APK** (Includes 20.5K device database) | ~6 MB |
 
 ---
@@ -213,7 +213,7 @@ app/src/main/
 
 ---
 
-## 🆕 What's New in v3.6.2
+## 🆕 What's New in v4.0.0
 
 - 🛡️ **URB Backpressure & Decoupled Socket Writer**: Bounded global/per-endpoint/byte quotas (`128`/`32`/`8 MiB`), async `ReplyWriteQueue` (`256`, `5 s` timeout), and `30 s` timeout expiry for stalled async OUT transfers (`97/97` unit tests).
 - 📶 **Compact Server Controls & mDNS Audio Metadata**: Enabled `tcpNoDelay`/`keepAlive` on accepted sockets, added NSD TXT metadata (`proto=usbip`, `platform=android`, optional `audio=1`), and added a compact device summary + **Disconnect** button localized across all 15 languages.

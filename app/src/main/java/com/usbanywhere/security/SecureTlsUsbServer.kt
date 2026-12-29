@@ -11,6 +11,7 @@ import java.security.PrivateKey
 import java.security.SecureRandom
 import java.security.cert.CertificateException
 import java.security.cert.X509Certificate
+import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.CopyOnWriteArrayList
 import javax.net.ssl.SSLContext
 import javax.net.ssl.SSLEngine
@@ -43,6 +44,7 @@ class SecureTlsUsbServer(
     )
 
     private val activePeers = CopyOnWriteArrayList<ActivePeer>()
+    private val handshakingSockets = ConcurrentHashMap.newKeySet<SSLSocket>()
     @Volatile private var running = false
     private var serverSocket: SSLServerSocket? = null
     private var acceptThread: Thread? = null
@@ -91,12 +93,21 @@ class SecureTlsUsbServer(
     }
 
     private fun handleClient(sslSocket: SSLSocket) {
+        handshakingSockets.add(sslSocket)
         try {
+            if (!running) {
+                try { sslSocket.close() } catch (_: Exception) {}
+                return
+            }
             sslSocket.tcpNoDelay = true
             sslSocket.keepAlive = true
             sslSocket.soTimeout = 10_000
             sslSocket.startHandshake()
             sslSocket.soTimeout = 0
+            if (!running) {
+                try { sslSocket.close() } catch (_: Exception) {}
+                return
+            }
 
             val peerLeaf = sslSocket.session.peerCertificates.firstOrNull() as? X509Certificate
             val verifiedPin = LeafCertificateVerifier.verify(
@@ -113,6 +124,13 @@ class SecureTlsUsbServer(
             val worker = workerFactory(sslSocket, verifiedPin)
             val entry = ActivePeer(verifiedPin, sslSocket, worker)
             activePeers.add(entry)
+            handshakingSockets.remove(sslSocket)
+            if (!running) {
+                activePeers.remove(entry)
+                try { worker.close() } catch (_: Exception) {}
+                try { sslSocket.close() } catch (_: Exception) {}
+                return
+            }
             try {
                 worker.run()
             } finally {
@@ -121,6 +139,8 @@ class SecureTlsUsbServer(
         } catch (e: Exception) {
             safeLog("debug", "mTLS peer closed: ${e.javaClass.simpleName}: ${e.message}")
             try { sslSocket.close() } catch (_: Exception) {}
+        } finally {
+            handshakingSockets.remove(sslSocket)
         }
     }
 
@@ -144,6 +164,10 @@ class SecureTlsUsbServer(
         running = false
         try { serverSocket?.close() } catch (_: Exception) {}
         serverSocket = null
+        for (sock in handshakingSockets.toList()) {
+            handshakingSockets.remove(sock)
+            try { sock.close() } catch (_: Exception) {}
+        }
         for (peer in activePeers.toList()) {
             activePeers.remove(peer)
             try { peer.worker.close() } catch (_: Exception) {}

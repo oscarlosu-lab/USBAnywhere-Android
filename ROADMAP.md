@@ -1,8 +1,8 @@
 # 🗺️ USBAnywhere Android — Strategic Technical Roadmap
 
-> **Target Version**: v3.6.2 Stable  
+> **Target Version**: v4.0.0 Stable  
 > **Orientation**: Community-driven (incorporating insights from r/UsbAnywhere, r/MoonlightStreaming, r/cloudygamer, r/simracing, and r/selfhosted)  
-> **Status**: Live & Published (`v3.6.2` Stable)
+> **Status**: Live & Published (`v4.0.0` Stable)
 
 ---
 
