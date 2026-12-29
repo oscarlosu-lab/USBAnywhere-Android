@@ -188,6 +188,7 @@ object AppPreferences {
                 val pm = appCtx.packageManager ?: return@execute
                 val bootComponent = ComponentName(appCtx, "com.usbanywhere.receiver.BootCompletedReceiver")
                 val usbComponent = ComponentName(appCtx, "com.usbanywhere.receiver.UsbAttachedReceiver")
+                val usbAliasComponent = ComponentName(appCtx, "com.usbanywhere.UsbAutoPermissionActivity")
 
                 val bootWanted = isAutostartOnBoot(appCtx)
                 val usbWanted = isAutostartOnUsb(appCtx)
@@ -210,8 +211,11 @@ object AppPreferences {
                 if (pm.getComponentEnabledSetting(usbComponent) != usbState) {
                     pm.setComponentEnabledSetting(usbComponent, usbState, PackageManager.DONT_KILL_APP)
                 }
+                if (pm.getComponentEnabledSetting(usbAliasComponent) != usbState) {
+                    pm.setComponentEnabledSetting(usbAliasComponent, usbState, PackageManager.DONT_KILL_APP)
+                }
 
-                Log.d(TAG, "Component state synchronized: BootReceiver=$bootWanted, UsbReceiver=$usbWanted")
+                Log.d(TAG, "Component state synchronized: BootReceiver=$bootWanted, UsbReceiver=$usbWanted, UsbAlias=$usbWanted")
             } catch (e: Throwable) {
                 // Defensive wrapper for mock test environments or restricted devices
                 Log.w(TAG, "Could not sync component enabled settings: ${e.message}")

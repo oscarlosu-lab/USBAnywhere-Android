@@ -57,6 +57,20 @@
             </intent-filter>
         </activity>
 
+        <!-- Strictly Non-Intrusive Persistent USB Host Auto-Permission Alias (Disabled by default, enabled only if user opts into Auto-start on USB) -->
+        <activity-alias
+            android:name=".UsbAutoPermissionActivity"
+            android:targetActivity=".MainActivity"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED" />
+            </intent-filter>
+            <meta-data
+                android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED"
+                android:resource="@xml/device_filter" />
+        </activity-alias>
+
         <!-- Background USB/IP Server Service -->
         <service
             android:name=".server.UsbIpServerService"

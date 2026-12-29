@@ -6,6 +6,7 @@
 - **Unified Ecosystem Version (`v4.0.0`, `versionCode 19`)**: Aligned `USBAnywhere-Android` with `USBAnywhere` and `USBAnywhere-Server`.
 - **Mutual TLS 1.3 / 1.2 Secure Pairing (`#48`)**: Added pure-Kotlin ASN.1 DER X.509v3 leaf encoder (`MinimalX509DerEncoder`), `AndroidKeyStore`-backed ECDSA P-256 identity (`SecurePairingIdentity`), dual-stack `SecureTlsUsbServer` on TCP `3243` (`Secure-only · mTLS · 3243` mode skipping plaintext `3240`/`3241`/mDNS), `SecurePairingCard` UI with SHA-256 fingerprint copy/approve/revoke/rotate, instant active-socket disconnect on pin revocation, active-port foreground notification, sanitized mTLS diagnostic summary, and full 15-language localization (`102/102` unit tests).
 - **Bulk-Only Toggle Reset & Clean Session Release**: Reset data toggles strictly on non-EP0 Bulk endpoints on `SET_CONFIGURATION` (preserving Interrupt/Isochronous HID, joysticks, wheels, audio, and cameras), release active sessions cleanly on worker close, scope `closeDevice` to the owning connection, and fix Spanish `'Copiar diag.'` button layout.
+- **Opt-In Persistent USB Host Auto-Permission (`device_filter.xml`)**: Added a disabled-by-default `.UsbAutoPermissionActivity` `<activity-alias>` tied to **Auto-start on USB** with curated USB classes (excluding hubs) plus FTDI/Digilent, Xilinx Platform Cable II, ASIX AX88179, CH340/CP210x/ST-LINK/ESP32/RTL-SDR filters and `MainActivity.onNewIntent` refresh.
 
 ## [3.6.2] - 2026-12-26
 

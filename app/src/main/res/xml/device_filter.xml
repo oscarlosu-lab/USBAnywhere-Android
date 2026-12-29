@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Vendor-specific USB bridges, JTAG/FPGA programmers, Ethernet & SDR hardware -->
+    <!-- FTDI (FT232R, FT232H / Digilent SMT2 0403:6014, FT2232H, FT4232H) -->
+    <usb-device vendor-id="1027" />
+    <!-- ASIX AX88179 Gigabit Ethernet (0B95:1790) -->
+    <usb-device vendor-id="2965" product-id="6032" />
+    <!-- Xilinx Platform Cable USB II Firmware Loader (03FD:000F) -->
+    <usb-device vendor-id="1021" product-id="15" />
+    <!-- Xilinx Platform Cable USB II Active (03FD:0008) -->
+    <usb-device vendor-id="1021" product-id="8" />
+    <!-- QinHeng CH340/CH341 Serial (1A86) -->
+    <usb-device vendor-id="6790" />
+    <!-- Silicon Labs CP210x UART Bridge (10C4) -->
+    <usb-device vendor-id="4292" />
+    <!-- Prolific PL2303 Serial (067B) -->
+    <usb-device vendor-id="1659" />
+    <!-- STMicroelectronics ST-LINK / Virtual COM (0483) -->
+    <usb-device vendor-id="1155" />
+    <!-- Espressif USB JTAG / Serial (303A) -->
+    <usb-device vendor-id="12346" />
+    <!-- Realtek RTL2832U SDR / dongles (0BDA) -->
+    <usb-device vendor-id="3034" />
+
+    <!-- Standard USB device classes (USB Hub class 9 intentionally excluded) -->
+    <usb-device class="1" />   <!-- Audio / MIDI -->
+    <usb-device class="2" />   <!-- Communications / CDC Serial -->
+    <usb-device class="3" />   <!-- HID (Gamepads, Joysticks, Wheels) -->
+    <usb-device class="6" />   <!-- Still Imaging / PTP -->
+    <usb-device class="7" />   <!-- Printers -->
+    <usb-device class="8" />   <!-- Mass Storage -->
+    <usb-device class="10" />  <!-- CDC Data -->
+    <usb-device class="11" />  <!-- Smart Card / CCID -->
+    <usb-device class="14" />  <!-- Video / UVC Cameras -->
+    <usb-device class="224" /> <!-- Wireless Controller -->
+    <usb-device class="254" /> <!-- Application Specific / DFU -->
+</resources>

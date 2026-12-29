@@ -3,7 +3,9 @@ package com.usbanywhere
 import android.annotation.SuppressLint
 import android.app.UiModeManager
 import android.content.Context
+import android.content.Intent
 import android.content.res.Configuration
+import android.hardware.usb.UsbManager
 import android.os.Bundle
 import android.util.Log
 import android.view.KeyEvent
@@ -19,6 +21,8 @@ import androidx.compose.ui.Modifier
 import com.usbanywhere.catalog.UsbDeviceCatalog
 import com.usbanywhere.gamepad.GamepadInputManager
 import com.usbanywhere.gaming.sunshine.SunshineHandoffManager
+import com.usbanywhere.server.UsbHostManager
+import com.usbanywhere.server.UsbIpServerService
 import com.usbanywhere.theme.USBAnywhereTheme
 import com.usbanywhere.ui.AppNavHost
 import kotlinx.coroutines.CoroutineScope
@@ -73,6 +77,7 @@ class MainActivity : ComponentActivity() {
             UsbDeviceCatalog.initialize(appCtx)
         }
         SunshineHandoffManager.initialize(applicationContext)
+        handleUsbAttachedIntent(intent)
 
         val isTv = isAndroidTv()
         Log.i(TAG, "USBAnywhere initialized. Running on Android TV / 10-foot mode: $isTv")
@@ -86,6 +91,29 @@ class MainActivity : ComponentActivity() {
                 ) {
                     AppNavHost(isTvMode = isTv)
                 }
+            }
+        }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        handleUsbAttachedIntent(intent)
+    }
+
+    private fun handleUsbAttachedIntent(intent: Intent?) {
+        if (intent?.action != UsbManager.ACTION_USB_DEVICE_ATTACHED) return
+        val appCtx = applicationContext
+        CoroutineScope(Dispatchers.IO).launch {
+            try {
+                UsbHostManager.get(appCtx).refreshDevices()
+                if (com.usbanywhere.data.AppPreferences.isAutostartOnUsb(appCtx) &&
+                    !UsbIpServerService.serverStats.value.isRunning
+                ) {
+                    UsbIpServerService.startService(appCtx)
+                }
+            } catch (e: Exception) {
+                Log.w(TAG, "Failed to handle USB_DEVICE_ATTACHED intent: ${e.message}")
             }
         }
     }
