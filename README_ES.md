@@ -227,6 +227,14 @@ La interfaz de usuario está desarrollada íntegramente en **Jetpack Compose Mat
 
 ---
 
+## 🙏 Créditos
+
+- **[@Syntax-Read3r](https://github.com/Syntax-Read3r)** — Inspiración para el flujo de emparejamiento seguro por TLS mutuo (`#48`).
+- **[@DaydreamerPP](https://github.com/DaydreamerPP)** — Inspiración para el filtro persistente `device_filter.xml` (`DaydreamerPP/USBAnywhere-Android@bf9f0a8c`: FTDI/Digilent SMT2, ASIX AX88179 y Xilinx Platform Cable II).
+- Comunidad **r/UsbAnywhere** — Pruebas en hardware real, comentarios y reportes en Android, Android TV y Meta Quest.
+
+---
+
 ## 🔒 Política de Seguridad y Contribuciones
 
 Este repositorio sigue las directivas estrictas de seguridad y calidad de código. Se admiten contribuciones, auditorías de seguridad y reportes de incidencias a través de Pull Requests e Issues en GitHub.
