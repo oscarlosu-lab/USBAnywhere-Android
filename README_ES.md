@@ -179,51 +179,11 @@ La interfaz de usuario está desarrollada íntegramente en **Jetpack Compose Mat
 
 ## 🆕 Novedades en v4.0.0
 
-- 🛡️ **Backpressure URB y Escritor TCP Desacoplado**: Cuotas acotadas global/por endpoint/bytes (`128`/`32`/`8 MiB`), `ReplyWriteQueue` asíncrona (`256`, timeout `5 s`) y expiración de `30 s` para transferencias OUT asíncronas colgadas (`97/97` tests unitarios).
-- 📶 **Controles Compactos y Metadatos mDNS de Audio**: `tcpNoDelay`/`keepAlive` en sockets aceptados, atributos TXT NSD (`proto=usbip`, `platform=android`, `audio=1` opcional) y resumen compacto + botón **Desconectar** en los 15 idiomas.
+- 🔐 **Emparejamiento Seguro TLS Mutuo 1.3 / 1.2 (`#48`)**: Modo opcional `Solo seguro (mTLS · 3243)` con claves respaldadas por hardware, aprobación/revocación por PC y desconexión instantánea. 15 idiomas.
+- 💾 **Almacenamiento USB Más Fiable**: Corregida la reconexión de pendrives justo después de que otro cliente los liberase, sin afectar a mandos, volantes, audio ni cámaras.
+- 🔌 **Permiso USB Persistente Opcional**: `device_filter.xml` con clases USB comunes más FTDI, cables Xilinx y adaptadores ASIX, activo solo si habilitas *Inicio automático al conectar USB*.
 
-## 🆕 Novedades en v3.6.1
-
-- 🩺 **`hardware_fingerprint.json` anónimo en Diagnósticos (`AndroidDiagnosticsExporter`)**: Los paquetes `.zip` de diagnóstico ahora incluyen `hardware_fingerprint.json` con `app_version`, `android_sdk`, `device_model` y un resumen sanitizado de `usb_devices` (sin rutas de archivo, IPs, hostnames ni números de serie).
-- ⚙️ **Android SDK 37 y Gradle 9.9.4**: Actualizado `compileSdk` a `37` (manteniendo `targetSdk = 36`), `versionCode = 16`, `versionName = "3.6.1"` y Gradle Wrapper a `9.9.4` con verificación SHA-256.
-
-## 🆕 Novedades en v3.5.5
-
-- 🌍 **Interfaz en 15 idiomas**: `es`, `en`, `zh-CN`, `ja`, `ko`, `de`, `fr`, `pt`, `hi`, `ar` (RTL), `ru`, `it`, `id`, `tr` y `pl` con autodetección del idioma del sistema y botón **Inglés ↔ Sistema**.
-- 🏷️ **Mejores nombres de dispositivos**: suplemento `usb.ids.extra` incluido más fallback de descriptores `iManufacturer`/`iProduct` para dispositivos desconocidos.
-- 🛡️ **Hardening y Lint**: ruta absoluta `/system/bin/logcat` al exportar diagnóstico, `RECEIVER_NOT_EXPORTED` en `UsbHostManager`, cero errores de lint y política de seguridad en español (`SECURITY_ES.md`).
-
-## 🆕 Novedades en v3.5.4
-
-- 🩺 **Diagnóstico HID / UVC visible (`ServerTab`, `UsbDeviceDiagnostics`, `#1`)**: Cada dispositivo muestra el estado del permiso USB Host, `VID:PID`, el desglose de clases de interfaz y las limitaciones sin root en lenguaje claro, con un botón **Copiar diagnóstico** para reportar fallos.
-- 📶 **TCP keepAlive en los sockets USB/IP**: Los clientes Wi-Fi caídos se detectan y sus dispositivos se liberan en lugar de quedarse capturados.
-- 🎧 **Notas de audio USB en Android TV / Nvidia Shield**: Documentado el permiso con D-pad, el reinicio de alimentación OTG tras suspensión profunda (usa Auto-Share) y los límites de ancho de banda UAC2.
-
-## 🆕 Novedades en v3.5.3
-- ⚡ **Motor Nativo `usbfs` sin Root para Isochronous y `CLEAR_HALT` (`usbfs_bridge.c`, `NativeUsbfsBridge`, `UrbSession`)** - Streaming isócrono real (Audio USB / UVC) y `USBDEVFS_CLEAR_HALT` en Android sin root (4 ABIs + alineación 16 KB), con resiliencia `DisconnectOnDeviceGone` y *fallback* automático en Java.
-- 🧠 **Historial de Dispositivos Recordados y Filtro de Hubs (`SharedDeviceHistory`, `UsbHostManager`, `SettingsTab`)** - Persiste preferencias `VID:PID:serial` entre reconexiones, filtra hubs USB puros y evita recrear `MainActivity` (`singleTask` + `configChanges`).
-- 🛡️ **Endurecimiento de Protocolo y Concurrencia (`UrbSession`, `UsbIpServerWorker`)** - Rechazo atómico de `seqNum` duplicados, validación estricta de `number_of_packets` ISO y comprobación de `wValue` en peticiones estándar.
-
-## 🆕 Novedades en v3.5.1
-- 🩺 **Exportación de Logs de Diagnóstico en 1 Clic (`AndroidDiagnosticsExporter`, `SettingsTab`)** - Genera y comparte un `.zip` (`summary.txt`, `app_logs.txt`, `logcat.txt` del PID e inventario USB) vía `FileProvider`, o copia el resumen al portapapeles en Android TV / Meta Quest.
-
-## 🆕 Novedades en v3.5.0
-- 🔐 **Emparejamiento 6 dígitos y Tokens `UA2:` (`WanMeshCard`, `PairingCodeManager`, `TlsSocketFactoryHelper`)** - Códigos efímeros de 6 dígitos (TTL 5 min, bloqueo tras 5 fallos), `BindAddress`, comando `PAIR` y pinning TLS SHA-256.
-- 🎮 **Handoff Multi-Streaming y Política por Dispositivo** - Soporte con badge en vivo para **Sunshine, Apollo, Vibeshine, Vibepollo, Parsec y Steam Remote Play**, más selector por dispositivo (`Local` / `Stream Only` / `Always PC`).
-- ⬆️ **Actualizador en 1 Clic con SHA-256 y Nuevo Icono Adaptativo**.
-
-## 🆕 Novedades en v3.4.1
-
-- 🥽 **Soporte Meta Quest / Horizon OS `USB_CAMERA` (`UsbHostManager.kt`, `ServerTab.kt`)** — Solicita `horizonos.permission.USB_CAMERA` en Horizon OS para cámaras USB UVC y trackers externos (evitando diálogos espaciales/de avatar) y mantiene `android.permission.CAMERA` en teléfonos y Android TV estándar.
-
-## 🆕 Novedades en v3.4.0
-
-- 🔒 **Autenticación por Token y Límites HTTP en Webhook Sunshine (`SunshineHandoffServer.kt`)** — Soporte opcional para `X-USBAnywhere-Token` / `Authorization: Bearer` en el puerto HTTP `3242` con límites estrictos de cabecera.
-- 📋 **Parser de Inventario Dinámico TCP `3241` (`DynamicInventoryParser.kt`)** — Procesado JSON estructurado para descubrimiento y listado remoto dinámico.
-
-## 🆕 Novedades en v3.3.2
-
-- 📷 **Soporte UVC y Vive Facial Tracker (`CAMERA`)** — Solicitud automática del permiso `CAMERA` antes de abrir dispositivos de vídeo USB (UVC) en Android 10+ para evitar bloqueos del sistema al capturar cámaras y trackers faciales.
+> 📜 Historial completo de versiones anteriores: [CHANGELOG.md](CHANGELOG.md).
 
 ---
 

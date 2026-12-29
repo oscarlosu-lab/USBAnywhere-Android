@@ -218,50 +218,11 @@ app/src/main/
 
 ## 🆕 What's New in v4.0.0
 
-- 🛡️ **URB Backpressure & Decoupled Socket Writer**: Bounded global/per-endpoint/byte quotas (`128`/`32`/`8 MiB`), async `ReplyWriteQueue` (`256`, `5 s` timeout), and `30 s` timeout expiry for stalled async OUT transfers (`97/97` unit tests).
-- 📶 **Compact Server Controls & mDNS Audio Metadata**: Enabled `tcpNoDelay`/`keepAlive` on accepted sockets, added NSD TXT metadata (`proto=usbip`, `platform=android`, optional `audio=1`), and added a compact device summary + **Disconnect** button localized across all 15 languages.
+- 🔐 **Mutual TLS 1.3 / 1.2 Secure Pairing (`#48`)**: Optional `Secure-only (mTLS · 3243)` mode with hardware-backed keys, per-PC approval/revoke and instant disconnect. 15 languages.
+- 💾 **More Reliable USB Storage**: Fixed re-attaching pendrives right after another client released them, without touching gamepads, wheels, audio or cameras.
+- 🔌 **Opt-In Persistent USB Permission**: `device_filter.xml` for common USB classes plus FTDI, Xilinx cables and ASIX adapters, active only if you enable *Auto-start on USB*.
 
-## 🆕 What's New in v3.6.1
-
-- 🩺 **Anonymous `hardware_fingerprint.json` in Diagnostics (`AndroidDiagnosticsExporter`)**: Diagnostic `.zip` bundles now include a sanitized `hardware_fingerprint.json` with `app_version`, `android_sdk`, `device_model`, and redacted `usb_devices` summaries (stripping file paths, IPs, hostnames, and raw serials).
-- ⚙️ **Android SDK 37 & Gradle 9.9.4**: Updated `compileSdk` to `37` (keeping `targetSdk = 36`), `versionCode = 16`, `versionName = "3.6.1"`, and Gradle Wrapper to `9.9.4` with SHA-256 verification.
-
-## 🆕 What's New in v3.5.5
-
-- 🌍 **Interface in 15 languages**: `es`, `en`, `zh-CN`, `ja`, `ko`, `de`, `fr`, `pt`, `hi`, `ar` (RTL), `ru`, `it`, `id`, `tr`, and `pl` with system language detection and a one-click **English ↔ System** toggle.
-- 🏷️ **Better device names**: Bundled `usb.ids.extra` supplement plus `iManufacturer`/`iProduct` descriptor fallback for unknown `VID:PID` devices.
-- 🛡️ **Hardening & Lint**: Absolute `/system/bin/logcat` path in diagnostics export, `RECEIVER_NOT_EXPORTED` receiver guard, zero Android lint errors, and Spanish security policy (`SECURITY_ES.md`).
-
-## 🆕 What's New in v3.5.4
-
-- 🩺 **Visible HID / UVC diagnostics (`ServerTab`, `UsbDeviceDiagnostics`, `#1`)**: Each device shows its USB Host permission state, `VID:PID`, interface class breakdown and readable rootless limitations, with a 1-tap **Copy Diagnostic** button for bug reports.
-- 📶 **TCP keepAlive on USB/IP sockets**: Dead Wi-Fi peers are detected and their devices released instead of staying captured.
-- 🎧 **Android TV / Nvidia Shield USB audio notes**: Documented D-pad permission flow, OTG power reset after deep sleep (use Auto-Share) and UAC2 bandwidth limits.
-
-## 🆕 What's New in v3.5.3
-- 🩺 **Visible HID / UVC Permission & Enumeration Diagnostics (`ServerTab`, `UsbDeviceDiagnostics`)** - Displays explicit `UsbManager.hasPermission`, `VID:PID`, interface class/subclass/protocol breakdown, readable rootless errors for composite HID keyboards & UVC cameras, and a 1-tap **Copy Diagnostic** button (sanitized, zero personal data or local paths).
-- ⚡ **Rootless Native `usbfs` Isochronous & `CLEAR_HALT` Engine (`usbfs_bridge.c`, `NativeUsbfsBridge`, `UrbSession`)** - Real Isochronous USB Audio / UVC streaming and kernel `USBDEVFS_CLEAR_HALT` on Android without root (4 ABIs + 16 KB page alignment), with `DisconnectOnDeviceGone` resilience and automatic Java fallback.
-- 🎧 **Android TV / Nvidia Shield USB Audio Troubleshooting**: Grant USB Host permission in the TV dialog; after deep sleep/suspend Android TV may reset OTG power (enable Auto-Share or wake/replug), and high-bandwidth UAC2 headsets remain subject to rootless OS audio-HAL / `usbfs` limits.
-- 🧠 **Remembered USB Devices & Hub Filtering (`SharedDeviceHistory`, `UsbHostManager`, `SettingsTab`)** - Persists `VID:PID:serial` share preferences across reconnects, filters pure USB hubs, and adds `singleTask` + `configChanges` Activity stability.
-- 🛡️ **Protocol & Concurrency Hardening (`UrbSession`, `UsbIpServerWorker`)** - Atomic duplicate `seqNum` rejection, strict ISO packet-count framing validation, and `wValue` checks on standard control transfers.
-
-## 🆕 What's New in v3.5.1
-- 🩺 **1-Click Diagnostic Log Export & Clipboard Summary (`AndroidDiagnosticsExporter`, `SettingsTab`)** - Export a `.zip` bundle (`summary.txt`, `app_logs.txt`, own-PID `logcat.txt`, attached USB devices) via `FileProvider` or copy the summary straight to the clipboard on Android TV / Meta Quest.
-
-## 🆕 What's New in v3.5.0
-- 🔐 **Zero-Config 6-Digit Pairing & `UA2:` Tokens (`WanMeshCard`, `PairingCodeManager`, `TlsSocketFactoryHelper`)** - Ephemeral 6-digit pairing codes (5-min TTL, 5-attempt lockout), `BindAddress` scoping, `PAIR` control command, and SHA-256 TLS certificate pinning.
-- 🎮 **Multi-Provider Streaming Handoff & Per-Device Policy (`SunshineHandoffManager`, `ServerTab`)** - Supports **Sunshine, Apollo, Vibeshine, Vibepollo, Parsec, and Steam Remote Play** with live provider badges and per-device `Local` / `Stream Only` / `Always PC` toggles.
-- ⬆️ **One-Click SHA-256 GitHub Releases Updater & New 8-Layer Adaptive Icon**.
-
-## 🆕 What's New in v3.4.1
-
-- 🥽 **Meta Quest / Horizon OS `USB_CAMERA` Support (`UsbHostManager.kt`, `ServerTab.kt`)** — Requests `horizonos.permission.USB_CAMERA` on Horizon OS for external UVC cameras & trackers (avoiding spatial/avatar prompts) while preserving `android.permission.CAMERA` on standard Android phones/TVs.
-
-## 🆕 What's New in v3.4.0
-
-- 🔒 **Sunshine Webhook Token Auth & Header Bounds (`SunshineHandoffServer.kt`)** — Optional `X-USBAnywhere-Token` / `Authorization: Bearer` authentication on HTTP port `3242` with strict header size limits.
-- 📋 **Dynamic TCP `3241` Inventory Parser (`DynamicInventoryParser.kt`)** — Structured JSON parser for dynamic remote device discovery and listing.
-- 📷 **UVC & Vive Facial Tracker Permission Fix (`v3.3.2`)** — Automatic runtime `CAMERA` permission request before `UsbManager.requestPermission()` for `USB_CLASS_VIDEO` devices on Android 10+ and Meta Quest 3.
+> 📜 Full history of previous versions: [CHANGELOG.md](CHANGELOG.md).
 
 ---
 
