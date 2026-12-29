@@ -193,4 +193,26 @@
     <string name="language_using_english">Englisch wird verwendet</string>
     <string name="language_switch_to_english">Zu Englisch wechseln</string>
     <string name="language_switch_to_system">Zu Systemsprache wechseln</string>
+
+    <!-- Mutual TLS Secure Pairing -->
+    <string name="secure_section_title">GEGENSEITIGE TLS-KOPPLUNG</string>
+    <string name="secure_toggle_title">Nur sicher (mTLS · 3243)</string>
+    <string name="secure_toggle_subtitle">Deaktiviert TCP 3240 und Suche; erfordert freigegebenes PC-Zertifikat</string>
+    <string name="secure_phone_pin_label">SHA-256-Fingerabdruck des Telefons</string>
+    <string name="secure_copy_pin">SHA-256 kopieren</string>
+    <string name="secure_approve_pc_label">PC SHA-256 freigeben</string>
+    <string name="secure_pc_pin_hint">64 Hex-Zeichen einfügen</string>
+    <string name="secure_approve_pc_btn">PC freigeben</string>
+    <string name="secure_approved_list_title">Freigegebene PCs (%1$d)</string>
+    <string name="secure_no_approved_pcs">Noch keine PCs freigegeben.</string>
+    <string name="secure_revoke_pc">PC widerrufen</string>
+    <string name="secure_rotate_key_btn">Schlüssel erneuern &amp; alle widerrufen</string>
+    <string name="secure_status_mode_mtls">Nur sicher aktiv (mTLS 1.3/1.2 auf TCP 3243).</string>
+    <string name="secure_status_mode_classic">Klassischer Modus aktiv (TCP 3240 + LAN-Suche).</string>
+    <string name="secure_err_invalid_pin">Ungültiger SHA-256-Fingerabdruck (64 Hex-Zeichen).</string>
+    <string name="secure_status_pin_approved">PC freigegeben: %1$s...</string>
+    <string name="secure_status_pin_revoked">PC widerrufen: %1$s...</string>
+    <string name="secure_status_key_rotated">Schlüssel erneuert und alle PCs widerrufen.</string>
+    <string name="server_mode_mtls">Nur sicher · mTLS · 3243</string>
+    <string name="server_mode_classic">Klassisch · TCP %1$d</string>
 </resources>

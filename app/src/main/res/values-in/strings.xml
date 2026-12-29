@@ -193,4 +193,26 @@
     <string name="language_using_english">Menggunakan Bahasa Inggris</string>
     <string name="language_switch_to_english">Ganti ke Bahasa Inggris</string>
     <string name="language_switch_to_system">Ganti ke bahasa sistem</string>
+
+    <!-- Mutual TLS Secure Pairing -->
+    <string name="secure_section_title">PAIRING AMAN MTLS</string>
+    <string name="secure_toggle_title">Hanya aman (mTLS · 3243)</string>
+    <string name="secure_toggle_subtitle">Nonaktifkan TCP 3240 &amp; pencarian; wajib sertifikat PC disetujui</string>
+    <string name="secure_phone_pin_label">Sidik jari SHA-256 ponsel</string>
+    <string name="secure_copy_pin">Salin SHA-256</string>
+    <string name="secure_approve_pc_label">Setujui SHA-256 PC</string>
+    <string name="secure_pc_pin_hint">Tempel 64 karakter heksa</string>
+    <string name="secure_approve_pc_btn">Setujui PC</string>
+    <string name="secure_approved_list_title">PC disetujui (%1$d)</string>
+    <string name="secure_no_approved_pcs">Belum ada PC disetujui.</string>
+    <string name="secure_revoke_pc">Cabut PC</string>
+    <string name="secure_rotate_key_btn">Ganti kunci &amp; cabut semua PC</string>
+    <string name="secure_status_mode_mtls">Mode hanya aman aktif (mTLS 1.3/1.2 TCP 3243).</string>
+    <string name="secure_status_mode_classic">Mode klasik aktif (TCP 3240 + LAN).</string>
+    <string name="secure_err_invalid_pin">SHA-256 tidak valid (64 karakter heksa).</string>
+    <string name="secure_status_pin_approved">PC disetujui: %1$s...</string>
+    <string name="secure_status_pin_revoked">PC dicabut: %1$s...</string>
+    <string name="secure_status_key_rotated">Kunci diganti dan semua PC dicabut.</string>
+    <string name="server_mode_mtls">Hanya aman · mTLS · 3243</string>
+    <string name="server_mode_classic">Klasik · TCP %1$d</string>
 </resources>

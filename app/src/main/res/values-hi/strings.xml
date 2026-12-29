@@ -193,4 +193,26 @@
     <string name="language_using_english">अंग्रेज़ी उपयोग में</string>
     <string name="language_switch_to_english">अंग्रेज़ी पर स्विच करें</string>
     <string name="language_switch_to_system">सिस्टम भाषा पर स्विच करें</string>
+
+    <!-- Mutual TLS Secure Pairing -->
+    <string name="secure_section_title">म्यूचुअल TLS सुरक्षित पेयरिंग</string>
+    <string name="secure_toggle_title">केवल सुरक्षित (mTLS · 3243)</string>
+    <string name="secure_toggle_subtitle">क्लासिक TCP 3240 और खोज बंद करें; स्वीकृत PC प्रमाणपत्र आवश्यक</string>
+    <string name="secure_phone_pin_label">फ़ोन SHA-256 फ़िंगरप्रिंट</string>
+    <string name="secure_copy_pin">SHA-256 कॉपी करें</string>
+    <string name="secure_approve_pc_label">PC SHA-256 स्वीकृत करें</string>
+    <string name="secure_pc_pin_hint">64 हेक्स अक्षर पेस्ट करें</string>
+    <string name="secure_approve_pc_btn">PC स्वीकृत करें</string>
+    <string name="secure_approved_list_title">स्वीकृत PC (%1$d)</string>
+    <string name="secure_no_approved_pcs">अभी कोई PC स्वीकृत नहीं है।</string>
+    <string name="secure_revoke_pc">PC रद्द करें</string>
+    <string name="secure_rotate_key_btn">फ़ोन कुंजी बदलें और सभी रद्द करें</string>
+    <string name="secure_status_mode_mtls">केवल सुरक्षित मोड चालू (TCP 3243 mTLS 1.3/1.2)।</string>
+    <string name="secure_status_mode_classic">क्लासिक मोड चालू (TCP 3240 + LAN खोज)।</string>
+    <string name="secure_err_invalid_pin">अमान्य SHA-256 फ़िंगरप्रिंट (64 हेक्स अंक चाहिए)।</string>
+    <string name="secure_status_pin_approved">PC स्वीकृत: %1$s...</string>
+    <string name="secure_status_pin_revoked">PC रद्द: %1$s...</string>
+    <string name="secure_status_key_rotated">कुंजी बदल दी गई और सभी PC रद्द कर दिए गए।</string>
+    <string name="server_mode_mtls">केवल सुरक्षित · mTLS · 3243</string>
+    <string name="server_mode_classic">क्लासिक · TCP %1$d</string>
 </resources>

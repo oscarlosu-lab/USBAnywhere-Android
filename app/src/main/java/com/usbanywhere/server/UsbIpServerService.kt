@@ -20,6 +20,10 @@ import androidx.core.app.NotificationCompat
 import com.usbanywhere.MainActivity
 import com.usbanywhere.data.ServerRuntimeStats
 import com.usbanywhere.protocol.UsbIpConstants
+import com.usbanywhere.security.AndroidServerIdentityStore
+import com.usbanywhere.security.PinFormatter
+import com.usbanywhere.security.SecureTlsUsbServer
+import com.usbanywhere.security.TlsSocketFactoryHelper
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -55,6 +59,8 @@ class UsbIpServerService : Service() {
         const val ACTION_START = "com.usbanywhere.server.START"
         const val ACTION_STOP  = "com.usbanywhere.server.STOP"
         const val ACTION_DISCONNECT_CLIENTS = "com.usbanywhere.server.DISCONNECT_CLIENTS"
+        const val ACTION_DISCONNECT_PIN = "com.usbanywhere.server.DISCONNECT_PIN"
+        const val EXTRA_PIN = "extra_pin"
 
         fun hasAudioClassDevice(devices: List<com.usbanywhere.data.UsbExportedDevice>): Boolean =
             devices.any { it.deviceClass == 0x01 || it.interfaces.any { i -> i.interfaceClass == 0x01 } }
@@ -93,9 +99,20 @@ class UsbIpServerService : Service() {
                 context.startService(intent)
             } catch (_: Exception) {}
         }
+
+        fun disconnectClientPin(context: Context, pin: String) {
+            val intent = Intent(context, UsbIpServerService::class.java).apply {
+                action = ACTION_DISCONNECT_PIN
+                putExtra(EXTRA_PIN, pin)
+            }
+            try {
+                context.startService(intent)
+            } catch (_: Exception) {}
+        }
     }
 
     private var serverSocket: ServerSocket? = null
+    private var secureTlsServer: SecureTlsUsbServer? = null
     private var acceptJob: Job? = null
     private var statsJob: Job? = null
     private var udpResponderJob: Job? = null
@@ -139,6 +156,14 @@ class UsbIpServerService : Service() {
                 disconnectClients()
                 return START_STICKY
             }
+            ACTION_DISCONNECT_PIN -> {
+                val pin = intent.getStringExtra(EXTRA_PIN)
+                if (!pin.isNullOrBlank()) {
+                    secureTlsServer?.disconnectPin(pin)
+                }
+                updateClientCount()
+                return START_STICKY
+            }
             ACTION_START, null -> {
                 startForegroundNotification()
                 acquireLocks()
@@ -179,9 +204,15 @@ class UsbIpServerService : Service() {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) PendingIntent.FLAG_IMMUTABLE else 0
         )
 
+        val activePort = if (AndroidServerIdentityStore(applicationContext).isSecureOnlyEnabled()) {
+            TlsSocketFactoryHelper.TLS_PORT
+        } else {
+            com.usbanywhere.data.AppPreferences.getServerPort(applicationContext)
+        }
+
         val notification: Notification = NotificationCompat.Builder(this, CHANNEL_ID)
             .setContentTitle(getString(R.string.notif_server_active_title))
-            .setContentText(getString(R.string.notif_server_active_text, UsbIpConstants.DEFAULT_PORT))
+            .setContentText(getString(R.string.notif_server_active_text, activePort))
             .setSmallIcon(android.R.drawable.stat_sys_upload)
             .setContentIntent(pendingIntent)
             .setOngoing(true)
@@ -244,7 +275,61 @@ class UsbIpServerService : Service() {
     }
 
     private fun startServer() {
-        if (serverSocket != null && !serverSocket!!.isClosed) return
+        if ((serverSocket != null && !serverSocket!!.isClosed) || secureTlsServer != null) return
+
+        val identityStore = AndroidServerIdentityStore(applicationContext)
+        if (identityStore.isSecureOnlyEnabled()) {
+            acceptJob = serviceScope.launch {
+                try {
+                    val identity = identityStore.getOrCreateIdentity()
+                    val bindAddr = resolveBindInetAddress()
+                    val tlsPort = TlsSocketFactoryHelper.TLS_PORT
+                    val localIp = bindAddr?.hostAddress ?: getLocalIpAddress()
+                    val server = SecureTlsUsbServer(
+                        identity = identity,
+                        approvedPinsProvider = { identityStore.getApprovedClientPins() },
+                        bindAddress = bindAddr?.hostAddress,
+                        port = tlsPort,
+                        workerFactory = { sslSocket, _ ->
+                            val worker = UsbIpServerWorker(
+                                socket = sslSocket,
+                                hostManager = UsbHostManager.get(applicationContext),
+                                onPacketTransferred = { packets, bytes ->
+                                    totalPackets.addAndGet(packets)
+                                    totalBytes.addAndGet(bytes)
+                                },
+                                onClientDisconnected = { deadWorker ->
+                                    activeWorkers.remove(deadWorker)
+                                    updateClientCount()
+                                },
+                                sessionRegistry = sessionRegistry
+                            )
+                            activeWorkers.add(worker)
+                            updateClientCount()
+                            worker
+                        }
+                    )
+                    secureTlsServer = server
+                    server.start()
+                    _serverStats.value = ServerRuntimeStats(
+                        isRunning = true,
+                        listeningIp = localIp,
+                        listeningPort = server.localPort,
+                        activeClientsCount = 0
+                    )
+                    Log.i(TAG, "USBAnywhere Secure mTLS Server started on $localIp:${server.localPort} (pin=${PinFormatter.shortPreview(identity.pinSha256)}...)")
+                    startStatsMonitor(localIp)
+                } catch (e: Exception) {
+                    Log.e(TAG, "Secure mTLS server error: ${e.message}")
+                    secureTlsServer = null
+                    _serverStats.value = _serverStats.value.copy(
+                        isRunning = false,
+                        lastError = e.message
+                    )
+                }
+            }
+            return
+        }
 
         acceptJob = serviceScope.launch {
             try {
@@ -586,6 +671,10 @@ class UsbIpServerService : Service() {
             tcpControlSocket?.close()
         } catch (_: Exception) {}
         tcpControlSocket = null
+        try {
+            secureTlsServer?.close()
+        } catch (_: Exception) {}
+        secureTlsServer = null
         acceptJob?.cancel()
         statsJob?.cancel()
         for (w in activeWorkers) {

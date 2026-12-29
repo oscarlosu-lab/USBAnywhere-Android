@@ -193,4 +193,26 @@
     <string name="language_using_english">استخدام الإنجليزية</string>
     <string name="language_switch_to_english">التبديل إلى الإنجليزية</string>
     <string name="language_switch_to_system">التبديل إلى لغة النظام</string>
+
+    <!-- Mutual TLS Secure Pairing -->
+    <string name="secure_section_title">اقتران آمن TLS متبادل</string>
+    <string name="secure_toggle_title">آمن فقط (mTLS · 3243)</string>
+    <string name="secure_toggle_subtitle">تعطيل TCP 3240 التقليدي والاكتشاف؛ يتطلب شهادة حاسوب معتمدة</string>
+    <string name="secure_phone_pin_label">بصمة الهاتف SHA-256</string>
+    <string name="secure_copy_pin">نسخ SHA-256</string>
+    <string name="secure_approve_pc_label">اعتماد بصمة الحاسوب SHA-256</string>
+    <string name="secure_pc_pin_hint">ألصق 64 رمزاً ست عشرياً</string>
+    <string name="secure_approve_pc_btn">اعتماد الحاسوب</string>
+    <string name="secure_approved_list_title">الحواسيب المعتمدة (%1$d)</string>
+    <string name="secure_no_approved_pcs">لا توجد حواسيب معتمدة بعد.</string>
+    <string name="secure_revoke_pc">إلغاء اعتماد الحاسوب</string>
+    <string name="secure_rotate_key_btn">تدوير مفتاح الهاتف وإلغاء الجميع</string>
+    <string name="secure_status_mode_mtls">تم تفعيل الوضع الآمن فقط (TCP 3243 mTLS 1.3/1.2).</string>
+    <string name="secure_status_mode_classic">تم تفعيل الوضع التقليدي (TCP 3240 + اكتشاف LAN).</string>
+    <string name="secure_err_invalid_pin">بصمة SHA-256 غير صالحة (مطلوب 64 خانة).</string>
+    <string name="secure_status_pin_approved">تم اعتماد الحاسوب: %1$s...</string>
+    <string name="secure_status_pin_revoked">تم إلغاء الحاسوب: %1$s...</string>
+    <string name="secure_status_key_rotated">تم تدوير المفتاح وإلغاء جميع الحواسيب.</string>
+    <string name="server_mode_mtls">آمن فقط · mTLS · 3243</string>
+    <string name="server_mode_classic">تقليدي · TCP %1$d</string>
 </resources>

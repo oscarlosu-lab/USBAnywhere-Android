@@ -299,6 +299,15 @@ fun ServerStatusHeroCard(
                 }
             }
 
+            Spacer(modifier = Modifier.height(8.dp))
+            val modeContext = LocalContext.current
+            val isSecureMode = remember(stats.isRunning, stats.listeningPort) {
+                com.usbanywhere.security.AndroidServerIdentityStore(modeContext).isSecureOnlyEnabled()
+            }
+            BadgeText(
+                text = if (isSecureMode) stringResource(R.string.server_mode_mtls) else stringResource(R.string.server_mode_classic, if (stats.isRunning) stats.listeningPort else com.usbanywhere.data.AppPreferences.getServerPort(modeContext)),
+                color = if (isSecureMode) NeonGreen else NeonCyan
+            )
             Spacer(modifier = Modifier.height(10.dp))
             Row(
                 modifier = Modifier.fillMaxWidth(),

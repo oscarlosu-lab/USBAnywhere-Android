@@ -193,4 +193,26 @@
     <string name="language_using_english">Usando inglês</string>
     <string name="language_switch_to_english">Mudar para inglês</string>
     <string name="language_switch_to_system">Mudar para idioma do sistema</string>
+
+    <!-- Mutual TLS Secure Pairing -->
+    <string name="secure_section_title">PAREAMENTO SEGURO TLS MÚTUO</string>
+    <string name="secure_toggle_title">Somente seguro (mTLS · 3243)</string>
+    <string name="secure_toggle_subtitle">Desativa TCP 3240 e descoberta; exige certificado aprovado do PC</string>
+    <string name="secure_phone_pin_label">Impressão digital SHA-256 do celular</string>
+    <string name="secure_copy_pin">Copiar SHA-256</string>
+    <string name="secure_approve_pc_label">Aprovar SHA-256 do PC</string>
+    <string name="secure_pc_pin_hint">Cole 64 caracteres hexadecimais</string>
+    <string name="secure_approve_pc_btn">Aprovar PC</string>
+    <string name="secure_approved_list_title">PCs aprovados (%1$d)</string>
+    <string name="secure_no_approved_pcs">Nenhum PC aprovado ainda.</string>
+    <string name="secure_revoke_pc">Revogar PC</string>
+    <string name="secure_rotate_key_btn">Trocar chave e revogar todos</string>
+    <string name="secure_status_mode_mtls">Somente seguro ativado (mTLS 1.3/1.2 em TCP 3243).</string>
+    <string name="secure_status_mode_classic">Modo clássico ativado (TCP 3240 + busca LAN).</string>
+    <string name="secure_err_invalid_pin">SHA-256 inválido (64 dígitos hex necessários).</string>
+    <string name="secure_status_pin_approved">PC aprovado: %1$s...</string>
+    <string name="secure_status_pin_revoked">PC revogado: %1$s...</string>
+    <string name="secure_status_key_rotated">Chave trocada e todos os PCs revogados.</string>
+    <string name="server_mode_mtls">Somente seguro · mTLS · 3243</string>
+    <string name="server_mode_classic">Clássico · TCP %1$d</string>
 </resources>

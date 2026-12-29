@@ -193,4 +193,26 @@
     <string name="language_using_english">Utilisation de l\'anglais</string>
     <string name="language_switch_to_english">Passer à l\'anglais</string>
     <string name="language_switch_to_system">Passer à la langue du système</string>
+
+    <!-- Mutual TLS Secure Pairing -->
+    <string name="secure_section_title">APPARIEMENT SÉCURISÉ TLS MUTUEL</string>
+    <string name="secure_toggle_title">Sécurisé uniquement (mTLS · 3243)</string>
+    <string name="secure_toggle_subtitle">Désactive TCP 3240 et la découverte ; exige un certificat PC approuvé</string>
+    <string name="secure_phone_pin_label">Empreinte SHA-256 du téléphone</string>
+    <string name="secure_copy_pin">Copier SHA-256</string>
+    <string name="secure_approve_pc_label">Approuver l\'empreinte SHA-256 du PC</string>
+    <string name="secure_pc_pin_hint">Collez 64 caractères hexadécimaux</string>
+    <string name="secure_approve_pc_btn">Approuver le PC</string>
+    <string name="secure_approved_list_title">PC approuvés (%1$d)</string>
+    <string name="secure_no_approved_pcs">Aucun PC approuvé.</string>
+    <string name="secure_revoke_pc">Révoquer le PC</string>
+    <string name="secure_rotate_key_btn">Renouveler la clé et tout révoquer</string>
+    <string name="secure_status_mode_mtls">Mode sécurisé actif (mTLS 1.3/1.2 sur TCP 3243).</string>
+    <string name="secure_status_mode_classic">Mode classique actif (TCP 3240 + découverte LAN).</string>
+    <string name="secure_err_invalid_pin">Empreinte SHA-256 invalide (64 hex requis).</string>
+    <string name="secure_status_pin_approved">PC approuvé : %1$s...</string>
+    <string name="secure_status_pin_revoked">PC révoqué : %1$s...</string>
+    <string name="secure_status_key_rotated">Clé renouvelée et tous les PC révoqués.</string>
+    <string name="server_mode_mtls">Sécurisé · mTLS · 3243</string>
+    <string name="server_mode_classic">Classique · TCP %1$d</string>
 </resources>

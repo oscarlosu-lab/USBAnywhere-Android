@@ -193,4 +193,26 @@
     <string name="language_using_english">Используется английский</string>
     <string name="language_switch_to_english">Переключить на английский</string>
     <string name="language_switch_to_system">Переключить на язык системы</string>
+
+    <!-- Mutual TLS Secure Pairing -->
+    <string name="secure_section_title">ЗАЩИЩЁННОЕ СОПРЯЖЕНИЕ MTLS</string>
+    <string name="secure_toggle_title">Только защищённый (mTLS · 3243)</string>
+    <string name="secure_toggle_subtitle">Отключает TCP 3240 и поиск; требует сертификат ПК</string>
+    <string name="secure_phone_pin_label">Отпечаток SHA-256 телефона</string>
+    <string name="secure_copy_pin">Копировать SHA-256</string>
+    <string name="secure_approve_pc_label">Одобрить SHA-256 ПК</string>
+    <string name="secure_pc_pin_hint">Вставьте 64 шестнадцатеричных символа</string>
+    <string name="secure_approve_pc_btn">Одобрить ПК</string>
+    <string name="secure_approved_list_title">Одобренные ПК (%1$d)</string>
+    <string name="secure_no_approved_pcs">Одобренных ПК пока нет.</string>
+    <string name="secure_revoke_pc">Отозвать ПК</string>
+    <string name="secure_rotate_key_btn">Сменить ключ и отозвать все ПК</string>
+    <string name="secure_status_mode_mtls">Включён защищённый режим (mTLS 1.3/1.2, TCP 3243).</string>
+    <string name="secure_status_mode_classic">Включён классический режим (TCP 3240 + LAN).</string>
+    <string name="secure_err_invalid_pin">Неверный SHA-256 (нужно 64 hex-символа).</string>
+    <string name="secure_status_pin_approved">ПК одобрен: %1$s...</string>
+    <string name="secure_status_pin_revoked">ПК отозван: %1$s...</string>
+    <string name="secure_status_key_rotated">Ключ обновлён, все ПК отозваны.</string>
+    <string name="server_mode_mtls">Только защищённый · mTLS · 3243</string>
+    <string name="server_mode_classic">Классический · TCP %1$d</string>
 </resources>

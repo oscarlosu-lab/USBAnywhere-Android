@@ -193,4 +193,26 @@
     <string name="language_using_english">İngilizce kullanılıyor</string>
     <string name="language_switch_to_english">İngilizceye geç</string>
     <string name="language_switch_to_system">Sistem diline geç</string>
+
+    <!-- Mutual TLS Secure Pairing -->
+    <string name="secure_section_title">KARŞILIKLI TLS GÜVENLİ EŞLEŞTİRME</string>
+    <string name="secure_toggle_title">Yalnızca güvenli (mTLS · 3243)</string>
+    <string name="secure_toggle_subtitle">Klasik TCP 3240 ve keşfi kapatır; onaylı PC sertifikası ister</string>
+    <string name="secure_phone_pin_label">Telefon SHA-256 parmak izi</string>
+    <string name="secure_copy_pin">SHA-256 kopyala</string>
+    <string name="secure_approve_pc_label">PC SHA-256 onayla</string>
+    <string name="secure_pc_pin_hint">64 onaltılık karakter yapıştırın</string>
+    <string name="secure_approve_pc_btn">PC onayla</string>
+    <string name="secure_approved_list_title">Onaylı PC\'ler (%1$d)</string>
+    <string name="secure_no_approved_pcs">Henüz onaylı PC yok.</string>
+    <string name="secure_revoke_pc">PC iptal et</string>
+    <string name="secure_rotate_key_btn">Anahtarı yenile ve tümünü iptal et</string>
+    <string name="secure_status_mode_mtls">Yalnızca güvenli mod etkin (TCP 3243 mTLS 1.3/1.2).</string>
+    <string name="secure_status_mode_classic">Klasik mod etkin (TCP 3240 + LAN keşif).</string>
+    <string name="secure_err_invalid_pin">Geçersiz SHA-256 (64 hex karakter gerekli).</string>
+    <string name="secure_status_pin_approved">PC onaylandı: %1$s...</string>
+    <string name="secure_status_pin_revoked">PC iptal edildi: %1$s...</string>
+    <string name="secure_status_key_rotated">Anahtar yenilendi ve tüm PC\'ler iptal edildi.</string>
+    <string name="server_mode_mtls">Güvenli · mTLS · 3243</string>
+    <string name="server_mode_classic">Klasik · TCP %1$d</string>
 </resources>

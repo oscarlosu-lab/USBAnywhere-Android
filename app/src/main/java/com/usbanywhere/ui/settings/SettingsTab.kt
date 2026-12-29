@@ -108,6 +108,10 @@ fun SettingsTab(viewModel: SettingsViewModel) {
     val diagnosticExportStatus by viewModel.diagnosticExportStatus.collectAsStateWithLifecycle()
     val rememberedDevices by viewModel.rememberedDevices.collectAsStateWithLifecycle()
     val isNativeUsbfsAvailable by viewModel.isNativeUsbfsAvailable.collectAsStateWithLifecycle()
+    val secureOnlyEnabled by viewModel.secureOnlyEnabled.collectAsStateWithLifecycle()
+    val serverPin by viewModel.serverPin.collectAsStateWithLifecycle()
+    val approvedClientPins by viewModel.approvedClientPins.collectAsStateWithLifecycle()
+    val securePairingStatus by viewModel.securePairingStatus.collectAsStateWithLifecycle()
     val context = LocalContext.current
 
     LaunchedEffect(Unit) {
@@ -137,6 +141,30 @@ fun SettingsTab(viewModel: SettingsViewModel) {
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
+        // Section: Mutual TLS Secure Pairing
+        item {
+            Text(
+                text = stringResource(R.string.secure_section_title),
+                color = Color.White,
+                fontSize = 13.sp,
+                fontWeight = FontWeight.Bold,
+                letterSpacing = 1.sp
+            )
+        }
+
+        item {
+            SecurePairingCard(
+                secureOnlyEnabled = secureOnlyEnabled,
+                serverPin = serverPin,
+                approvedPins = approvedClientPins,
+                statusMessage = securePairingStatus,
+                onToggleSecureOnly = { viewModel.toggleSecureOnly(it) },
+                onApprovePin = { viewModel.approveClientPin(it) },
+                onRevokePin = { viewModel.revokeClientPin(it) },
+                onRotateIdentity = { viewModel.rotatePhoneIdentityAndRevokeAll() }
+            )
+        }
+
         // Section: Esports & Performance Tuning
         item {
             Text(

@@ -34,7 +34,10 @@ data class DiagnosticSnapshot(
     val kioskMode: Boolean,
     val usbDevicesSummary: List<String>,
     val appLogs: List<String>,
-    val logcatLines: List<String> = emptyList()
+    val logcatLines: List<String> = emptyList(),
+    val secureOnlyMode: Boolean = false,
+    val approvedClientCount: Int = 0,
+    val serverPinPreview: String = ""
 )
 
 object AndroidDiagnosticsExporter {
@@ -48,6 +51,7 @@ object AndroidDiagnosticsExporter {
         sb.appendLine("Android: ${snapshot.androidVersion} (API ${snapshot.sdkInt})")
         sb.appendLine("Root Available: ${snapshot.isRootAvailable}")
         sb.appendLine("Server Port: ${snapshot.serverPort} | Sunshine Port: ${snapshot.sunshinePort}")
+        sb.appendLine("Secure Pairing (mTLS): secureOnly=${snapshot.secureOnlyMode}, approvedClients=${snapshot.approvedClientCount}, serverPin=${snapshot.serverPinPreview.ifBlank { "(none)" }}")
         sb.appendLine("Bind Address: ${snapshot.bindAddress.ifBlank { "0.0.0.0 (All)" }}")
         sb.appendLine(
             "Flags: esports8000Hz=${snapshot.esports8000Hz}, keepAwake=${snapshot.keepAwake}, " +

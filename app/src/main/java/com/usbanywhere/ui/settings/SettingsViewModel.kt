@@ -11,7 +11,10 @@ import com.usbanywhere.data.RememberedUsbDevice
 import com.usbanywhere.data.SharedDeviceHistory
 import com.usbanywhere.diagnostics.AndroidDiagnosticsExporter
 import com.usbanywhere.diagnostics.DiagnosticSnapshot
+import com.usbanywhere.security.AndroidServerIdentityStore
+import com.usbanywhere.security.PinFormatter
 import com.usbanywhere.server.NativeUsbfsBridge
+import com.usbanywhere.server.UsbIpServerService
 import com.usbanywhere.update.AndroidUpdateChecker
 import com.usbanywhere.update.UpdateCheckResult
 import kotlinx.coroutines.Dispatchers
@@ -87,6 +90,21 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
     private val _rememberedDevices = MutableStateFlow(deviceHistory.listAll())
     val rememberedDevices: StateFlow<List<RememberedUsbDevice>> = _rememberedDevices.asStateFlow()
 
+    private val identityStore = AndroidServerIdentityStore(context)
+    private val _secureOnlyEnabled = MutableStateFlow(identityStore.isSecureOnlyEnabled())
+    val secureOnlyEnabled: StateFlow<Boolean> = _secureOnlyEnabled.asStateFlow()
+
+    private val _serverPin = MutableStateFlow(
+        try { identityStore.getOrCreateIdentity().pinSha256 } catch (_: Exception) { "" }
+    )
+    val serverPin: StateFlow<String> = _serverPin.asStateFlow()
+
+    private val _approvedClientPins = MutableStateFlow(identityStore.getApprovedClientPins().toList().sorted())
+    val approvedClientPins: StateFlow<List<String>> = _approvedClientPins.asStateFlow()
+
+    private val _securePairingStatus = MutableStateFlow<String?>(null)
+    val securePairingStatus: StateFlow<String?> = _securePairingStatus.asStateFlow()
+
     val isNativeUsbfsAvailable: StateFlow<Boolean> =
         MutableStateFlow(NativeUsbfsBridge.isAvailable).asStateFlow()
 
@@ -117,6 +135,56 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
         deviceHistory.clear()
         _rememberedDevices.value = emptyList()
         addLog("Cleared all remembered USB devices")
+    }
+
+    fun toggleSecureOnly(enabled: Boolean) {
+        identityStore.setSecureOnlyEnabled(enabled)
+        _secureOnlyEnabled.value = enabled
+        if (UsbIpServerService.serverStats.value.isRunning) {
+            UsbIpServerService.stopService(context)
+            UsbIpServerService.startService(context)
+        }
+        _securePairingStatus.value = if (enabled) {
+            context.getString(R.string.secure_status_mode_mtls)
+        } else {
+            context.getString(R.string.secure_status_mode_classic)
+        }
+        addLog("Secure-only mTLS mode set to $enabled")
+    }
+
+    fun approveClientPin(raw: String) {
+        val norm = identityStore.approveClientPin(raw)
+        if (norm == null) {
+            _securePairingStatus.value = context.getString(R.string.secure_err_invalid_pin)
+            return
+        }
+        _approvedClientPins.value = identityStore.getApprovedClientPins().toList().sorted()
+        _securePairingStatus.value = context.getString(R.string.secure_status_pin_approved, PinFormatter.shortPreview(norm))
+        addLog("Approved PC mTLS pin ${PinFormatter.shortPreview(norm)}...")
+    }
+
+    fun revokeClientPin(pin: String) {
+        if (identityStore.revokeClientPin(pin)) {
+            UsbIpServerService.disconnectClientPin(context, pin)
+            _approvedClientPins.value = identityStore.getApprovedClientPins().toList().sorted()
+            _securePairingStatus.value = context.getString(R.string.secure_status_pin_revoked, PinFormatter.shortPreview(pin))
+            addLog("Revoked PC mTLS pin ${PinFormatter.shortPreview(pin)}...")
+        }
+    }
+
+    fun rotatePhoneIdentityAndRevokeAll() {
+        viewModelScope.launch(Dispatchers.IO) {
+            val fresh = identityStore.rotateIdentity()
+            UsbIpServerService.disconnectAllClients(context)
+            _serverPin.value = fresh.pinSha256
+            _approvedClientPins.value = emptyList()
+            _securePairingStatus.value = context.getString(R.string.secure_status_key_rotated)
+            addLog("Rotated Android mTLS key (pin=${PinFormatter.shortPreview(fresh.pinSha256)}...) and revoked all PCs")
+            if (UsbIpServerService.serverStats.value.isRunning && _secureOnlyEnabled.value) {
+                UsbIpServerService.stopService(context)
+                UsbIpServerService.startService(context)
+            }
+        }
     }
 
     private fun checkRootAccess() {
@@ -282,7 +350,10 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
             kioskMode = _isKioskModeEnabled.value,
             usbDevicesSummary = usbDevices,
             appLogs = _logs.value,
-            logcatLines = logcatLines
+            logcatLines = logcatLines,
+            secureOnlyMode = _secureOnlyEnabled.value,
+            approvedClientCount = _approvedClientPins.value.size,
+            serverPinPreview = _serverPin.value.take(12).let { if (it.isNotEmpty()) "$it..." else "" }
         )
     }
 
