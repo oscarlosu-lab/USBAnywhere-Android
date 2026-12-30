@@ -101,7 +101,7 @@ curl.exe http://<ANDROID_TV_IP>:3242/api/status
 
 ---
 
-## 🔒 Multi-Provider Handoff, `UA2:` Pairing & Webhook Auth (`v3.5.0`)
+## 🔒 Multi-Provider Handoff, `UA2:` Pairing & Webhook Auth (`v4.0.0`)
 
 - **Multi-Provider Support (`?provider=...`)**: `SunshineHandoffServer` (`port 3242`) and `SunshineHandoffManager` recognize **Sunshine, Apollo, Vibeshine, Vibepollo, Parsec, and Steam Remote Play** and respect per-device `DeviceHandoffPolicy` (`Local` / `Stream Only` / `Always PC`).
 - **`UA2:` 6-Digit Pairing & Pinned TLS**: Pair directly from Windows/Linux clients via 6-digit code or `UA2:` QR token with certificate-pinned TLS.

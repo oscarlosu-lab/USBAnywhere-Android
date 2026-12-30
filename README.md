@@ -226,6 +226,15 @@ app/src/main/
 
 ---
 
+
+## 📸 Screenshots (v4.0.0)
+
+| Android USB Server | mTLS 1.3 Secure Pairing | 8000 Hz Esports Mode |
+|---|---|---|
+| ![USBAnywhere Android v4.0.0](docs/assets/captures/capture_01_android_server.png) | ![USBAnywhere Android v4.0.0 mTLS](docs/assets/captures/capture_02_android_mtls.png) | ![USBAnywhere Android v4.0.0 Esports](docs/assets/captures/capture_03_android_esports.png) |
+
+> **Key highlights in v4.0.0**: Mutual TLS 1.3/1.2 secure pairing (port 3243), persistent Auto-Share across replugs with remote BIND/UNBIND protection (#19), 8000 Hz Esports low-latency mode, 15 languages, and fully redacted ZIP diagnostics.
+
 ## 🙏 Credits
 
 - **[@MoisQT](https://github.com/MoisQT)** — Auto-Share persistence fix across USB/IP `BIND`/`UNBIND` and regression tests (`#19`).

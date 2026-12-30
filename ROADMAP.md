@@ -128,16 +128,16 @@ flowchart TD
 
 ---
 
-## 🟢 Phase 5: UVC Permissions, Horizon OS Support, Webhook Security & Dynamic Inventory (`v3.3.2` – `v3.4.1`)
+## 🟢 Phase 5: UVC Permissions, Horizon OS Support, Webhook Security & Dynamic Inventory (`v4.0.0` – `v4.0.0`)
 
-- [x] **Meta Quest / Horizon OS `horizonos.permission.USB_CAMERA` Support (`v3.4.1`)**: Runtime detection in `UsbHostManager.resolveVideoDevicePermission()` so Horizon OS requests `USB_CAMERA` for external UVC devices without triggering spatial/avatar prompts.
-- [x] **UVC / HTC Vive Facial Tracker `CAMERA` Permission Chaining (`v3.3.2`)**: Runtime `CAMERA` permission gating for `USB_CLASS_VIDEO` devices on Android 10+.
-- [x] **Sunshine Webhook Token Auth & HTTP Header Bounds (`v3.4.0`)**: Optional `X-USBAnywhere-Token` / `Authorization: Bearer` authentication and bounded HTTP header parsing in `SunshineHandoffServer.kt`.
-- [x] **Dynamic TCP `3241` Inventory Parser (`v3.4.0`)**: Structured JSON inventory parsing (`DynamicInventoryParser.kt`) with 46/46 unit tests passing.
+- [x] **Meta Quest / Horizon OS `horizonos.permission.USB_CAMERA` Support (`v4.0.0`)**: Runtime detection in `UsbHostManager.resolveVideoDevicePermission()` so Horizon OS requests `USB_CAMERA` for external UVC devices without triggering spatial/avatar prompts.
+- [x] **UVC / HTC Vive Facial Tracker `CAMERA` Permission Chaining (`v4.0.0`)**: Runtime `CAMERA` permission gating for `USB_CLASS_VIDEO` devices on Android 10+.
+- [x] **Sunshine Webhook Token Auth & HTTP Header Bounds (`v4.0.0`)**: Optional `X-USBAnywhere-Token` / `Authorization: Bearer` authentication and bounded HTTP header parsing in `SunshineHandoffServer.kt`.
+- [x] **Dynamic TCP `3241` Inventory Parser (`v4.0.0`)**: Structured JSON inventory parsing (`DynamicInventoryParser.kt`) with 46/46 unit tests passing.
 
 ---
 
-## 🟢 Phase 6: Zero-Trust Pairing, Multi-Provider Streaming Handoff & 1-Click Updater (`v3.5.0`)
+## 🟢 Phase 6: Zero-Trust Pairing, Multi-Provider Streaming Handoff & 1-Click Updater (`v4.0.0`)
 
 - [x] **`UA2:` 6-Digit Pairing Token & QR (`WanMeshCard`)**: Generates a 6-digit pairing code, `UA2:` QR matrix, and pinned TLS 1.3 certificate fingerprint with one-tap code regeneration in `SettingsTab.kt`.
 - [x] **Multi-Provider Streaming Handoff & Per-Device Policy**: Recognizes `Apollo`, `Vibepollo`, `Vibeshine`, `Sunshine`, `Parsec`, and `Steam Remote Play` with a live provider pill badge (`SunshineHandoffCard` in `GamepadTesterTab.kt`) and per-device `DeviceHandoffPolicy` selector (`Local` / `Stream Only` / `Always PC`) persisted in `AppPreferences.kt`.

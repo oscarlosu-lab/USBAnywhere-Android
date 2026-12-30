@@ -187,6 +187,15 @@ La interfaz de usuario está desarrollada íntegramente en **Jetpack Compose Mat
 
 ---
 
+
+## 📸 Capturas Reales (v4.0.0)
+
+| Servidor USB Android | Emparejamiento mTLS 1.3 | Modo Esports 8000 Hz |
+|---|---|---|
+| ![USBAnywhere Android v4.0.0](docs/assets/captures/capture_01_android_server.png) | ![USBAnywhere Android v4.0.0 mTLS](docs/assets/captures/capture_02_android_mtls.png) | ![USBAnywhere Android v4.0.0 Esports](docs/assets/captures/capture_03_android_esports.png) |
+
+> **Novedades clave en v4.0.0**: Emparejamiento seguro mTLS 1.3/1.2 (puerto 3243), persistencia de Auto-Compartir tras reconexiones y protección BIND/UNBIND remota (#19), modo Esports 8000 Hz, 15 idiomas y diagnóstico ZIP completamente censurado.
+
 ## 🙏 Créditos
 
 - **[@MoisQT](https://github.com/MoisQT)** — Corrección de persistencia de Auto-Share ante `BIND`/`UNBIND` USB/IP y tests de regresión (`#19`).
