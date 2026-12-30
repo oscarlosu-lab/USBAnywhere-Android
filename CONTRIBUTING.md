@@ -1,5 +1,7 @@
 # Contributing to USBAnywhere-Android
 
+**🇬🇧 English** | [🇪🇸 Español](CONTRIBUTING_ES.md)
+
 Thank you for helping improve **USBAnywhere-Android**!
 
 ## Before You Start

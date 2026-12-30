@@ -198,7 +198,7 @@ app/src/main/
 
 ### Compilation Commands
 ```powershell
-# 1. Run unit test suite (71 tests)
+# 1. Run unit test suite (112 tests)
 .\gradlew.bat test
 
 # 2. Build Minified Signed Production APK (2.07 MB)
@@ -210,7 +210,7 @@ app/src/main/
 
 ### Automated Testing & Quality Gate
 ```powershell
-# Execute the full unit test suite (97 tests)
+# Execute the full unit test suite (112 tests)
 .\gradlew.bat test
 ```
 

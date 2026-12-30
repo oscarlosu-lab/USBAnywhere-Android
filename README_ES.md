@@ -162,17 +162,56 @@ La interfaz de usuario está desarrollada íntegramente en **Jetpack Compose Mat
 | **Gamepad** | 🎮 | Monitor de sondeo en vivo (Hz, jitter, mín/máx), simulador a 1000/8000 Hz, alternancia Sunshine y slots multijugador fijos. |
 | **Ajustes** | ⚙️ | Optimización de baja latencia (`TCP_NODELAY`, búfers circulares), arranque opcional en inicio/USB, modo kiosco y puertos (:3240, :3242). |
 
-## 🛠️ Compilación y Pruebas
+## 📁 Estructura del Código Fuente
 
+```text
+app/src/main/
+├── AndroidManifest.xml                  # Leanback, Non-Touch, USB Host, Foreground Service
+├── assets/
+│   └── usb_catalog.db                   # Base SQLite (3.427 fabricantes, 20.551 productos)
+├── java/com/usbanywhere/
+│   ├── MainActivity.kt                  # Host Compose edge-to-edge y control D-Pad
+│   ├── audio/                           # Puente de audio UAC2 y búfer de jitter
+│   ├── catalog/                         # Motor semántico de clasificación (SQLite)
+│   ├── client/                          # Cliente USB/IP (mDNS, UDP, roaming)
+│   ├── data/                            # Preferencias persistentes y modelos USB
+│   ├── gamepad/                         # Motor de pruebas y polling rate de gamepads
+│   ├── gaming/sunshine/                 # Webhook Sunshine (puerto 3242) y handoff
+│   ├── network/wan/                     # Tailscale/WireGuard WAN y QR
+│   ├── protocol/                        # Protocolo binario USB/IP estándar (RFC)
+│   ├── receiver/                        # Receptores opt-in de arranque y USB
+│   ├── security/                        # Fábrica TLS 1.3/1.2 y emparejamiento mTLS
+│   ├── server/                          # Servidor USB/IP sin root (puerto 3240)
+│   └── ui/                              # Jetpack Compose Material 3 (tema Cyber Neon)
+└── res/drawable/
+    └── tv_banner.xml                    # Banner Leanback 320x180 dp para Android TV
+```
+
+---
+
+## 🛠️ Compilación y Verificación
+
+### Requisitos previos
+- **JDK**: JDK 17+ o JDK 21 (Microsoft Hotspot)
+- **Android SDK**: Build Tools 35.0.0+, Platform API 35/36
+- **Gradle**: 8.9+ (wrapper incluido)
+
+### Comandos de compilación
 ```powershell
-# 1. Ejecutar las 71 pruebas unitarias
+# 1. Ejecutar suite de pruebas unitarias (112 pruebas)
 .\gradlew.bat test
 
-# 2. Generar APK Release minificado y firmado (2.07 MB)
+# 2. Compilar APK Release minificado y firmado
 .\gradlew.bat assembleRelease
 
-# 3. Generar Google Play App Bundle firmado (4.26 MB)
+# 3. Compilar Google Play App Bundle
 .\gradlew.bat bundleRelease
+```
+
+### Pruebas automatizadas y compuerta de calidad
+```powershell
+# Ejecutar suite completa de pruebas unitarias (112 pruebas)
+.\gradlew.bat test
 ```
 
 ---

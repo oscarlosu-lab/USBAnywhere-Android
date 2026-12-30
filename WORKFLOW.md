@@ -1,5 +1,7 @@
 # 🔄 USBAnywhere Android — Engineering Workflow & Quality Standards
 
+**🇬🇧 English** | [🇪🇸 Español](WORKFLOW_ES.md)
+
 > **Standard**: Professional Android Open-Source Engineering  
 > **Repository Target**: `https://github.com/oscarlosu-lab/USBAnywhere-Android`  
 > **Quality Standard**: 100% Compilation Pass + Automated Unit Tests + Live Staging Validation

@@ -1,5 +1,7 @@
 # 🗺️ USBAnywhere Android — Strategic Technical Roadmap
 
+**🇬🇧 English** | [🇪🇸 Español](ROADMAP_ES.md)
+
 > **Target Version**: v4.0.0 Stable  
 > **Orientation**: Community-driven (incorporating insights from r/UsbAnywhere, r/MoonlightStreaming, r/cloudygamer, r/simracing, and r/selfhosted)  
 > **Status**: Live & Published (`v4.0.0` Stable)
