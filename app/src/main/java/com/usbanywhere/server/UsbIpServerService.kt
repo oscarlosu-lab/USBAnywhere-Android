@@ -25,6 +25,8 @@ import com.usbanywhere.security.PinFormatter
 import com.usbanywhere.security.SecureTlsUsbServer
 import com.usbanywhere.security.TlsSocketFactoryHelper
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.cancelAndJoin
@@ -140,6 +142,8 @@ class UsbIpServerService : Service() {
 
     private val serviceScope = CoroutineScope(Dispatchers.IO)
     private val lifecycleMutex = Mutex()
+    @Volatile
+    private var stopping: Boolean = false
 
     private var wakeLock: PowerManager.WakeLock? = null
     private var wifiLock: WifiManager.WifiLock? = null
@@ -164,8 +168,15 @@ class UsbIpServerService : Service() {
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         when (intent?.action) {
             ACTION_STOP -> {
-                stopServer()
-                stopSelf()
+                stopping = true
+                serviceScope.launch(Dispatchers.IO) {
+                    lifecycleMutex.withLock {
+                        stopServerSuspended(releaseWakeAndNotif = true)
+                    }
+                    withContext(Dispatchers.Main) {
+                        stopSelf()
+                    }
+                }
                 return START_NOT_STICKY
             }
             ACTION_DISCONNECT_CLIENTS -> {
@@ -183,6 +194,7 @@ class UsbIpServerService : Service() {
                 return START_STICKY
             }
             ACTION_RESTART -> {
+                stopping = false
                 startForegroundNotification()
                 acquireLocks()
                 serviceScope.launch(Dispatchers.IO) {
@@ -193,6 +205,7 @@ class UsbIpServerService : Service() {
                 }
             }
             ACTION_START, null -> {
+                stopping = false
                 startForegroundNotification()
                 acquireLocks()
                 serviceScope.launch(Dispatchers.IO) {
@@ -206,8 +219,10 @@ class UsbIpServerService : Service() {
     }
 
     override fun onDestroy() {
+        stopping = true
         stopServer()
         releaseLocks()
+        serviceScope.cancel()
         super.onDestroy()
     }
 
@@ -307,7 +322,7 @@ class UsbIpServerService : Service() {
     }
 
     private fun startServer() {
-        if ((serverSocket != null && !serverSocket!!.isClosed) || secureTlsServer != null) return
+        if (stopping || (serverSocket != null && !serverSocket!!.isClosed) || secureTlsServer != null) return
 
         val identityStore = AndroidServerIdentityStore(applicationContext)
         if (identityStore.isSecureOnlyEnabled()) {
@@ -341,6 +356,10 @@ class UsbIpServerService : Service() {
                             worker
                         }
                     )
+                    if (!isActive || stopping) {
+                        try { server.close() } catch (_: Exception) {}
+                        return@launch
+                    }
                     secureTlsServer = server
                     server.start()
                     _serverStats.value = ServerRuntimeStats(
@@ -689,9 +708,11 @@ class UsbIpServerService : Service() {
 
     private suspend fun stopServerSuspended(releaseWakeAndNotif: Boolean = true) {
         unregisterNsdService()
-        stopUdpResponder()
+        val oldUdpJob = udpResponderJob
+        udpResponderJob = null
         val oldTcpJob = tcpControlJob
         tcpControlJob = null
+        stopUdpResponder()
         try { tcpControlSocket?.close() } catch (_: Exception) {}
         tcpControlSocket = null
         try { secureTlsServer?.close() } catch (_: Exception) {}
@@ -707,6 +728,7 @@ class UsbIpServerService : Service() {
         sessionRegistry.clearAll()
         try { serverSocket?.close() } catch (_: Exception) {}
         serverSocket = null
+        try { oldUdpJob?.cancelAndJoin() } catch (_: Exception) {}
         try { oldTcpJob?.cancelAndJoin() } catch (_: Exception) {}
         try { oldAcceptJob?.cancelAndJoin() } catch (_: Exception) {}
         try { oldStatsJob?.cancelAndJoin() } catch (_: Exception) {}

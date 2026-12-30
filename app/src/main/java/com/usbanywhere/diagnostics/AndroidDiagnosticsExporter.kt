@@ -52,7 +52,7 @@ object AndroidDiagnosticsExporter {
         sb.appendLine("Root Available: ${snapshot.isRootAvailable}")
         sb.appendLine("Server Port: ${snapshot.serverPort} | Sunshine Port: ${snapshot.sunshinePort}")
         sb.appendLine("Secure Pairing (mTLS): secureOnly=${snapshot.secureOnlyMode}, approvedClients=${snapshot.approvedClientCount}, serverPin=${snapshot.serverPinPreview.ifBlank { "(none)" }}")
-        sb.appendLine("Bind Address: ${snapshot.bindAddress.ifBlank { "0.0.0.0 (All)" }}")
+        sb.appendLine("Bind Address: ${if (snapshot.bindAddress.isBlank()) "0.0.0.0 (All)" else redactUsbSummaryEntry(snapshot.bindAddress)}")
         sb.appendLine(
             "Flags: esports8000Hz=${snapshot.esports8000Hz}, keepAwake=${snapshot.keepAwake}, " +
                 "autostartOnBoot=${snapshot.autostartOnBoot}, autostartOnUsb=${snapshot.autostartOnUsb}, kioskMode=${snapshot.kioskMode}"
@@ -62,16 +62,16 @@ object AndroidDiagnosticsExporter {
         if (snapshot.usbDevicesSummary.isEmpty()) {
             sb.appendLine("  (none)")
         } else {
-            snapshot.usbDevicesSummary.forEach { sb.appendLine("  $it") }
+            snapshot.usbDevicesSummary.forEach { sb.appendLine("  ${redactUsbSummaryEntry(it)}") }
         }
         sb.appendLine()
         sb.appendLine("Recent App Logs (${snapshot.appLogs.size}):")
-        snapshot.appLogs.take(150).forEach { sb.appendLine("  $it") }
+        snapshot.appLogs.take(150).forEach { sb.appendLine("  ${redactUsbSummaryEntry(it)}") }
         return sb.toString()
     }
 
     private val ipv4Regex = Regex("""\b(?:\d{1,3}\.){3}\d{1,3}\b""")
-    private val ipv6Regex = Regex("""(?i)\b(?:[0-9a-f]{1,4}:){2,}[0-9a-f]{0,4}\b""")
+    private val ipv6Regex = Regex("""(?i)(?:\b(?:[0-9a-f]{1,4}:){1,7}:(?:[0-9a-f]{1,4}(?::[0-9a-f]{1,4})*)?\b|\b(?:[0-9a-f]{1,4}:){3,}[0-9a-f]{1,4}\b)""")
     private val unixPathRegex = Regex("""(?<![A-Za-z0-9_])/(?:[A-Za-z0-9._-]+/)+[A-Za-z0-9._-]*""")
     private val windowsPathRegex = Regex("""[A-Za-z]:\\(?:[^\\|\r\n]+\\)*[^\\|\r\n]*""")
     private val serialFieldRegex = Regex("""(?i)\b(serial(?:_?number)?|sn)\s*[:=]\s*[^\s|,;]+""")
@@ -137,9 +137,9 @@ object AndroidDiagnosticsExporter {
             outputZip.delete()
         }
 
-        val summaryBytes = buildSummaryText(snapshot).toByteArray(Charsets.UTF_8)
-        val appLogsBytes = snapshot.appLogs.joinToString("\n").toByteArray(Charsets.UTF_8)
-        val logcatBytes = snapshot.logcatLines.joinToString("\n").toByteArray(Charsets.UTF_8)
+        val summaryBytes = redactUsbSummaryEntry(buildSummaryText(snapshot)).toByteArray(Charsets.UTF_8)
+        val appLogsBytes = snapshot.appLogs.joinToString("\n") { redactUsbSummaryEntry(it) }.toByteArray(Charsets.UTF_8)
+        val logcatBytes = snapshot.logcatLines.joinToString("\n") { redactUsbSummaryEntry(it) }.toByteArray(Charsets.UTF_8)
         val fingerprintBytes = buildHardwareFingerprintJson(snapshot).toByteArray(Charsets.UTF_8)
 
         ZipOutputStream(BufferedOutputStream(FileOutputStream(outputZip))).use { zos ->
