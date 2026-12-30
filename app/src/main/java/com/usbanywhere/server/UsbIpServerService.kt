@@ -594,20 +594,13 @@ class UsbIpServerService : Service() {
                                     }
                                     reply.toString()
                                 }
-                                "BIND" -> {
+                                "BIND", "UNBIND" -> {
                                     if (!isValidBusId(arg)) {
                                         org.json.JSONObject().put("status", "ERROR").put("busid", arg).put("message", "Invalid BusId").toString()
                                     } else {
-                                        hm.setDeviceShared(arg, true)
-                                        org.json.JSONObject().put("status", "OK").put("busid", arg).toString()
-                                    }
-                                }
-                                "UNBIND" -> {
-                                    if (!isValidBusId(arg)) {
-                                        org.json.JSONObject().put("status", "ERROR").put("busid", arg).put("message", "Invalid BusId").toString()
-                                    } else {
-                                        hm.setDeviceShared(arg, false)
-                                        org.json.JSONObject().put("status", "OK").put("busid", arg).toString()
+                                        val ok = hm.setTemporaryShare(arg, cmd == "BIND")
+                                        org.json.JSONObject().put("status", if (ok) "OK" else "DENIED")
+                                            .put("busid", arg).toString()
                                     }
                                 }
                                 "STATUS" -> {

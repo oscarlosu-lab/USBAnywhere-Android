@@ -36,7 +36,8 @@ data class UsbExportedDevice(
     var bytesTransferred: Long = 0,
     /** iManufacturer / iProduct a remote server read from the device (LIST "descriptor_names"). */
     val descriptorManufacturer: String = "",
-    val descriptorProduct: String = ""
+    val descriptorProduct: String = "",
+    val autoShare: Boolean = isShared
 ) {
     val identity: DeviceIdentity by lazy {
         UsbDeviceCatalog.resolve(

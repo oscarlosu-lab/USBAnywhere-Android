@@ -71,7 +71,7 @@ class ServerViewModel(application: Application) : AndroidViewModel(application) 
         val list = connectedDevices.value
         val dev = list.find { it.busId == busId }
         dev?.let {
-            hostManager.setDeviceShared(busId, !it.isShared)
+            hostManager.setDeviceShared(busId, !it.autoShare)
         }
     }
 }

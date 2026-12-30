@@ -437,7 +437,7 @@ fun OtgDeviceCard(
                 }
 
                 TvSwitch(
-                    checked = device.isShared,
+                    checked = device.autoShare,
                     onCheckedChange = { onToggleShare() },
                     colors = SwitchDefaults.colors(
                         checkedThumbColor = Color.Black,

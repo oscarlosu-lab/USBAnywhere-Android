@@ -161,6 +161,7 @@ class UsbHostManager private constructor(private val context: Context) {
     private val activeConnections = ConcurrentHashMap<String, UsbDeviceConnection>()
     private val claimedInterfaces = ConcurrentHashMap<String, MutableList<UsbInterface>>()
     private val sharedStates = ConcurrentHashMap<String, Boolean>()
+    private val temporarilyUnbound = ConcurrentHashMap.newKeySet<String>()
     private val descriptorCache = ConcurrentHashMap<String, DescriptorInfo>()
     private val deviceHistory = SharedDeviceHistory(context)
     /** busId -> (interface number -> current alternate setting) */
@@ -276,6 +277,7 @@ class UsbHostManager private constructor(private val context: Context) {
     /**
      * Scans currently connected OTG USB devices.
      */
+    @Synchronized
     fun refreshDevices() {
         val deviceList = try {
             _lastEnumerationError.value = null
@@ -303,6 +305,8 @@ class UsbHostManager private constructor(private val context: Context) {
                     sharedStates[busId] = it
                 }
             }
+
+            val autoShare = sharedStates.getOrDefault(busId, true)
 
             // Only alternate setting 0 counts as an interface (Android lists every alt setting)
             val interfaces = mutableListOf<UsbInterfaceInfo>()
@@ -343,12 +347,15 @@ class UsbHostManager private constructor(private val context: Context) {
                     interfaces = interfaces,
                     productName = prodName,
                     manufacturerName = mfgName,
-                    isShared = sharedStates.getOrDefault(busId, true),
+                    autoShare = autoShare,
+                    isShared = autoShare && busId !in temporarilyUnbound,
                     hasPermission = usbManager.hasPermission(usbDev),
                     isAttached = activeConnections.containsKey(busId)
                 )
             )
         }
+        temporarilyUnbound.retainAll(present)
+        sharedStates.keys.retainAll(present)
         descriptorCache.keys.retainAll(present)
         if (deviceErrors.keys.retainAll(present)) {
             _deviceErrors.value = deviceErrors.toMap()
@@ -446,7 +453,27 @@ class UsbHostManager private constructor(private val context: Context) {
         return usbManager.hasPermission(rawDev)
     }
 
+    /** Control commands affect only the current USB instance, never its remembered preference. */
+    @Synchronized
+    internal fun setTemporaryShare(busId: String, bind: Boolean): Boolean {
+        val device = findNativeDevice(busId) ?: return false
+        if (bind) {
+            if (sharedStates[busId] == false ||
+                deviceHistory.lookupAutoShare(device.vendorId, device.productId, safeSerial(device)) == false
+            ) return false
+            temporarilyUnbound.remove(busId)
+        } else {
+            // UNBIND has no session ID and could arrive after another client imported the device.
+            if (activeConnections.containsKey(busId)) return false
+            temporarilyUnbound.add(busId)
+        }
+        refreshDevices()
+        return true
+    }
+
+    @Synchronized
     fun setDeviceShared(busId: String, shared: Boolean) {
+        temporarilyUnbound.remove(busId)
         sharedStates[busId] = shared
         findNativeDevice(busId)?.let { dev ->
             deviceHistory.remember(
@@ -471,7 +498,7 @@ class UsbHostManager private constructor(private val context: Context) {
      */
     @Synchronized
     fun openDevice(busId: String, forceReopen: Boolean = false): UsbDeviceConnection? {
-        if (sharedStates.getOrDefault(busId, true).not()) {
+        if (sharedStates[busId] == false || busId in temporarilyUnbound) {
             Log.w(TAG, "Refusing to open device $busId: not shared")
             return null
         }
