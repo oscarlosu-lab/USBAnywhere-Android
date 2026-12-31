@@ -215,4 +215,9 @@
     <string name="secure_status_key_rotated">Clave del teléfono renovada y todos los PC revocados.</string>
     <string name="server_mode_mtls">Solo seguro · mTLS · 3243</string>
     <string name="server_mode_classic">Clásico · TCP %1$d</string>
+    <string name="update_banner_title">Nueva versión v%1$s disponible</string>
+    <string name="update_btn_now">Actualizar</string>
+    <string name="update_btn_postpone">24 h</string>
+    <string name="update_btn_skip">Omitir</string>
+    <string name="settings_auto_check_updates">Buscar actualizaciones automáticamente</string>
 </resources>

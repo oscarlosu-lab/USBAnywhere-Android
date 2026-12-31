@@ -62,4 +62,20 @@ class AndroidUpdateCheckerTest {
             tmpDir.deleteRecursively()
         }
     }
+
+    @Test
+    fun promptPolicyRespectsSnoozeSkipAndManualOverride() {
+        val now = 1_798_718_400_000L
+        val snooze = now + AndroidUpdateChecker.DEFAULT_POSTPONE_DURATION_MS
+        assertFalse(AndroidUpdateChecker.shouldPromptForUpdate("4.0.0", "4.1.0", true, "", snooze, now + 23L * 3600_000L, false))
+        assertTrue(AndroidUpdateChecker.shouldPromptForUpdate("4.0.0", "4.1.0", true, "", snooze, now + 24L * 3600_000L, false))
+        assertFalse(AndroidUpdateChecker.shouldPromptForUpdate("4.0.0", "v4.1.0", true, "4.1.0", 0L, now, false))
+        assertTrue(AndroidUpdateChecker.shouldPromptForUpdate("4.0.0", "v4.2.0", true, "4.1.0", 0L, now, false))
+        assertTrue(AndroidUpdateChecker.shouldPromptForUpdate("4.0.0", "v4.1.0", false, "4.1.0", snooze, now, true))
+        assertFalse(AndroidUpdateChecker.shouldRunAutomaticCheck(false, 0L, now))
+        assertTrue(AndroidUpdateChecker.shouldRunAutomaticCheck(true, 0L, now))
+        assertFalse(AndroidUpdateChecker.shouldRunAutomaticCheck(true, now - 11L * 3600_000L, now))
+        assertTrue(AndroidUpdateChecker.shouldRunAutomaticCheck(true, now - 12L * 3600_000L, now))
+        assertTrue(AndroidUpdateChecker.shouldRunAutomaticCheck(true, now + 3600_000L, now))
+    }
 }

@@ -215,4 +215,9 @@
     <string name="secure_status_key_rotated">Chave trocada e todos os PCs revogados.</string>
     <string name="server_mode_mtls">Somente seguro · mTLS · 3243</string>
     <string name="server_mode_classic">Clássico · TCP %1$d</string>
+    <string name="update_banner_title">Nova versão v%1$s disponível</string>
+    <string name="update_btn_now">Atualizar</string>
+    <string name="update_btn_postpone">24h</string>
+    <string name="update_btn_skip">Ignorar</string>
+    <string name="settings_auto_check_updates">Verificar atualizações automaticamente</string>
 </resources>

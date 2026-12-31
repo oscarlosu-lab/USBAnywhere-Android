@@ -25,6 +25,43 @@ object AndroidUpdateChecker {
     private const val CONNECT_TIMEOUT_MS = 10_000
     private const val READ_TIMEOUT_MS = 30_000
     private const val USER_AGENT = "USBAnywhere-Android-Updater/1.0"
+    const val DEFAULT_AUTO_CHECK_COOLDOWN_MS = 12L * 60L * 60L * 1000L
+    const val DEFAULT_POSTPONE_DURATION_MS = 24L * 60L * 60L * 1000L
+
+    fun normalizeVersion(raw: String?): String {
+        return raw.orEmpty().trim().removePrefix("v").removePrefix("V")
+    }
+
+    fun shouldRunAutomaticCheck(
+        autoCheckEnabled: Boolean,
+        lastCheckMs: Long,
+        nowMs: Long,
+        cooldownMs: Long = DEFAULT_AUTO_CHECK_COOLDOWN_MS
+    ): Boolean {
+        if (!autoCheckEnabled) return false
+        if (lastCheckMs <= 0L) return true
+        if (nowMs < lastCheckMs) return true
+        return (nowMs - lastCheckMs) >= cooldownMs
+    }
+
+    fun shouldPromptForUpdate(
+        currentVersion: String,
+        latestVersion: String,
+        autoCheckEnabled: Boolean,
+        skippedVersion: String,
+        snoozeUntilMs: Long,
+        nowMs: Long,
+        isManualCheck: Boolean
+    ): Boolean {
+        if (!isNewerVersion(currentVersion, latestVersion)) return false
+        if (isManualCheck) return true
+        if (!autoCheckEnabled) return false
+        if (snoozeUntilMs > 0L && nowMs < snoozeUntilMs) return false
+        val normSkipped = normalizeVersion(skippedVersion)
+        val normLatest = normalizeVersion(latestVersion)
+        if (normSkipped.isNotEmpty() && normSkipped.equals(normLatest, ignoreCase = true)) return false
+        return true
+    }
 
     fun isAllowedDownloadUrl(url: String?): Boolean {
         if (url.isNullOrBlank()) return false

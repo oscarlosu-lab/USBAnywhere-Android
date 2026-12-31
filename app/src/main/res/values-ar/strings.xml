@@ -215,4 +215,9 @@
     <string name="secure_status_key_rotated">تم تدوير المفتاح وإلغاء جميع الحواسيب.</string>
     <string name="server_mode_mtls">آمن فقط · mTLS · 3243</string>
     <string name="server_mode_classic">تقليدي · TCP %1$d</string>
+    <string name="update_banner_title">يتوفر الإصدار v%1$s</string>
+    <string name="update_btn_now">تحديث</string>
+    <string name="update_btn_postpone">24س</string>
+    <string name="update_btn_skip">تخطي</string>
+    <string name="settings_auto_check_updates">التحقق من التحديثات تلقائيًا</string>
 </resources>

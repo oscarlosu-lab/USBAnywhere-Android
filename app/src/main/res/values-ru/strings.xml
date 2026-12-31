@@ -215,4 +215,9 @@
     <string name="secure_status_key_rotated">Ключ обновлён, все ПК отозваны.</string>
     <string name="server_mode_mtls">Только защищённый · mTLS · 3243</string>
     <string name="server_mode_classic">Классический · TCP %1$d</string>
+    <string name="update_banner_title">Доступна версия v%1$s</string>
+    <string name="update_btn_now">Обновить</string>
+    <string name="update_btn_postpone">24ч</string>
+    <string name="update_btn_skip">Пропустить</string>
+    <string name="settings_auto_check_updates">Автоматически проверять обновления</string>
 </resources>

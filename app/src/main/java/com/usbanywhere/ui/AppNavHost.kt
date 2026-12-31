@@ -5,10 +5,15 @@ import com.usbanywhere.R
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import com.usbanywhere.ui.settings.UpdateUiState
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -77,6 +82,11 @@ fun AppNavHost(
 ) {
     var selectedTab by remember { mutableIntStateOf(0) }
     var focusedTab by remember { mutableIntStateOf(-1) }
+    val updateState by settingsViewModel.updateState.collectAsState()
+
+    LaunchedEffect(Unit) {
+        settingsViewModel.checkUpdatesAutomatically()
+    }
 
     TvFocusHighlight {
     Scaffold(
@@ -188,17 +198,55 @@ fun AppNavHost(
             }
         }
     ) { innerPadding ->
-        Box(
+        Column(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(innerPadding)
                 .background(DeepDarkBg)
         ) {
-            when (selectedTab) {
-                0 -> ServerTab(viewModel = serverViewModel)
-                1 -> ClientTab(viewModel = clientViewModel)
-                2 -> GamepadTesterTab()
-                3 -> SettingsTab(viewModel = settingsViewModel)
+            val available = updateState as? UpdateUiState.Available
+            if (available != null) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .background(Color(0xFF1A2A44))
+                        .padding(horizontal = 12.dp, vertical = 8.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = stringResource(R.string.update_banner_title, available.info.latestVersion),
+                        color = Color.White,
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        modifier = Modifier.weight(1f)
+                    )
+                    TextButton(
+                        onClick = { settingsViewModel.downloadAndInstallUpdate(available.info) },
+                        modifier = Modifier.tvFocusRing(RoundedCornerShape(8.dp), zoom = 1.0f)
+                    ) {
+                        Text(stringResource(R.string.update_btn_now), color = NeonGreen, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                    }
+                    TextButton(
+                        onClick = { settingsViewModel.postponeUpdate() },
+                        modifier = Modifier.tvFocusRing(RoundedCornerShape(8.dp), zoom = 1.0f)
+                    ) {
+                        Text(stringResource(R.string.update_btn_postpone), color = NeonCyan, fontSize = 11.sp)
+                    }
+                    TextButton(
+                        onClick = { settingsViewModel.skipUpdate(available.info.latestVersion) },
+                        modifier = Modifier.tvFocusRing(RoundedCornerShape(8.dp), zoom = 1.0f)
+                    ) {
+                        Text(stringResource(R.string.update_btn_skip), color = Color.LightGray, fontSize = 11.sp)
+                    }
+                }
+            }
+            Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
+                when (selectedTab) {
+                    0 -> ServerTab(viewModel = serverViewModel)
+                    1 -> ClientTab(viewModel = clientViewModel)
+                    2 -> GamepadTesterTab()
+                    3 -> SettingsTab(viewModel = settingsViewModel)
+                }
             }
         }
     }

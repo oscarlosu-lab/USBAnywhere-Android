@@ -215,4 +215,9 @@
     <string name="secure_status_key_rotated">कुंजी बदल दी गई और सभी PC रद्द कर दिए गए।</string>
     <string name="server_mode_mtls">केवल सुरक्षित · mTLS · 3243</string>
     <string name="server_mode_classic">क्लासिक · TCP %1$d</string>
+    <string name="update_banner_title">नया संस्करण v%1$s उपलब्ध</string>
+    <string name="update_btn_now">अपडेट करें</string>
+    <string name="update_btn_postpone">24घं</string>
+    <string name="update_btn_skip">छोड़ें</string>
+    <string name="settings_auto_check_updates">स्वतः अपडेट जांचें</string>
 </resources>

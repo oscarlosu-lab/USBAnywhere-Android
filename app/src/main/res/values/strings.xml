@@ -216,4 +216,9 @@
     <string name="secure_status_key_rotated">Phone key rotated and all PCs revoked.</string>
     <string name="server_mode_mtls">Secure only · mTLS · 3243</string>
     <string name="server_mode_classic">Classic · TCP %1$d</string>
+    <string name="update_banner_title">New version v%1$s available</string>
+    <string name="update_btn_now">Update now</string>
+    <string name="update_btn_postpone">Later (24h)</string>
+    <string name="update_btn_skip">Skip</string>
+    <string name="settings_auto_check_updates">Check for updates automatically</string>
 </resources>

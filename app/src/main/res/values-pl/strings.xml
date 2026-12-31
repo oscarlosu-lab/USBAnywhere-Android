@@ -215,4 +215,9 @@
     <string name="secure_status_key_rotated">Klucz zmieniony, wszystkie PC odwołane.</string>
     <string name="server_mode_mtls">Bezpieczny · mTLS · 3243</string>
     <string name="server_mode_classic">Klasyczny · TCP %1$d</string>
+    <string name="update_banner_title">Dostępna wersja v%1$s</string>
+    <string name="update_btn_now">Aktualizuj</string>
+    <string name="update_btn_postpone">24h</string>
+    <string name="update_btn_skip">Pomiń</string>
+    <string name="settings_auto_check_updates">Automatycznie sprawdzaj aktualizacje</string>
 </resources>

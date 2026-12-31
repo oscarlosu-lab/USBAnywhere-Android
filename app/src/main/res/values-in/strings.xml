@@ -215,4 +215,9 @@
     <string name="secure_status_key_rotated">Kunci diganti dan semua PC dicabut.</string>
     <string name="server_mode_mtls">Hanya aman · mTLS · 3243</string>
     <string name="server_mode_classic">Klasik · TCP %1$d</string>
+    <string name="update_banner_title">Versi baru v%1$s tersedia</string>
+    <string name="update_btn_now">Perbarui</string>
+    <string name="update_btn_postpone">24j</string>
+    <string name="update_btn_skip">Lewati</string>
+    <string name="settings_auto_check_updates">Periksa pembaruan secara otomatis</string>
 </resources>

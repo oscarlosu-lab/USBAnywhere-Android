@@ -215,4 +215,9 @@
     <string name="secure_status_key_rotated">키가 교체되었고 모든 PC가 취소되었습니다.</string>
     <string name="server_mode_mtls">보안 전용 · mTLS · 3243</string>
     <string name="server_mode_classic">클래식 · TCP %1$d</string>
+    <string name="update_banner_title">새 버전 v%1$s 사용 가능</string>
+    <string name="update_btn_now">업데이트</string>
+    <string name="update_btn_postpone">24시간 후</string>
+    <string name="update_btn_skip">건너뛰기</string>
+    <string name="settings_auto_check_updates">자동으로 업데이트 확인</string>
 </resources>

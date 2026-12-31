@@ -215,4 +215,9 @@
     <string name="secure_status_key_rotated">Anahtar yenilendi ve tüm PC\'ler iptal edildi.</string>
     <string name="server_mode_mtls">Güvenli · mTLS · 3243</string>
     <string name="server_mode_classic">Klasik · TCP %1$d</string>
+    <string name="update_banner_title">Yeni sürüm v%1$s mevcut</string>
+    <string name="update_btn_now">Güncelle</string>
+    <string name="update_btn_postpone">24s</string>
+    <string name="update_btn_skip">Atla</string>
+    <string name="settings_auto_check_updates">Güncellemeleri otomatik kontrol et</string>
 </resources>

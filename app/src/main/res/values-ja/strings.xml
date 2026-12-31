@@ -215,4 +215,9 @@
     <string name="secure_status_key_rotated">キーを更新し全 PC を取り消しました。</string>
     <string name="server_mode_mtls">セキュア専用 · mTLS · 3243</string>
     <string name="server_mode_classic">クラシック · TCP %1$d</string>
+    <string name="update_banner_title">新しいバージョン v%1$s が利用可能</string>
+    <string name="update_btn_now">更新</string>
+    <string name="update_btn_postpone">24時間後</string>
+    <string name="update_btn_skip">スキップ</string>
+    <string name="settings_auto_check_updates">自動的に更新を確認</string>
 </resources>

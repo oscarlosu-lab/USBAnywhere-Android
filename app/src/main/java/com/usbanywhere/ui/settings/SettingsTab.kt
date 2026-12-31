@@ -101,6 +101,7 @@ fun SettingsTab(viewModel: SettingsViewModel) {
     val sunshinePort by viewModel.sunshinePort.collectAsStateWithLifecycle()
     val notificationsEnabled by viewModel.isNotificationsEnabled.collectAsStateWithLifecycle()
     val hapticFeedbackEnabled by viewModel.isHapticFeedbackEnabled.collectAsStateWithLifecycle()
+    val autoCheckUpdates by viewModel.autoCheckUpdates.collectAsStateWithLifecycle()
     val isRootAvailable by viewModel.isRootAvailable.collectAsStateWithLifecycle()
     val bindAddress by viewModel.bindAddress.collectAsStateWithLifecycle()
     val updateState by viewModel.updateState.collectAsStateWithLifecycle()
@@ -462,6 +463,23 @@ fun SettingsTab(viewModel: SettingsViewModel) {
                         fontSize = 10.sp,
                         fontWeight = FontWeight.Bold
                     )
+                    Spacer(modifier = Modifier.height(6.dp))
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            text = stringResource(R.string.settings_auto_check_updates),
+                            color = Color.White,
+                            fontSize = 12.sp,
+                            modifier = Modifier.weight(1f)
+                        )
+                        TvSwitch(
+                            checked = autoCheckUpdates,
+                            onCheckedChange = { viewModel.toggleAutoCheckUpdates() }
+                        )
+                    }
                     Spacer(modifier = Modifier.height(6.dp))
                     when (val st = updateState) {
                         is UpdateUiState.Idle, is UpdateUiState.UpToDate, is UpdateUiState.Error -> {

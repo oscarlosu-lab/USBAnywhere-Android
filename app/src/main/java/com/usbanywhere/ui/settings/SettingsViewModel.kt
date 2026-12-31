@@ -71,6 +71,9 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
     private val _isHapticFeedbackEnabled = MutableStateFlow(AppPreferences.isHapticFeedbackEnabled(context))
     val isHapticFeedbackEnabled: StateFlow<Boolean> = _isHapticFeedbackEnabled.asStateFlow()
 
+    private val _autoCheckUpdates = MutableStateFlow(AppPreferences.isAutoCheckUpdates(context))
+    val autoCheckUpdates: StateFlow<Boolean> = _autoCheckUpdates.asStateFlow()
+
     private val _isRootAvailable = MutableStateFlow(false)
     val isRootAvailable: StateFlow<Boolean> = _isRootAvailable.asStateFlow()
 
@@ -277,13 +280,75 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
         return true
     }
 
-    fun checkForUpdates() {
-        val currentVersion = try {
+    fun toggleAutoCheckUpdates() {
+        val next = !_autoCheckUpdates.value
+        _autoCheckUpdates.value = next
+        AppPreferences.setAutoCheckUpdates(context, next)
+    }
+
+    private val autoCheckInFlight = java.util.concurrent.atomic.AtomicBoolean(false)
+
+    private fun currentAppVersion(): String {
+        return try {
             @Suppress("DEPRECATION")
             context.packageManager.getPackageInfo(context.packageName, 0).versionName ?: BuildConfig.VERSION_NAME
         } catch (_: Exception) {
-            "4.0.0"
+            BuildConfig.VERSION_NAME
         }
+    }
+
+    fun checkUpdatesAutomatically() {
+        val now = System.currentTimeMillis()
+        if (!AndroidUpdateChecker.shouldRunAutomaticCheck(
+                autoCheckEnabled = AppPreferences.isAutoCheckUpdates(context),
+                lastCheckMs = AppPreferences.getLastUpdateCheckMs(context),
+                nowMs = now
+            )
+        ) {
+            return
+        }
+        if (!autoCheckInFlight.compareAndSet(false, true)) return
+        val currentVersion = currentAppVersion()
+        viewModelScope.launch(Dispatchers.IO) {
+            try {
+                val res = AndroidUpdateChecker.checkForUpdate(currentVersion)
+                if (res.error != null) return@launch
+                AppPreferences.setLastUpdateCheckMs(context, now)
+                if (!AndroidUpdateChecker.shouldPromptForUpdate(
+                        currentVersion = currentVersion,
+                        latestVersion = res.latestVersion,
+                        autoCheckEnabled = AppPreferences.isAutoCheckUpdates(context),
+                        skippedVersion = AppPreferences.getSkippedUpdateVersion(context),
+                        snoozeUntilMs = AppPreferences.getUpdateSnoozeUntilMs(context),
+                        nowMs = System.currentTimeMillis(),
+                        isManualCheck = false
+                    )
+                ) {
+                    return@launch
+                }
+                if (_updateState.value is UpdateUiState.Idle) {
+                    _updateState.value = UpdateUiState.Available(res)
+                }
+            } finally {
+                autoCheckInFlight.set(false)
+            }
+        }
+    }
+
+    fun postponeUpdate() {
+        val snooze = System.currentTimeMillis() + AndroidUpdateChecker.DEFAULT_POSTPONE_DURATION_MS
+        AppPreferences.setUpdateSnoozeUntilMs(context, snooze)
+        _updateState.value = UpdateUiState.Idle
+    }
+
+    fun skipUpdate(version: String) {
+        AppPreferences.setSkippedUpdateVersion(context, AndroidUpdateChecker.normalizeVersion(version))
+        AppPreferences.setUpdateSnoozeUntilMs(context, 0L)
+        _updateState.value = UpdateUiState.Idle
+    }
+
+    fun checkForUpdates() {
+        val currentVersion = currentAppVersion()
         _updateState.value = UpdateUiState.Checking
         viewModelScope.launch(Dispatchers.IO) {
             val res = AndroidUpdateChecker.checkForUpdate(currentVersion)
@@ -296,6 +361,8 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
     }
 
     fun downloadAndInstallUpdate(info: UpdateCheckResult) {
+        AppPreferences.setUpdateSnoozeUntilMs(context, 0L)
+        AppPreferences.setSkippedUpdateVersion(context, "")
         _updateState.value = UpdateUiState.Downloading(0)
         viewModelScope.launch(Dispatchers.IO) {
             val dl = AndroidUpdateChecker.downloadAndVerifyApk(context, info) { pct ->

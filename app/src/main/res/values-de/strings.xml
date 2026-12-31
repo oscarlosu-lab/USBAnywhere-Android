@@ -215,4 +215,9 @@
     <string name="secure_status_key_rotated">Schlüssel erneuert und alle PCs widerrufen.</string>
     <string name="server_mode_mtls">Nur sicher · mTLS · 3243</string>
     <string name="server_mode_classic">Klassisch · TCP %1$d</string>
+    <string name="update_banner_title">Neue Version v%1$s verfügbar</string>
+    <string name="update_btn_now">Aktualisieren</string>
+    <string name="update_btn_postpone">24h</string>
+    <string name="update_btn_skip">Überspringen</string>
+    <string name="settings_auto_check_updates">Automatisch nach Updates suchen</string>
 </resources>

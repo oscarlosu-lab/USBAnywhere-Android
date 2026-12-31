@@ -31,6 +31,10 @@ object AppPreferences {
     const val KEY_HAPTIC_FEEDBACK_ENABLED = "pref_haptic_feedback_enabled"
     const val KEY_BIND_ADDRESS = "pref_bind_address"
     const val KEY_OLED_DIM_MODE = "pref_oled_dim_mode"
+    const val KEY_AUTO_CHECK_UPDATES = "pref_auto_check_updates"
+    const val KEY_SKIPPED_UPDATE_VERSION = "pref_skipped_update_version"
+    const val KEY_UPDATE_SNOOZE_UNTIL_MS = "pref_update_snooze_until_ms"
+    const val KEY_LAST_UPDATE_CHECK_MS = "pref_last_update_check_ms"
 
     // Default values: Strictly Non-Intrusive & Opt-in
     const val DEFAULT_AUTOSTART_ON_BOOT = false
@@ -43,6 +47,7 @@ object AppPreferences {
     const val DEFAULT_SUNSHINE_PORT = 3242
     const val DEFAULT_NOTIFICATIONS_ENABLED = true
     const val DEFAULT_HAPTIC_FEEDBACK_ENABLED = true
+    const val DEFAULT_AUTO_CHECK_UPDATES = true
 
     private fun getPrefs(context: Context): SharedPreferences {
         return context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
@@ -88,6 +93,38 @@ object AppPreferences {
 
     fun setOledDimMode(context: Context, enabled: Boolean) {
         getPrefs(context).edit().putBoolean(KEY_OLED_DIM_MODE, enabled).apply()
+    }
+
+    fun isAutoCheckUpdates(context: Context): Boolean {
+        return getPrefs(context).getBoolean(KEY_AUTO_CHECK_UPDATES, DEFAULT_AUTO_CHECK_UPDATES)
+    }
+
+    fun setAutoCheckUpdates(context: Context, enabled: Boolean) {
+        getPrefs(context).edit().putBoolean(KEY_AUTO_CHECK_UPDATES, enabled).apply()
+    }
+
+    fun getSkippedUpdateVersion(context: Context): String {
+        return getPrefs(context).getString(KEY_SKIPPED_UPDATE_VERSION, "").orEmpty()
+    }
+
+    fun setSkippedUpdateVersion(context: Context, version: String) {
+        getPrefs(context).edit().putString(KEY_SKIPPED_UPDATE_VERSION, version).apply()
+    }
+
+    fun getUpdateSnoozeUntilMs(context: Context): Long {
+        return getPrefs(context).getLong(KEY_UPDATE_SNOOZE_UNTIL_MS, 0L)
+    }
+
+    fun setUpdateSnoozeUntilMs(context: Context, timestampMs: Long) {
+        getPrefs(context).edit().putLong(KEY_UPDATE_SNOOZE_UNTIL_MS, timestampMs).apply()
+    }
+
+    fun getLastUpdateCheckMs(context: Context): Long {
+        return getPrefs(context).getLong(KEY_LAST_UPDATE_CHECK_MS, 0L)
+    }
+
+    fun setLastUpdateCheckMs(context: Context, timestampMs: Long) {
+        getPrefs(context).edit().putLong(KEY_LAST_UPDATE_CHECK_MS, timestampMs).apply()
     }
 
     fun isKioskMode(context: Context): Boolean {
