@@ -3,12 +3,15 @@
 #include <fcntl.h>
 #include <jni.h>
 #include <linux/usbdevice_fs.h>
+#include <netinet/in.h>
+#include <netinet/tcp.h>
 #include <poll.h>
 #include <pthread.h>
 #include <stdint.h>
 #include <stdlib.h>
 #include <string.h>
 #include <sys/ioctl.h>
+#include <sys/socket.h>
 #include <unistd.h>
 
 #ifndef USBFS_JNI_CLASS
@@ -741,8 +744,40 @@ static void JNICALL nativeDestroySession(JNIEnv *env, jclass clazz, jlong handle
     free(session);
 }
 
+static jboolean JNICALL nativeConfigureTcpKeepAlive(
+        JNIEnv *env,
+        jclass clazz,
+        jint fd,
+        jint idle_sec,
+        jint interval_sec,
+        jint probe_count) {
+    (void)env;
+    (void)clazz;
+    if (fd < 0 || idle_sec <= 0 || interval_sec <= 0 || probe_count <= 0) {
+        return JNI_FALSE;
+    }
+    int enable = 1;
+    int idle = (int)idle_sec;
+    int interval = (int)interval_sec;
+    int count = (int)probe_count;
+    if (setsockopt(fd, SOL_SOCKET, SO_KEEPALIVE, &enable, sizeof(enable)) != 0) {
+        return JNI_FALSE;
+    }
+    if (setsockopt(fd, IPPROTO_TCP, TCP_KEEPIDLE, &idle, sizeof(idle)) != 0) {
+        return JNI_FALSE;
+    }
+    if (setsockopt(fd, IPPROTO_TCP, TCP_KEEPINTVL, &interval, sizeof(interval)) != 0) {
+        return JNI_FALSE;
+    }
+    if (setsockopt(fd, IPPROTO_TCP, TCP_KEEPCNT, &count, sizeof(count)) != 0) {
+        return JNI_FALSE;
+    }
+    return JNI_TRUE;
+}
+
 static const JNINativeMethod kMethods[] = {
     {"nativeCreateSession", "(I)J", (void *)nativeCreateSession},
+    {"nativeConfigureTcpKeepAlive", "(IIII)Z", (void *)nativeConfigureTcpKeepAlive},
     {"nativeClearHalt", "(II)I", (void *)nativeClearHalt},
     {"nativeSubmitBulkOrInt", "(JIIZZII[B)I", (void *)nativeSubmitBulkOrInt},
     {"nativeSubmitIso", "(JIIZII[B[B)I", (void *)nativeSubmitIso},

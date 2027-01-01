@@ -208,6 +208,74 @@ class SecureMutualTlsTest {
         }
     }
 
+    @Test
+    fun loopbackMutualTlsInvokesOnAuthorizedSocketOnlyForApprovedClient() {
+        val serverKp = generateEcP256()
+        val serverCert = issueLeaf(serverKp, "USBAnywhere Android Test", LeafCertificateVerifier.SERVER_AUTH_OID)
+        val serverPin = LeafCertificateVerifier.computeSha256Pin(serverCert)
+        val serverIdentity = ServerIdentity(serverKp.private, serverCert, serverPin)
+
+        val goodClientKp = generateEcP256()
+        val goodClientCert = issueLeaf(goodClientKp, "USBAnywhere PC Good", LeafCertificateVerifier.CLIENT_AUTH_OID)
+        val goodClientPin = LeafCertificateVerifier.computeSha256Pin(goodClientCert)
+
+        val badClientKp = generateEcP256()
+        val badClientCert = issueLeaf(badClientKp, "USBAnywhere PC Bad", LeafCertificateVerifier.CLIENT_AUTH_OID)
+
+        val authorizedCalls = java.util.concurrent.atomic.AtomicInteger(0)
+        val authorizedLatch = CountDownLatch(1)
+        val server = SecureTlsUsbServer(
+            identity = serverIdentity,
+            approvedPinsProvider = { setOf(goodClientPin) },
+            bindAddress = "127.0.0.1",
+            port = 0,
+            onAuthorizedSocket = {
+                authorizedCalls.incrementAndGet()
+                authorizedLatch.countDown()
+            },
+            workerFactory = { sslSocket, _ ->
+                object : PeerWorker {
+                    override fun run() {
+                        try {
+                            sslSocket.inputStream.read()
+                        } catch (_: Exception) {
+                        }
+                    }
+
+                    override fun close() {
+                        try { sslSocket.close() } catch (_: Exception) {}
+                    }
+                }
+            }
+        )
+
+        val goodCtx = buildClientSslContext(goodClientKp.private, goodClientCert, serverPin)
+        val badCtx = buildClientSslContext(badClientKp.private, badClientCert, serverPin)
+
+        server.use { srv ->
+            srv.start()
+
+            try {
+                (badCtx.socketFactory.createSocket("127.0.0.1", srv.localPort) as SSLSocket).use { s ->
+                    s.enabledProtocols = arrayOf("TLSv1.3", "TLSv1.2")
+                    s.soTimeout = 3000
+                    s.startHandshake()
+                    s.inputStream.read()
+                }
+            } catch (_: Exception) {
+            }
+            assertEquals("Unapproved client must not trigger onAuthorizedSocket", 0, authorizedCalls.get())
+
+            (goodCtx.socketFactory.createSocket("127.0.0.1", srv.localPort) as SSLSocket).use { s ->
+                s.enabledProtocols = arrayOf("TLSv1.3", "TLSv1.2")
+                s.soTimeout = 3000
+                s.startHandshake()
+                assertTrue("Approved client must trigger onAuthorizedSocket", authorizedLatch.await(3, TimeUnit.SECONDS))
+            }
+            assertEquals(1, authorizedCalls.get())
+        }
+    }
+
     private fun buildClientSslContext(priv: PrivateKey, cert: X509Certificate, expectedServerPin: String): SSLContext {
         val km = object : X509ExtendedKeyManager() {
             override fun getClientAliases(keyType: String?, issuers: Array<out Principal>?): Array<String> = arrayOf("c")

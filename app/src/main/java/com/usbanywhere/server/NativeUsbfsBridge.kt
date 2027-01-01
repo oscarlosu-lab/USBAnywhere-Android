@@ -11,6 +11,10 @@ object NativeUsbfsBridge {
     const val RESULT_CANCELED = -2
     const val RESULT_ENODEV = -19
 
+    const val DEFAULT_KEEPALIVE_IDLE_SEC = 60
+    const val DEFAULT_KEEPALIVE_INTERVAL_SEC = 10
+    const val DEFAULT_KEEPALIVE_PROBE_COUNT = 4
+
     val isAvailable: Boolean = try {
         System.loadLibrary("usbfs_bridge")
         true
@@ -19,6 +23,33 @@ object NativeUsbfsBridge {
     }
 
     external fun nativeCreateSession(fd: Int): Long
+
+    /** Sets TCP keepalive timers on a duplicated socket descriptor (caller owns and closes the duplicate). */
+    external fun nativeConfigureTcpKeepAlive(fd: Int, idleSec: Int, intervalSec: Int, probeCount: Int): Boolean
+
+    internal fun isValidKeepAliveConfig(idleSec: Int, intervalSec: Int, probeCount: Int): Boolean =
+        idleSec > 0 && intervalSec > 0 && probeCount > 0
+
+    /**
+     * Applies kernel TCP keepalive probes to a connected socket on Android 10+ (API 29+),
+     * where ParcelFileDescriptor.fromSocket duplicates the underlying descriptor safely.
+     * On API 26-28 or JVM tests it leaves the socket untouched and returns false.
+     */
+    fun configureTcpKeepAlive(
+        socket: java.net.Socket,
+        idleSec: Int = DEFAULT_KEEPALIVE_IDLE_SEC,
+        intervalSec: Int = DEFAULT_KEEPALIVE_INTERVAL_SEC,
+        probeCount: Int = DEFAULT_KEEPALIVE_PROBE_COUNT,
+        sdkInt: Int = android.os.Build.VERSION.SDK_INT
+    ): Boolean {
+        if (!isAvailable || sdkInt < android.os.Build.VERSION_CODES.Q) return false
+        if (!isValidKeepAliveConfig(idleSec, intervalSec, probeCount)) return false
+        return runCatching {
+            android.os.ParcelFileDescriptor.fromSocket(socket)?.use { pfd ->
+                nativeConfigureTcpKeepAlive(pfd.fd, idleSec, intervalSec, probeCount)
+            } == true
+        }.getOrDefault(false)
+    }
 
     external fun nativeClearHalt(fd: Int, endpointAddress: Int): Int
 

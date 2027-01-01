@@ -321,6 +321,15 @@ class UsbIpServerService : Service() {
         }
     }
 
+    private fun applyNativeTcpKeepAlive(socket: Socket) {
+        val applied = NativeUsbfsBridge.configureTcpKeepAlive(socket)
+        if (applied) {
+            Log.d(TAG, "Configured native TCP keepalive (${NativeUsbfsBridge.DEFAULT_KEEPALIVE_IDLE_SEC}s/${NativeUsbfsBridge.DEFAULT_KEEPALIVE_INTERVAL_SEC}s x${NativeUsbfsBridge.DEFAULT_KEEPALIVE_PROBE_COUNT})")
+        } else {
+            Log.d(TAG, "Using default system TCP keepalive settings")
+        }
+    }
+
     private fun startServer() {
         if (stopping || (serverSocket != null && !serverSocket!!.isClosed) || secureTlsServer != null) return
 
@@ -337,6 +346,7 @@ class UsbIpServerService : Service() {
                         approvedPinsProvider = { identityStore.getApprovedClientPins() },
                         bindAddress = bindAddr?.hostAddress,
                         port = tlsPort,
+                        onAuthorizedSocket = { sock -> applyNativeTcpKeepAlive(sock) },
                         workerFactory = { sslSocket, _ ->
                             val worker = UsbIpServerWorker(
                                 socket = sslSocket,
@@ -411,6 +421,7 @@ class UsbIpServerService : Service() {
                     try {
                         clientSocket.tcpNoDelay = true
                         clientSocket.keepAlive = true
+                        applyNativeTcpKeepAlive(clientSocket)
                     } catch (_: Exception) {}
                     Log.i(TAG, "Accepted connection from ${clientSocket.inetAddress}")
 

@@ -31,6 +31,7 @@ class SecureTlsUsbServer(
     private val approvedPinsProvider: () -> Set<String>,
     private val bindAddress: String? = null,
     private val port: Int = TlsSocketFactoryHelper.TLS_PORT,
+    private val onAuthorizedSocket: (Socket) -> Unit = {},
     private val workerFactory: (SSLSocket, clientPin: String) -> PeerWorker
 ) : Closeable {
 
@@ -122,6 +123,8 @@ class SecureTlsUsbServer(
                 try { sslSocket.close() } catch (_: Exception) {}
                 return
             }
+
+            try { onAuthorizedSocket(sslSocket) } catch (_: Exception) {}
 
             val worker = workerFactory(sslSocket, verifiedPin)
             val entry = ActivePeer(verifiedPin, sslSocket, worker)
