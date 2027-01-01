@@ -34,7 +34,15 @@ sealed interface UpdateUiState {
     data class Available(val info: UpdateCheckResult) : UpdateUiState
     data class Downloading(val progress: Int) : UpdateUiState
     data class ReadyToInstall(val version: String) : UpdateUiState
-    data class Error(val message: String) : UpdateUiState
+    /** [info] is set when a download failed, so the banner can offer to try it again. */
+    data class Error(val message: String, val info: UpdateCheckResult? = null) : UpdateUiState
+}
+
+/** The version the banner offers, or null when there is nothing to install or retry. */
+internal fun updateOfferedByBanner(state: UpdateUiState): UpdateCheckResult? = when (state) {
+    is UpdateUiState.Available -> state.info
+    is UpdateUiState.Error -> state.info
+    else -> null
 }
 
 class SettingsViewModel(application: Application) : AndroidViewModel(application) {
@@ -374,7 +382,10 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
                     AndroidUpdateChecker.launchApkInstaller(context, apk)
                 },
                 onFailure = { err ->
-                    _updateState.value = UpdateUiState.Error(err.message ?: context.getString(R.string.settings_update_verification_failed))
+                    _updateState.value = UpdateUiState.Error(
+                        err.message ?: context.getString(R.string.settings_update_verification_failed),
+                        info
+                    )
                 }
             )
         }
