@@ -19,6 +19,7 @@ class SharedDeviceHistory(context: Context) {
 
     companion object {
         private const val PREFS_NAME = "usbanywhere_device_history"
+        private const val DENIED_PREFS_NAME = "usbanywhere_usb_permission_denied"
 
         fun buildKey(vendorId: Int, productId: Int, serial: String?): String {
             val cleanSerial = serial?.trim().orEmpty()
@@ -85,6 +86,19 @@ class SharedDeviceHistory(context: Context) {
     private val prefs: SharedPreferences =
         context.applicationContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
 
+    // By model: Android hides the serial number until the permission is granted.
+    private val deniedPrefs: SharedPreferences =
+        context.applicationContext.getSharedPreferences(DENIED_PREFS_NAME, Context.MODE_PRIVATE)
+
+    fun isPermissionDenied(vendorId: Int, productId: Int): Boolean =
+        deniedPrefs.contains(modelPrefix(vendorId, productId))
+
+    fun setPermissionDenied(vendorId: Int, productId: Int, denied: Boolean) {
+        val key = modelPrefix(vendorId, productId)
+        if (denied) deniedPrefs.edit().putString(key, "1").apply()
+        else if (deniedPrefs.contains(key)) deniedPrefs.edit().remove(key).apply()
+    }
+
     @Synchronized
     fun remember(
         vendorId: Int,
@@ -116,6 +130,7 @@ class SharedDeviceHistory(context: Context) {
 
     @Synchronized
     fun forgetModel(vendorId: Int, productId: Int) {
+        setPermissionDenied(vendorId, productId, false)
         val prefix = modelPrefix(vendorId, productId)
         val editor = prefs.edit()
         for (k in prefs.all.keys) {
@@ -129,6 +144,7 @@ class SharedDeviceHistory(context: Context) {
     @Synchronized
     fun clear() {
         prefs.edit().clear().apply()
+        deniedPrefs.edit().clear().apply()
     }
 
     @Synchronized

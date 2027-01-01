@@ -237,7 +237,7 @@ app/src/main/
 
 ## 🙏 Créditos
 
-- **[@MoisQT](https://github.com/MoisQT)** — Corrección de persistencia de Auto-Share ante `BIND`/`UNBIND` USB/IP y tests de regresión (`#19`).
+- **[@MoisQT](https://github.com/MoisQT)** — Corrección de persistencia de Auto-Share ante `BIND`/`UNBIND` USB/IP y tests de regresión (`#19`); petición del permiso USB al arrancar el servidor (`#20`).
 - **[@Syntax-Read3r](https://github.com/Syntax-Read3r)** — Inspiración para el flujo de emparejamiento seguro por TLS mutuo (`#48`).
 - **[@DaydreamerPP](https://github.com/DaydreamerPP)** — Inspiración para el filtro persistente `device_filter.xml` (`DaydreamerPP/USBAnywhere-Android@bf9f0a8c`: FTDI/Digilent SMT2, ASIX AX88179 y Xilinx Platform Cable II).
 - Comunidad **r/UsbAnywhere** — Pruebas en hardware real, comentarios y reportes en Android, Android TV y Meta Quest.

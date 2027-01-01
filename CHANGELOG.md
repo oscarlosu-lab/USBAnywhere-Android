@@ -1,5 +1,11 @@
 # CHANGELOG - USBAnywhere Android
 
+## [Unreleased]
+
+### Fixed
+- **USB permission requested when the server starts (`#20`)**: Android is now asked for permission as soon as the server starts for USB devices you already chose to share, one dialog at a time and once per connection. If you deny it, the app does not ask again on its own; the **Grant Android USB Permission** button still does.
+- **Community Credits**: Thanks to **[@MoisQT](https://github.com/MoisQT)** for reporting `#20` and for the idea (`MoisQT/USBAnywhere-Android@5b57ffb9`).
+
 ## [4.0.0] - 2026-12-29
 
 ### Added & Fixed

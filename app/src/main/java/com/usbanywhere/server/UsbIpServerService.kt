@@ -370,6 +370,7 @@ class UsbIpServerService : Service() {
                     )
                     Log.i(TAG, "USBAnywhere Secure mTLS Server started on $localIp:${server.localPort} (pin=${PinFormatter.shortPreview(identity.pinSha256)}...)")
                     startStatsMonitor(localIp)
+                    requestMissingUsbPermissions()
                 } catch (e: Exception) {
                     Log.e(TAG, "Secure mTLS server error: ${e.message}")
                     secureTlsServer = null
@@ -403,6 +404,7 @@ class UsbIpServerService : Service() {
                 startUdpResponder()
                 startTcpControlResponder()
                 startStatsMonitor(localIp)
+                requestMissingUsbPermissions()
 
                 while (isActive && !socket.isClosed) {
                     val clientSocket: Socket = socket.accept()
@@ -438,6 +440,15 @@ class UsbIpServerService : Service() {
                     )
                 }
             }
+        }
+    }
+
+    /** Devices plugged in before the server started never send an attach event. */
+    private fun requestMissingUsbPermissions() {
+        try {
+            UsbHostManager.get(applicationContext).requestMissingPermissions()
+        } catch (e: Exception) {
+            Log.w(TAG, "Could not check USB permissions on start: ${e.message}")
         }
     }
 
