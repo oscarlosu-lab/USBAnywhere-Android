@@ -15,6 +15,7 @@ import android.net.wifi.WifiManager
 import android.os.Build
 import android.os.IBinder
 import android.os.PowerManager
+import android.os.SystemClock
 import android.util.Log
 import androidx.core.app.NotificationCompat
 import com.usbanywhere.MainActivity
@@ -145,7 +146,10 @@ class UsbIpServerService : Service() {
     @Volatile
     private var stopping: Boolean = false
 
+    private val lockSync = Any()
     private var wakeLock: PowerManager.WakeLock? = null
+    private var backgroundPolicy: BackgroundSessionPolicy? = null
+    private var lastNotificationText: String? = null
     private var wifiLock: WifiManager.WifiLock? = null
 
     private val activeWorkers = CopyOnWriteArrayList<UsbIpServerWorker>()
@@ -242,7 +246,14 @@ class UsbIpServerService : Service() {
         }
     }
 
-    private fun startForegroundNotification() {
+    private fun notificationText(activePort: Int, activeClients: Int): String =
+        if (activeClients > 0) {
+            getString(R.string.notif_server_active_clients_text, activePort, activeClients)
+        } else {
+            getString(R.string.notif_server_active_text, activePort)
+        }
+
+    private fun buildNotification(text: String): Notification {
         val launchIntent = Intent(this, MainActivity::class.java)
         val pendingIntent = PendingIntent.getActivity(
             this,
@@ -250,20 +261,37 @@ class UsbIpServerService : Service() {
             launchIntent,
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) PendingIntent.FLAG_IMMUTABLE else 0
         )
+        val stopPendingIntent = PendingIntent.getService(
+            this,
+            1,
+            Intent(this, UsbIpServerService::class.java).setAction(ACTION_STOP),
+            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
+        )
+        return NotificationCompat.Builder(this, CHANNEL_ID)
+            .setContentTitle(getString(R.string.notif_server_active_title))
+            .setContentText(text)
+            .setOnlyAlertOnce(true)
+            .setForegroundServiceBehavior(NotificationCompat.FOREGROUND_SERVICE_IMMEDIATE)
+            .setVisibility(NotificationCompat.VISIBILITY_PRIVATE)
+            .addAction(android.R.drawable.ic_media_pause, getString(R.string.notif_action_stop), stopPendingIntent)
+            .setSmallIcon(android.R.drawable.stat_sys_upload)
+            .setContentIntent(pendingIntent)
+            .setOngoing(true)
+            .build()
+    }
 
+    private fun startForegroundNotification() {
         val activePort = if (AndroidServerIdentityStore(applicationContext).isSecureOnlyEnabled()) {
             TlsSocketFactoryHelper.TLS_PORT
         } else {
             com.usbanywhere.data.AppPreferences.getServerPort(applicationContext)
         }
 
-        val notification: Notification = NotificationCompat.Builder(this, CHANNEL_ID)
-            .setContentTitle(getString(R.string.notif_server_active_title))
-            .setContentText(getString(R.string.notif_server_active_text, activePort))
-            .setSmallIcon(android.R.drawable.stat_sys_upload)
-            .setContentIntent(pendingIntent)
-            .setOngoing(true)
-            .build()
+        val text = notificationText(activePort, activeWorkers.size)
+        val notification = buildNotification(text)
+        synchronized(lockSync) {
+            lastNotificationText = text
+        }
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             startForeground(
@@ -276,16 +304,72 @@ class UsbIpServerService : Service() {
         }
     }
 
+    private fun refreshWakeLockLocked() {
+        val lock = wakeLock ?: return
+        val timeout = backgroundPolicy?.nextWakeLockTimeoutMs(
+            nowElapsedMs = SystemClock.elapsedRealtime(),
+            extendedEnabled = com.usbanywhere.data.AppPreferences.isExtendedBackgroundSharing(applicationContext),
+            currentlyHeld = lock.isHeld
+        ) ?: return
+        runCatching {
+            if (timeout > 0L) {
+                lock.acquire(timeout)
+            } else if (lock.isHeld) {
+                lock.release()
+            }
+        }.onFailure { e ->
+            Log.w(TAG, "Failed to update wake lock: ${e.message}")
+        }
+    }
+
+    private fun refreshWakeLock() {
+        if (stopping) return
+        synchronized(lockSync) {
+            refreshWakeLockLocked()
+        }
+    }
+
+    @android.annotation.SuppressLint("MissingPermission")
+    private fun refreshNotificationIfNeeded(activePort: Int, activeClients: Int) {
+        if (stopping || activePort <= 0) return
+        val text = notificationText(activePort, activeClients)
+        synchronized(lockSync) {
+            if (text == lastNotificationText) return
+            lastNotificationText = text
+        }
+        val manager = getSystemService(NotificationManager::class.java) ?: return
+        if (!manager.areNotificationsEnabled()) return
+        val notification = buildNotification(text)
+        runCatching { manager.notify(NOTIFICATION_ID, notification) }
+            .onFailure { e -> Log.w(TAG, "Failed to refresh notification: ${e.message}") }
+    }
+
     private fun acquireLocks() {
         try {
             val powerManager = getSystemService(Context.POWER_SERVICE) as PowerManager
-            wakeLock = powerManager.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "USBAnywhere::ServerWakeLock").apply {
-                acquire(12 * 60 * 60 * 1000L) // 12 hours timeout
-            }
-
             val wifiManager = applicationContext.getSystemService(Context.WIFI_SERVICE) as WifiManager
-            wifiLock = wifiManager.createWifiLock(WifiManager.WIFI_MODE_FULL_HIGH_PERF, "USBAnywhere::ServerWifiLock").apply {
-                acquire()
+            synchronized(lockSync) {
+                val oldWake = wakeLock
+                val oldWifi = wifiLock
+
+                val newWake = powerManager.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "USBAnywhere::ServerWakeLock").apply {
+                    setReferenceCounted(false)
+                }
+                wakeLock = newWake
+                backgroundPolicy = BackgroundSessionPolicy(SystemClock.elapsedRealtime())
+                refreshWakeLockLocked()
+
+                val newWifi = wifiManager.createWifiLock(WifiManager.WIFI_MODE_FULL_HIGH_PERF, "USBAnywhere::ServerWifiLock").apply {
+                    acquire()
+                }
+                wifiLock = newWifi
+
+                if (oldWake !== newWake) {
+                    runCatching { oldWake?.let { if (it.isHeld) it.release() } }
+                }
+                if (oldWifi !== newWifi) {
+                    runCatching { oldWifi?.let { if (it.isHeld) it.release() } }
+                }
             }
         } catch (e: Exception) {
             Log.w(TAG, "Failed to acquire locks: ${e.message}")
@@ -294,10 +378,14 @@ class UsbIpServerService : Service() {
 
     private fun releaseLocks() {
         try {
-            wakeLock?.let { if (it.isHeld) it.release() }
-            wakeLock = null
-            wifiLock?.let { if (it.isHeld) it.release() }
-            wifiLock = null
+            synchronized(lockSync) {
+                backgroundPolicy = null
+                lastNotificationText = null
+                wakeLock?.let { if (it.isHeld) it.release() }
+                wakeLock = null
+                wifiLock?.let { if (it.isHeld) it.release() }
+                wifiLock = null
+            }
         } catch (_: Exception) {}
     }
 
@@ -699,6 +787,8 @@ class UsbIpServerService : Service() {
                     totalBytesSent = totalBytes.get(),
                     currentPollingRateHz = hz
                 )
+                refreshWakeLock()
+                refreshNotificationIfNeeded(_serverStats.value.listeningPort, activeWorkers.size)
             }
         }
     }

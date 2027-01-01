@@ -239,7 +239,7 @@ app/src/main/
 ## 🙏 Credits
 
 - **[@MoisQT](https://github.com/MoisQT)** — Auto-Share persistence fix across USB/IP `BIND`/`UNBIND` and regression tests (`#19`); USB permission request at server startup (`#20`).
-- **[@Syntax-Read3r](https://github.com/Syntax-Read3r)** — Inspiration for the mutual TLS secure pairing workflow (`#48`).
+- **[@Syntax-Read3r](https://github.com/Syntax-Read3r)** — Inspiration for the mutual TLS secure pairing workflow (`#48`), native TCP keepalive probes, initial `bcdDevice` listing revision, and opt-in extended background sharing controls.
 - **[@DaydreamerPP](https://github.com/DaydreamerPP)** — Inspiration for the persistent USB `device_filter.xml` filter (`DaydreamerPP/USBAnywhere-Android@bf9f0a8c`: FTDI/Digilent SMT2, ASIX AX88179, and Xilinx Platform Cable II).
 - **r/UsbAnywhere** community — Real-hardware testing, feedback, and bug reports across Android, Android TV, and Meta Quest.
 

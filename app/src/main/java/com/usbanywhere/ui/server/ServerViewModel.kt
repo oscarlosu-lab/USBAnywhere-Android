@@ -3,6 +3,7 @@ package com.usbanywhere.ui.server
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import com.usbanywhere.data.AppPreferences
 import com.usbanywhere.data.ServerRuntimeStats
 import com.usbanywhere.data.UsbExportedDevice
 import com.usbanywhere.server.UsbHostManager
@@ -25,6 +26,9 @@ class ServerViewModel(application: Application) : AndroidViewModel(application) 
 
     private val _isRefreshing = MutableStateFlow(false)
     val isRefreshing: StateFlow<Boolean> = _isRefreshing.asStateFlow()
+
+    private val _extendedBackgroundSharing = MutableStateFlow(AppPreferences.isExtendedBackgroundSharing(application))
+    val extendedBackgroundSharing: StateFlow<Boolean> = _extendedBackgroundSharing.asStateFlow()
 
     init {
         refreshDevices()
@@ -73,5 +77,10 @@ class ServerViewModel(application: Application) : AndroidViewModel(application) 
         dev?.let {
             hostManager.setDeviceShared(busId, !it.autoShare)
         }
+    }
+
+    fun setExtendedBackgroundSharing(enabled: Boolean) {
+        AppPreferences.setExtendedBackgroundSharing(getApplication(), enabled)
+        _extendedBackgroundSharing.value = enabled
     }
 }

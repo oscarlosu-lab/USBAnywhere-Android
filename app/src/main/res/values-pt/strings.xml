@@ -220,4 +220,10 @@
     <string name="update_btn_postpone">24h</string>
     <string name="update_btn_skip">Ignorar</string>
     <string name="settings_auto_check_updates">Verificar atualizações automaticamente</string>
+    <string name="notif_action_stop">Parar</string>
+    <string name="notif_server_active_clients_text">Porta %1$d • %2$d cliente(s) ativo(s)</string>
+    <string name="bg_sharing_title">Manter ativo em segundo plano</string>
+    <string name="bg_sharing_subtitle">Mantém o servidor ativo por mais de 12 horas com a tela desligada. Pode gastar mais bateria.</string>
+    <string name="bg_sharing_btn_battery">Bateria</string>
+    <string name="bg_sharing_btn_notifications">Notificações</string>
 </resources>

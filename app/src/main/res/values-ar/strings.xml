@@ -220,4 +220,10 @@
     <string name="update_btn_postpone">24س</string>
     <string name="update_btn_skip">تخطي</string>
     <string name="settings_auto_check_updates">التحقق من التحديثات تلقائيًا</string>
+    <string name="notif_action_stop">إيقاف</string>
+    <string name="notif_server_active_clients_text">المنفذ %1$d • %2$d عميل نشط</string>
+    <string name="bg_sharing_title">إبقاء التشغيل في الخلفية</string>
+    <string name="bg_sharing_subtitle">يبقي الخادم نشطًا لأكثر من 12 ساعة مع إطفاء الشاشة. قد يستهلك طاقة أكبر.</string>
+    <string name="bg_sharing_btn_battery">إعدادات البطارية</string>
+    <string name="bg_sharing_btn_notifications">الإشعارات</string>
 </resources>

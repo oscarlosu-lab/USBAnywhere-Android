@@ -220,4 +220,10 @@
     <string name="update_btn_postpone">24h后</string>
     <string name="update_btn_skip">跳过</string>
     <string name="settings_auto_check_updates">自动检查更新</string>
+    <string name="notif_action_stop">停止</string>
+    <string name="notif_server_active_clients_text">端口 %1$d • %2$d 个活动客户端</string>
+    <string name="bg_sharing_title">保持后台运行</string>
+    <string name="bg_sharing_subtitle">息屏超过 12 小时后仍保持服务器唤醒，可能会增加耗电。</string>
+    <string name="bg_sharing_btn_battery">电池设置</string>
+    <string name="bg_sharing_btn_notifications">通知</string>
 </resources>

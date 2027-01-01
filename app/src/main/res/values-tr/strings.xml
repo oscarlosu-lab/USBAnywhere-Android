@@ -220,4 +220,10 @@
     <string name="update_btn_postpone">24s</string>
     <string name="update_btn_skip">Atla</string>
     <string name="settings_auto_check_updates">Güncellemeleri otomatik kontrol et</string>
+    <string name="notif_action_stop">Durdur</string>
+    <string name="notif_server_active_clients_text">Port %1$d • %2$d etkin istemci</string>
+    <string name="bg_sharing_title">Arka planda çalışmaya devam et</string>
+    <string name="bg_sharing_subtitle">Ekran kapalıyken 12 saatten sonra da sunucuyu uyanık tutar. Daha fazla pil tüketebilir.</string>
+    <string name="bg_sharing_btn_battery">Pil ayarları</string>
+    <string name="bg_sharing_btn_notifications">Bildirimler</string>
 </resources>

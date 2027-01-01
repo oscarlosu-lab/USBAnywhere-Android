@@ -220,4 +220,10 @@
     <string name="update_btn_postpone">24時間後</string>
     <string name="update_btn_skip">スキップ</string>
     <string name="settings_auto_check_updates">自動的に更新を確認</string>
+    <string name="notif_action_stop">停止</string>
+    <string name="notif_server_active_clients_text">ポート %1$d • %2$d 台接続中</string>
+    <string name="bg_sharing_title">バックグラウンドで実行を続ける</string>
+    <string name="bg_sharing_subtitle">画面オフで12時間を超えてもサーバーを起動状態に保ちます。電池消費が増える場合があります。</string>
+    <string name="bg_sharing_btn_battery">バッテリー設定</string>
+    <string name="bg_sharing_btn_notifications">通知</string>
 </resources>

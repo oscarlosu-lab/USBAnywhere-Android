@@ -89,6 +89,7 @@ fun ServerTab(viewModel: ServerViewModel) {
     val deviceErrors by viewModel.deviceErrors.collectAsStateWithLifecycle()
     val lastEnumerationError by viewModel.lastEnumerationError.collectAsStateWithLifecycle()
     val filteredHubCount by viewModel.filteredHubCount.collectAsStateWithLifecycle()
+    val extendedBackgroundSharing by viewModel.extendedBackgroundSharing.collectAsStateWithLifecycle()
     val context = LocalContext.current
     val clipboard = LocalClipboardManager.current
     val videoPermission = remember(context) { UsbHostManager.resolveVideoDevicePermission(context) }
@@ -130,6 +131,14 @@ fun ServerTab(viewModel: ServerViewModel) {
                 sharedCount = devices.count { it.isShared },
                 onToggle = { viewModel.toggleServer() },
                 onDisconnectAll = { viewModel.disconnectAllClients() }
+            )
+        }
+
+        // Opt-in Background Sharing & Notification/Battery Shortcuts
+        item {
+            BackgroundSharingCard(
+                enabled = extendedBackgroundSharing,
+                onToggle = { viewModel.setExtendedBackgroundSharing(it) }
             )
         }
 

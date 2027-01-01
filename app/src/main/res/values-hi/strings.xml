@@ -220,4 +220,10 @@
     <string name="update_btn_postpone">24घं</string>
     <string name="update_btn_skip">छोड़ें</string>
     <string name="settings_auto_check_updates">स्वतः अपडेट जांचें</string>
+    <string name="notif_action_stop">रोकें</string>
+    <string name="notif_server_active_clients_text">पोर्ट %1$d • %2$d सक्रिय क्लाइंट</string>
+    <string name="bg_sharing_title">बैकग्राउंड में चालू रखें</string>
+    <string name="bg_sharing_subtitle">स्क्रीन बंद होने पर 12 घंटे के बाद भी सर्वर को सक्रिय रखता है। बैटरी अधिक खर्च हो सकती है।</string>
+    <string name="bg_sharing_btn_battery">बैटरी सेटिंग्स</string>
+    <string name="bg_sharing_btn_notifications">सूचनाएँ</string>
 </resources>

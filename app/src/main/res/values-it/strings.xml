@@ -220,4 +220,10 @@
     <string name="update_btn_postpone">24h</string>
     <string name="update_btn_skip">Salta</string>
     <string name="settings_auto_check_updates">Controlla automaticamente gli aggiornamenti</string>
+    <string name="notif_action_stop">Ferma</string>
+    <string name="notif_server_active_clients_text">Porta %1$d • %2$d client attivi</string>
+    <string name="bg_sharing_title">Mantieni attivo in background</string>
+    <string name="bg_sharing_subtitle">Mantiene il server sveglio oltre 12 ore a schermo spento. Può consumare più batteria.</string>
+    <string name="bg_sharing_btn_battery">Batteria</string>
+    <string name="bg_sharing_btn_notifications">Notifiche</string>
 </resources>

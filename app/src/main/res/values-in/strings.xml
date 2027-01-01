@@ -220,4 +220,10 @@
     <string name="update_btn_postpone">24j</string>
     <string name="update_btn_skip">Lewati</string>
     <string name="settings_auto_check_updates">Periksa pembaruan secara otomatis</string>
+    <string name="notif_action_stop">Hentikan</string>
+    <string name="notif_server_active_clients_text">Port %1$d • %2$d klien aktif</string>
+    <string name="bg_sharing_title">Tetap berjalan di latar belakang</string>
+    <string name="bg_sharing_subtitle">Menjaga server tetap aktif lebih dari 12 jam saat layar mati. Dapat memakai lebih banyak baterai.</string>
+    <string name="bg_sharing_btn_battery">Setelan baterai</string>
+    <string name="bg_sharing_btn_notifications">Notifikasi</string>
 </resources>

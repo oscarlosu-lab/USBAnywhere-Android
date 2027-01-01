@@ -220,4 +220,10 @@
     <string name="update_btn_postpone">24ч</string>
     <string name="update_btn_skip">Пропустить</string>
     <string name="settings_auto_check_updates">Автоматически проверять обновления</string>
+    <string name="notif_action_stop">Остановить</string>
+    <string name="notif_server_active_clients_text">Порт %1$d • активных клиентов: %2$d</string>
+    <string name="bg_sharing_title">Работать в фоне</string>
+    <string name="bg_sharing_subtitle">Не даёт серверу уснуть дольше 12 часов при выключенном экране. Может расходовать больше батареи.</string>
+    <string name="bg_sharing_btn_battery">Батарея</string>
+    <string name="bg_sharing_btn_notifications">Уведомления</string>
 </resources>

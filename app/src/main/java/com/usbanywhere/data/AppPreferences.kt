@@ -32,6 +32,7 @@ object AppPreferences {
     const val KEY_BIND_ADDRESS = "pref_bind_address"
     const val KEY_OLED_DIM_MODE = "pref_oled_dim_mode"
     const val KEY_AUTO_CHECK_UPDATES = "pref_auto_check_updates"
+    const val KEY_EXTENDED_BACKGROUND_SHARING = "pref_extended_background_sharing"
     const val KEY_SKIPPED_UPDATE_VERSION = "pref_skipped_update_version"
     const val KEY_UPDATE_SNOOZE_UNTIL_MS = "pref_update_snooze_until_ms"
     const val KEY_LAST_UPDATE_CHECK_MS = "pref_last_update_check_ms"
@@ -48,6 +49,7 @@ object AppPreferences {
     const val DEFAULT_NOTIFICATIONS_ENABLED = true
     const val DEFAULT_HAPTIC_FEEDBACK_ENABLED = true
     const val DEFAULT_AUTO_CHECK_UPDATES = true
+    const val DEFAULT_EXTENDED_BACKGROUND_SHARING = false
 
     private fun getPrefs(context: Context): SharedPreferences {
         return context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
@@ -101,6 +103,14 @@ object AppPreferences {
 
     fun setAutoCheckUpdates(context: Context, enabled: Boolean) {
         getPrefs(context).edit().putBoolean(KEY_AUTO_CHECK_UPDATES, enabled).apply()
+    }
+
+    fun isExtendedBackgroundSharing(context: Context): Boolean {
+        return getPrefs(context).getBoolean(KEY_EXTENDED_BACKGROUND_SHARING, DEFAULT_EXTENDED_BACKGROUND_SHARING)
+    }
+
+    fun setExtendedBackgroundSharing(context: Context, enabled: Boolean) {
+        getPrefs(context).edit().putBoolean(KEY_EXTENDED_BACKGROUND_SHARING, enabled).apply()
     }
 
     fun getSkippedUpdateVersion(context: Context): String {

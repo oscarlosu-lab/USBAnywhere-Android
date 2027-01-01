@@ -1,5 +1,13 @@
 # CHANGELOG - USBAnywhere Android
 
+## [Unreleased]
+
+### Added
+- **Native TCP keepalive on Android 10+**: client connections in both classic LAN and mTLS modes now apply kernel TCP keepalive probes (`60s` idle, `10s` interval, `4` retries) so dead Wi-Fi peers release USB devices quickly instead of waiting ~2 hours. Android 8–9 keeps the safe system fallback.
+- **Initial `bcdDevice` before import**: `OP_REP_DEVLIST` now reports the device revision from `UsbDevice.version` before the first attach (falling back to `0x0100` when unavailable or malformed).
+- **Opt-in background sharing and notification controls**: added a **Keep running in background** toggle (off by default, available in all server modes) with bounded wake-lock renewals past 12 hours, a quick **Stop** button and active client count in the server notification, and one-tap **Battery settings** / **Notifications** shortcuts (automatically hidden on devices without those screens, such as some Android TV builds).
+- **Community Credits**: Thanks to **[@Syntax-Read3r](https://github.com/Syntax-Read3r)** for inspiring the native TCP keepalive, pre-import `bcdDevice` revision, and extended background sharing controls.
+
 ## [4.0.1] - 2027-01-01
 
 ### Added

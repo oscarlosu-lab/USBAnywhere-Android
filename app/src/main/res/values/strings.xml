@@ -221,4 +221,10 @@
     <string name="update_btn_postpone">Later (24h)</string>
     <string name="update_btn_skip">Skip</string>
     <string name="settings_auto_check_updates">Check for updates automatically</string>
+    <string name="notif_action_stop">Stop</string>
+    <string name="notif_server_active_clients_text">Port %1$d • %2$d active client(s)</string>
+    <string name="bg_sharing_title">Keep running in background</string>
+    <string name="bg_sharing_subtitle">Keeps the server awake past 12 hours with the screen off. May use more battery.</string>
+    <string name="bg_sharing_btn_battery">Battery settings</string>
+    <string name="bg_sharing_btn_notifications">Notifications</string>
 </resources>
