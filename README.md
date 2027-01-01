@@ -2,7 +2,7 @@
 
 🌐 **Language / Idioma:** **English** | [Español](README_ES.md)
 
-**v4.0.0** | **Part of the [USBAnywhere Ecosystem](https://github.com/oscarlosu-lab/USBAnywhere)**  
+**v4.0.1** | **Part of the [USBAnywhere Ecosystem](https://github.com/oscarlosu-lab/USBAnywhere)**  
 [🌍 Official Website](https://oscarlosu-lab.github.io/USBAnywhere/) | [📦 Releases & APK](https://github.com/oscarlosu-lab/USBAnywhere-Android/releases/latest) | [🔗 USBAnywhere Windows Client](https://github.com/oscarlosu-lab/USBAnywhere) | [🖥️ USBAnywhere Windows Server](https://github.com/oscarlosu-lab/USBAnywhere-Server) | [💬 Reddit Community](https://www.reddit.com/r/UsbAnywhere/) | [☀️ Sunshine & Moonlight Setup](docs/SUNSHINE_MOONLIGHT_INTEGRATION_EN.md) | [📖 Strategic Roadmap](ROADMAP.md) | [🔄 Engineering Workflow](WORKFLOW.md)
 
 > [!CAUTION]
@@ -216,11 +216,12 @@ app/src/main/
 
 ---
 
-## 🆕 What's New in v4.0.0
+## 🆕 What's New in v4.0.1
 
-- 🔐 **Mutual TLS 1.3 / 1.2 Secure Pairing (`#48`)**: Optional `Secure-only (mTLS · 3243)` mode with hardware-backed keys, per-PC approval/revoke and instant disconnect. 15 languages.
-- 💾 **More Reliable USB Storage**: Fixed re-attaching pendrives right after another client released them, without touching gamepads, wheels, audio or cameras.
-- 🔌 **Opt-In Persistent USB Permission**: `device_filter.xml` for common USB classes plus FTDI, Xilinx cables and ASIX adapters, active only if you enable *Auto-start on USB*.
+- 🎬 **Device Policies Now Apply**: **Stream Only** and the other per-device policies decide which devices clients can see and use. Every device starts on **Always PC**, so nothing changes unless you choose another policy.
+- 🔐 **USB Permission at Start (`#20`)**: Android asks for permission as soon as the server starts, for devices you already chose to share.
+- 📶 **Internal Chips Stay Private**: Bluetooth and Wi-Fi chips inside the device are not shared unless you choose to.
+- 🔔 **Update Notice**: A banner tells you about new versions, with a 24-hour snooze and a skip option.
 
 > 📜 Full history of previous versions: [CHANGELOG.md](CHANGELOG.md).
 
