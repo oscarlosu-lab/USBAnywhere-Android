@@ -159,10 +159,13 @@ class HandoffPolicyAndWirelessFilterTest {
             val active = activeField.get(host) as ConcurrentHashMap<String, UsbDeviceConnection>
             val conn = mock(UsbDeviceConnection::class.java)
             active["1-3"] = conn
+            host.connectedDevices.value.first { it.busId == "1-3" }.isAttached = true
 
             SunshineHandoffManager.setMode(HandoffMode.LOCAL_ANDROID_TV)
             assertFalse(active.containsKey("1-3"))
             verify(conn).close()
+            // The list must stop showing it as in use once the stream is over.
+            assertFalse(host.connectedDevices.value.first { it.busId == "1-3" }.isAttached)
         } finally {
             host.destroy()
         }

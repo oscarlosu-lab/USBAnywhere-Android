@@ -210,12 +210,15 @@ class UsbHostManager private constructor(private val context: Context) {
 
     @Synchronized
     fun enforceHandoffPolicies() {
+        var closed = false
         for (busId in activeConnections.keys.toList()) {
             if (!isExportAllowed(busId)) {
                 Log.i(TAG, "Closing $busId: no longer allowed by device handoff policy")
-                closeDevice(busId)
+                closed = closeDevice(busId) || closed
             }
         }
+        // The session worker sees the connection already closed and leaves the device marked as in use.
+        if (closed) refreshDevices()
     }
 
     private fun safeSerial(device: UsbDevice): String =
