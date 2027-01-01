@@ -140,6 +140,25 @@ class UsbHostManager private constructor(private val context: Context) {
 
         fun isAllowedByHandoffPolicy(policy: DeviceHandoffPolicy, mode: HandoffMode): Boolean =
             SunshineHandoffManager.shouldForwardDevice(policy, mode)
+
+        /**
+         * Parses Android UsbDevice.getVersion() ("major.minor", e.g. "5.43" or "12.09")
+         * into 16-bit USB BCD format (0x0543 / 0x1209). Falls back to 0x0100 when absent or malformed.
+         */
+        internal fun parseBcdDeviceVersion(version: String?, fallback: Int = 0x0100): Int {
+            val trimmed = version?.trim().orEmpty()
+            val dot = trimmed.indexOf('.')
+            if (dot <= 0 || dot != trimmed.lastIndexOf('.')) return fallback
+            val majorStr = trimmed.substring(0, dot)
+            val minorStr = trimmed.substring(dot + 1)
+            if (majorStr.length !in 1..2 || minorStr.length != 2) return fallback
+            if (!majorStr.all { it.isDigit() } || !minorStr.all { it.isDigit() }) return fallback
+            val major = majorStr.toInt()
+            val minor = minorStr.toInt()
+            val bcdMajor = ((major / 10) shl 4) or (major % 10)
+            val bcdMinor = ((minor / 10) shl 4) or (minor % 10)
+            return (bcdMajor shl 8) or bcdMinor
+        }
     }
 
     /** Extra device-descriptor data that is only available once the device is opened. */
@@ -433,7 +452,7 @@ class UsbHostManager private constructor(private val context: Context) {
                     speed = cached?.speed ?: mapUsbSpeed(usbDev),
                     vendorId = usbDev.vendorId,
                     productId = usbDev.productId,
-                    bcdDevice = cached?.bcdDevice ?: 0x0100,
+                    bcdDevice = cached?.bcdDevice ?: parseBcdDeviceVersion(runCatching { usbDev.version }.getOrNull()),
                     deviceClass = usbDev.deviceClass,
                     deviceSubclass = usbDev.deviceSubclass,
                     deviceProtocol = usbDev.deviceProtocol,
