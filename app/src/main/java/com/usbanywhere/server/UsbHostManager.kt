@@ -511,9 +511,10 @@ class UsbHostManager private constructor(private val context: Context) {
     internal fun setTemporaryShare(busId: String, bind: Boolean): Boolean {
         val device = findNativeDevice(busId) ?: return false
         if (bind) {
-            if (sharedStates[busId] == false ||
-                deviceHistory.lookupAutoShare(device.vendorId, device.productId, safeSerial(device)) == false
-            ) return false
+            val localChoice = sharedStates[busId]
+                ?: deviceHistory.lookupAutoShare(device.vendorId, device.productId, safeSerial(device))
+                ?: !isWirelessController(device)
+            if (!localChoice) return false
             temporarilyUnbound.remove(busId)
         } else {
             // UNBIND has no session ID and could arrive after another client imported the device.
