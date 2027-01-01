@@ -471,6 +471,7 @@ fun OtgDeviceCard(
                         val next = entries[(entries.indexOf(handoffPolicy) + 1) % entries.size]
                         handoffPolicy = next
                         com.usbanywhere.data.AppPreferences.setDeviceHandoffPolicy(policyCtx, device.busId, next)
+                        com.usbanywhere.server.UsbHostManager.get(policyCtx).enforceHandoffPolicies()
                     },
                     contentPadding = PaddingValues(horizontal = 8.dp, vertical = 2.dp),
                     modifier = Modifier.defaultMinSize(minWidth = 1.dp, minHeight = 24.dp)

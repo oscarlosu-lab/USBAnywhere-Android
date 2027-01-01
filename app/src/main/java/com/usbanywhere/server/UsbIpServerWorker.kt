@@ -101,7 +101,7 @@ class UsbIpServerWorker(
                     when (opCode) {
                         UsbIpConstants.OP_REQ_DEVLIST -> {
                             Log.i(TAG, "Client $clientIp requested device list")
-                            val sharedDevs = hostManager.connectedDevices.value.filter { it.isShared }
+                            val sharedDevs = hostManager.connectedDevices.value.filter { hostManager.isExportAllowed(it.busId) }
                             UsbIpPackets.writeRepDevlist(output, sharedDevs)
                         }
                         UsbIpConstants.OP_REQ_IMPORT -> {
@@ -109,7 +109,8 @@ class UsbIpServerWorker(
                             Log.i(TAG, "Client ${socket.inetAddress} requested attach of device $busId")
 
                             val dev = hostManager.connectedDevices.value.find { it.busId == busId }
-                            val tookOver = if (dev != null && dev.isShared) {
+                            val allowed = dev != null && hostManager.isExportAllowed(busId)
+                            val tookOver = if (allowed) {
                                 sessionRegistry.registerOrTakeover(busId, sessionId) { close() }
                             } else {
                                 false
@@ -123,8 +124,8 @@ class UsbIpServerWorker(
                                 sessionRegistry.release(busId, sessionId)
                                 break
                             }
-                            // Enforce export policy: only devices explicitly shared may be imported
-                            val conn = if (dev != null && dev.isShared) hostManager.openDevice(busId, forceReopen = tookOver) else null
+                            // Enforce export and handoff policy: only devices allowed right now may be imported
+                            val conn = if (allowed) hostManager.openDevice(busId, forceReopen = tookOver) else null
 
                             if (conn != null && dev != null) {
                                 val registered = synchronized(closeLock) {

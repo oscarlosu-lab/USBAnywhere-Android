@@ -9,6 +9,7 @@ import android.widget.Toast
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import java.util.concurrent.CopyOnWriteArrayList
 
 enum class StreamProvider(val id: String) {
     SUNSHINE("sunshine"),
@@ -52,6 +53,25 @@ object SunshineHandoffManager {
 
     private var appContext: Context? = null
     private var handoffServer: SunshineHandoffServer? = null
+    private val modeListeners = CopyOnWriteArrayList<(HandoffMode) -> Unit>()
+
+    fun addModeListener(listener: (HandoffMode) -> Unit) {
+        modeListeners.addIfAbsent(listener)
+    }
+
+    fun removeModeListener(listener: (HandoffMode) -> Unit) {
+        modeListeners.remove(listener)
+    }
+
+    private fun notifyModeListeners(mode: HandoffMode) {
+        for (listener in modeListeners) {
+            try {
+                listener(mode)
+            } catch (t: Throwable) {
+                Log.w(TAG, "Mode listener failed: ${t.message}")
+            }
+        }
+    }
 
     val quickToggleDetector = QuickToggleDetector {
         val newMode = toggleMode()
@@ -77,12 +97,16 @@ object SunshineHandoffManager {
     }
 
     fun setMode(mode: HandoffMode) {
-        if (_currentMode.value != mode) {
+        val changed = _currentMode.value != mode
+        if (changed) {
             _currentMode.value = mode
             Log.i(TAG, "Handoff Mode transitioned to: ${mode.name}")
         }
         if (mode == HandoffMode.LOCAL_ANDROID_TV) {
             _activeProvider.value = null
+        }
+        if (changed) {
+            notifyModeListeners(mode)
         }
     }
 
@@ -100,6 +124,7 @@ object SunshineHandoffManager {
         val next = _currentMode.value.toggled()
         _currentMode.value = next
         Log.i(TAG, "Handoff Mode toggled to: ${next.name}")
+        notifyModeListeners(next)
         return next
     }
 

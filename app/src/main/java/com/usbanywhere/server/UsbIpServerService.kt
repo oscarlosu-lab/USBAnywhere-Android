@@ -592,7 +592,7 @@ class UsbIpServerService : Service() {
                                         obj.put("vid", d.vendorHex.lowercase())
                                         obj.put("pid", d.productHex.lowercase())
                                         obj.put("description", d.friendlyName)
-                                        obj.put("shared", d.isShared)
+                                        obj.put("shared", hm.isExportAllowed(d.busId))
                                         obj.put("attached", d.isAttached)
                                         // Optional descriptor strings; older clients ignore extra keys.
                                         DescriptorNameExport.manufacturer(d).takeIf { it.isNotEmpty() }?.let { obj.put("manufacturer", it) }
@@ -616,6 +616,9 @@ class UsbIpServerService : Service() {
                                 "BIND", "UNBIND" -> {
                                     if (!isValidBusId(arg)) {
                                         org.json.JSONObject().put("status", "ERROR").put("busid", arg).put("message", "Invalid BusId").toString()
+                                    } else if (cmd == "BIND" && !hm.isAllowedByHandoffPolicy(arg)) {
+                                        org.json.JSONObject().put("status", "DENIED").put("busid", arg)
+                                            .put("message", "Blocked by device handoff policy").toString()
                                     } else {
                                         val ok = hm.setTemporaryShare(arg, cmd == "BIND")
                                         org.json.JSONObject().put("status", if (ok) "OK" else "DENIED")
