@@ -2,7 +2,7 @@
 
 🌐 **Idioma / Language:** [English](README.md) | **Español**
 
-**v4.0.0** | **Parte del [Ecosistema USBAnywhere](https://github.com/oscarlosu-lab/USBAnywhere)**  
+**v4.0.1** | **Parte del [Ecosistema USBAnywhere](https://github.com/oscarlosu-lab/USBAnywhere)**  
 [🌍 Web Oficial](https://oscarlosu-lab.github.io/USBAnywhere/) | [📦 Releases y APK](https://github.com/oscarlosu-lab/USBAnywhere-Android/releases/latest) | [🔗 USBAnywhere Cliente Windows](https://github.com/oscarlosu-lab/USBAnywhere) | [🖥️ USBAnywhere Servidor Windows](https://github.com/oscarlosu-lab/USBAnywhere-Server) | [💬 Comunidad Reddit](https://www.reddit.com/r/UsbAnywhere/) | [☀️ Guía Sunshine & Moonlight](docs/SUNSHINE_MOONLIGHT_INTEGRATION_ES.md) | [📖 Roadmap Estratégico](ROADMAP.md) | [🔄 Workflow de Ingeniería](WORKFLOW.md)
 
 > [!CAUTION]
@@ -216,11 +216,12 @@ app/src/main/
 
 ---
 
-## 🆕 Novedades en v4.0.0
+## 🆕 Novedades en v4.0.1
 
-- 🔐 **Emparejamiento Seguro TLS Mutuo 1.3 / 1.2 (`#48`)**: Modo opcional `Solo seguro (mTLS · 3243)` con claves respaldadas por hardware, aprobación/revocación por PC y desconexión instantánea. 15 idiomas.
-- 💾 **Almacenamiento USB Más Fiable**: Corregida la reconexión de pendrives justo después de que otro cliente los liberase, sin afectar a mandos, volantes, audio ni cámaras.
-- 🔌 **Permiso USB Persistente Opcional**: `device_filter.xml` con clases USB comunes más FTDI, cables Xilinx y adaptadores ASIX, activo solo si habilitas *Inicio automático al conectar USB*.
+- 🎬 **Las políticas por dispositivo ya se aplican**: **Solo transmisión** y las demás deciden qué dispositivos pueden ver y usar los clientes. Todos empiezan en **Siempre PC**, así que nada cambia si no eliges otra.
+- 🔐 **Permiso USB al arrancar (`#20`)**: Android pide el permiso en cuanto arranca el servidor, para los dispositivos que ya habías elegido compartir.
+- 📶 **Los chips internos siguen siendo privados**: El Bluetooth y el wifi internos del aparato no se comparten salvo que tú lo elijas.
+- 🔔 **Aviso de actualización**: Un aviso te informa de las versiones nuevas, con opción de posponer 24 horas o saltar la versión.
 
 > 📜 Historial completo de versiones anteriores: [CHANGELOG.md](CHANGELOG.md).
 
@@ -237,7 +238,7 @@ app/src/main/
 
 ## 🙏 Créditos
 
-- **[@MoisQT](https://github.com/MoisQT)** — Corrección de persistencia de Auto-Share ante `BIND`/`UNBIND` USB/IP y tests de regresión (`#19`).
+- **[@MoisQT](https://github.com/MoisQT)** — Corrección de persistencia de Auto-Share ante `BIND`/`UNBIND` USB/IP y tests de regresión (`#19`); petición del permiso USB al arrancar el servidor (`#20`).
 - **[@Syntax-Read3r](https://github.com/Syntax-Read3r)** — Inspiración para el flujo de emparejamiento seguro por TLS mutuo (`#48`).
 - **[@DaydreamerPP](https://github.com/DaydreamerPP)** — Inspiración para el filtro persistente `device_filter.xml` (`DaydreamerPP/USBAnywhere-Android@bf9f0a8c`: FTDI/Digilent SMT2, ASIX AX88179 y Xilinx Platform Cable II).
 - Comunidad **r/UsbAnywhere** — Pruebas en hardware real, comentarios y reportes en Android, Android TV y Meta Quest.

@@ -6,7 +6,7 @@
 
 | Versión | Soportada | Estado |
 | --- | --- | --- |
-| 4.0.0 | Sí | Última versión estable |
+| 4.0.1 | Sí | Última versión estable |
 | 3.5.x | Sí | Estable activa |
 | < 3.5 | No | Sin soporte |
 

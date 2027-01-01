@@ -198,18 +198,22 @@ object AppPreferences {
         getPrefs(context).edit().putString(KEY_BIND_ADDRESS, normalized).apply()
     }
 
+    const val KEY_HANDOFF_POLICY_PREFIX = "pref_handoff_policy_v2_"
+    val DEFAULT_DEVICE_HANDOFF_POLICY = com.usbanywhere.gaming.sunshine.DeviceHandoffPolicy.ALWAYS_FORWARD
+
     fun getDeviceHandoffPolicy(context: Context, busId: String): com.usbanywhere.gaming.sunshine.DeviceHandoffPolicy {
-        val raw = getPrefs(context).getString("pref_handoff_policy_$busId", null)
+        // Use a v2 key so legacy values saved before policy enforcement was wired never lock out existing devices.
+        val raw = getPrefs(context).getString("$KEY_HANDOFF_POLICY_PREFIX$busId", null)
         return try {
             if (raw != null) com.usbanywhere.gaming.sunshine.DeviceHandoffPolicy.valueOf(raw)
-            else com.usbanywhere.gaming.sunshine.DeviceHandoffPolicy.ONLY_DURING_STREAM
+            else DEFAULT_DEVICE_HANDOFF_POLICY
         } catch (_: Exception) {
-            com.usbanywhere.gaming.sunshine.DeviceHandoffPolicy.ONLY_DURING_STREAM
+            DEFAULT_DEVICE_HANDOFF_POLICY
         }
     }
 
     fun setDeviceHandoffPolicy(context: Context, busId: String, policy: com.usbanywhere.gaming.sunshine.DeviceHandoffPolicy) {
-        getPrefs(context).edit().putString("pref_handoff_policy_$busId", policy.name).apply()
+        getPrefs(context).edit().putString("$KEY_HANDOFF_POLICY_PREFIX$busId", policy.name).apply()
     }
 
     private val syncExecutor = java.util.concurrent.Executors.newSingleThreadExecutor()

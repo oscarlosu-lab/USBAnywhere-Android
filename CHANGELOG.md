@@ -1,5 +1,17 @@
 # CHANGELOG - USBAnywhere Android
 
+## [4.0.1] - 2027-01-01
+
+### Added
+- **Update notice**: the app checks for new versions when it opens, at most every 12 hours, and shows a banner with **Update now**, **Later (24h)** and **Skip**. The banner also shows the download progress and lets you retry if it fails. You can turn the check off in Settings.
+
+### Fixed
+- **Device policies now apply**: **Stream Only** and the other per-device policies were saved but had no effect. They now decide which devices clients can see and use, and a device is disconnected as soon as its policy no longer allows it. Every device starts on **Always PC**, so nothing changes unless you choose another policy; choose it again if you had set one before.
+- **Internal Bluetooth and Wi-Fi chips are not shared by default**: wireless chips connected inside the phone, tablet or TV box stay private until you share them yourself.
+- **Devices no longer stay marked as in use** after a stream ends.
+- **USB permission requested when the server starts (`#20`)**: Android is now asked for permission as soon as the server starts for USB devices you already chose to share, one dialog at a time and once per connection. If you deny it, the app does not ask again on its own; the **Grant Android USB Permission** button still does.
+- **Community Credits**: Thanks to **[@MoisQT](https://github.com/MoisQT)** for reporting `#20` and for the idea (`MoisQT/USBAnywhere-Android@5b57ffb9`).
+
 ## [4.0.0] - 2026-12-29
 
 ### Added & Fixed

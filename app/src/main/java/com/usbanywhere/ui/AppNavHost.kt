@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import com.usbanywhere.ui.settings.UpdateUiState
+import com.usbanywhere.ui.settings.updateOfferedByBanner
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -204,8 +205,14 @@ fun AppNavHost(
                 .padding(innerPadding)
                 .background(DeepDarkBg)
         ) {
-            val available = updateState as? UpdateUiState.Available
-            if (available != null) {
+            val offered = updateOfferedByBanner(updateState)
+            val bannerText = when (val state = updateState) {
+                is UpdateUiState.Available -> stringResource(R.string.update_banner_title, state.info.latestVersion)
+                is UpdateUiState.Downloading -> stringResource(R.string.settings_update_downloading, state.progress)
+                is UpdateUiState.Error -> offered?.let { stringResource(R.string.settings_update_error_retry, state.message) }
+                else -> null
+            }
+            if (bannerText != null) {
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -214,29 +221,31 @@ fun AppNavHost(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        text = stringResource(R.string.update_banner_title, available.info.latestVersion),
+                        text = bannerText,
                         color = Color.White,
                         fontSize = 12.sp,
                         fontWeight = FontWeight.SemiBold,
                         modifier = Modifier.weight(1f)
                     )
-                    TextButton(
-                        onClick = { settingsViewModel.downloadAndInstallUpdate(available.info) },
-                        modifier = Modifier.tvFocusRing(RoundedCornerShape(8.dp), zoom = 1.0f)
-                    ) {
-                        Text(stringResource(R.string.update_btn_now), color = NeonGreen, fontSize = 11.sp, fontWeight = FontWeight.Bold)
-                    }
-                    TextButton(
-                        onClick = { settingsViewModel.postponeUpdate() },
-                        modifier = Modifier.tvFocusRing(RoundedCornerShape(8.dp), zoom = 1.0f)
-                    ) {
-                        Text(stringResource(R.string.update_btn_postpone), color = NeonCyan, fontSize = 11.sp)
-                    }
-                    TextButton(
-                        onClick = { settingsViewModel.skipUpdate(available.info.latestVersion) },
-                        modifier = Modifier.tvFocusRing(RoundedCornerShape(8.dp), zoom = 1.0f)
-                    ) {
-                        Text(stringResource(R.string.update_btn_skip), color = Color.LightGray, fontSize = 11.sp)
+                    if (offered != null) {
+                        TextButton(
+                            onClick = { settingsViewModel.downloadAndInstallUpdate(offered) },
+                            modifier = Modifier.tvFocusRing(RoundedCornerShape(8.dp), zoom = 1.0f)
+                        ) {
+                            Text(stringResource(R.string.update_btn_now), color = NeonGreen, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                        }
+                        TextButton(
+                            onClick = { settingsViewModel.postponeUpdate() },
+                            modifier = Modifier.tvFocusRing(RoundedCornerShape(8.dp), zoom = 1.0f)
+                        ) {
+                            Text(stringResource(R.string.update_btn_postpone), color = NeonCyan, fontSize = 11.sp)
+                        }
+                        TextButton(
+                            onClick = { settingsViewModel.skipUpdate(offered.latestVersion) },
+                            modifier = Modifier.tvFocusRing(RoundedCornerShape(8.dp), zoom = 1.0f)
+                        ) {
+                            Text(stringResource(R.string.update_btn_skip), color = Color.LightGray, fontSize = 11.sp)
+                        }
                     }
                 }
             }

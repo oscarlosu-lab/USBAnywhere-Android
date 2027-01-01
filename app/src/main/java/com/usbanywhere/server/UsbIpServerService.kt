@@ -370,6 +370,7 @@ class UsbIpServerService : Service() {
                     )
                     Log.i(TAG, "USBAnywhere Secure mTLS Server started on $localIp:${server.localPort} (pin=${PinFormatter.shortPreview(identity.pinSha256)}...)")
                     startStatsMonitor(localIp)
+                    requestMissingUsbPermissions()
                 } catch (e: Exception) {
                     Log.e(TAG, "Secure mTLS server error: ${e.message}")
                     secureTlsServer = null
@@ -403,6 +404,7 @@ class UsbIpServerService : Service() {
                 startUdpResponder()
                 startTcpControlResponder()
                 startStatsMonitor(localIp)
+                requestMissingUsbPermissions()
 
                 while (isActive && !socket.isClosed) {
                     val clientSocket: Socket = socket.accept()
@@ -438,6 +440,15 @@ class UsbIpServerService : Service() {
                     )
                 }
             }
+        }
+    }
+
+    /** Devices plugged in before the server started never send an attach event. */
+    private fun requestMissingUsbPermissions() {
+        try {
+            UsbHostManager.get(applicationContext).requestMissingPermissions()
+        } catch (e: Exception) {
+            Log.w(TAG, "Could not check USB permissions on start: ${e.message}")
         }
     }
 
@@ -592,7 +603,7 @@ class UsbIpServerService : Service() {
                                         obj.put("vid", d.vendorHex.lowercase())
                                         obj.put("pid", d.productHex.lowercase())
                                         obj.put("description", d.friendlyName)
-                                        obj.put("shared", d.isShared)
+                                        obj.put("shared", hm.isExportAllowed(d.busId))
                                         obj.put("attached", d.isAttached)
                                         // Optional descriptor strings; older clients ignore extra keys.
                                         DescriptorNameExport.manufacturer(d).takeIf { it.isNotEmpty() }?.let { obj.put("manufacturer", it) }
@@ -616,6 +627,9 @@ class UsbIpServerService : Service() {
                                 "BIND", "UNBIND" -> {
                                     if (!isValidBusId(arg)) {
                                         org.json.JSONObject().put("status", "ERROR").put("busid", arg).put("message", "Invalid BusId").toString()
+                                    } else if (cmd == "BIND" && !hm.isAllowedByHandoffPolicy(arg)) {
+                                        org.json.JSONObject().put("status", "DENIED").put("busid", arg)
+                                            .put("message", "Blocked by device handoff policy").toString()
                                     } else {
                                         val ok = hm.setTemporaryShare(arg, cmd == "BIND")
                                         org.json.JSONObject().put("status", if (ok) "OK" else "DENIED")
@@ -625,9 +639,9 @@ class UsbIpServerService : Service() {
                                 "STATUS" -> {
                                     val versionName = try {
                                         @Suppress("DEPRECATION")
-                                        packageManager.getPackageInfo(packageName, 0).versionName ?: "4.0.0"
+                                        packageManager.getPackageInfo(packageName, 0).versionName ?: "4.0.1"
                                     } catch (_: Exception) {
-                                        "4.0.0"
+                                        "4.0.1"
                                     }
                                     org.json.JSONObject()
                                         .put("status", "OK")

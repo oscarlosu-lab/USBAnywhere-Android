@@ -94,6 +94,17 @@ class AutoShareTest {
     }
 
     @Test
+    fun bindCannotShareWirelessChipNobodyChose() {
+        doReturn(0xE0).`when`(devices.values.single()).deviceClass
+        host.refreshDevices()
+        assertFalse(shared())
+        assertFalse(host.setTemporaryShare(bus, true))
+        host.setDeviceShared(bus, true)
+        assertTrue(host.setTemporaryShare(bus, true))
+        assertTrue(shared())
+    }
+
+    @Test
     fun missingDeviceCannotBeBound() {
         devices.clear()
         assertFalse(host.setTemporaryShare(bus, true))
