@@ -54,7 +54,7 @@
     <string name="client_status_connected">Terhubung ke %1$s! Ditemukan %2$d perangkat.</string>
     <string name="client_status_no_devices">Tidak ada perangkat yang diekspor di %1$s.</string>
     <string name="client_status_attaching">Menyambungkan perangkat jarak jauh %1$s...</string>
-    <string name="client_status_attached">Tersambung %1$s (%2$s)!</string>
+    <string name="client_status_attached">%1$s (%2$s) dipesan. Memeriksa perangkat...</string>
     <string name="client_status_attach_failed">Gagal menyambungkan perangkat jarak jauh %1$s.</string>
     <string name="client_status_reconnecting">Koneksi terputus. Menyambung ulang ke %1$s (Percobaan %2$d/%3$d)...</string>
     <string name="client_status_reconnected">Berhasil menyambung ulang ke %1$s!</string>
@@ -77,10 +77,10 @@
     <string name="client_detach">Lepas</string>
     <string name="client_server_selected">Dipilih</string>
     <string name="client_server_inspect">Periksa</string>
-    <string name="client_attached">Terpasang</string>
+    <string name="client_attached">Terhubung</string>
     <string name="client_attach">Pasang</string>
     <string name="client_instructions_title">Hubungkan ke Server USB Jarak Jauh</string>
-    <string name="client_instructions_body">Jalankan USBAnywhere di PC atau host Linux pada jaringan yang sama, lalu ketuk \'Auto-Scan\' atau masukkan alamat IP-nya untuk melihat dan memasang perangkat USB bersama.</string>
+    <string name="client_instructions_body">Jalankan USBAnywhere di PC atau host Linux di jaringan yang sama, lalu ketuk Pindai Otomatis atau masukkan alamat IP untuk memakai gamepad, mouse, keyboard, adaptor serial USB, atau printer RAW jarak jauh.</string>
 
     <!-- Gamepad tab -->
     <string name="gamepad_stop">Berhenti</string>
@@ -226,4 +226,24 @@
     <string name="bg_sharing_subtitle">Menjaga server tetap aktif lebih dari 12 jam saat layar mati. Dapat memakai lebih banyak baterai.</string>
     <string name="bg_sharing_btn_battery">Setelan baterai</string>
     <string name="bg_sharing_btn_notifications">Notifikasi</string>
+    <string name="client_usb_starting">Menyiapkan perangkat USB jarak jauh...</string>
+    <string name="client_usb_receiving_data">Menerima data</string>
+    <string name="client_usb_system_input_active">Berfungsi di seluruh Android</string>
+    <string name="client_usb_reports_count">%1$d laporan</string>
+    <string name="client_usb_app_only_explain">Saat ini hanya bekerja di dalam aplikasi ini. Untuk memakainya di seluruh Android, jalankan perintah ini sekali setiap kali mulai ulang dari PC dengan debugging USB aktif, atau aktifkan dengan root.</string>
+    <string name="client_usb_copy_adb_cmd">Salin perintah PC</string>
+    <string name="client_usb_cmd_copied">Perintah disalin. Jalankan sekali dari PC Anda.</string>
+    <string name="client_usb_cmd_unavailable">Tidak dapat menyiapkan perintah PC.</string>
+    <string name="client_usb_enable_root">Aktifkan dengan root</string>
+    <string name="client_usb_root_failed">Akses root tidak diberikan atau tidak tersedia.</string>
+    <string name="client_usb_serial_title">Bridge Serial USB (Printer 3D / CNC)</string>
+    <string name="client_usb_baud_label">Baud rate:</string>
+    <string name="client_usb_printer_title">Printer RAW Jaringan</string>
+    <string name="client_usb_raw_badge">RAW</string>
+    <string name="client_usb_copy_address">Salin</string>
+    <string name="client_usb_copied">Disalin ke papan klip.</string>
+    <string name="client_usb_bytes_rx_tx">RX: %1$d B • TX: %2$d B</string>
+    <string name="client_usb_unsupported">Android tidak dapat memakai jenis perangkat USB ini dari jarak jauh. Hubungkan dari PC Windows atau Linux.</string>
+    <string name="client_usb_class_code">Kelas USB %1$s</string>
+    <string name="client_usb_failed">Perangkat USB jarak jauh tidak merespons. Putuskan sambungan lalu coba lagi.</string>
 </resources>

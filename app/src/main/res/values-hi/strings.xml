@@ -54,7 +54,7 @@
     <string name="client_status_connected">%1$s से कनेक्ट हुआ! %2$d डिवाइस मिले।</string>
     <string name="client_status_no_devices">%1$s पर कोई एक्सपोर्टेड डिवाइस नहीं मिला।</string>
     <string name="client_status_attaching">रिमोट डिवाइस %1$s अटैच हो रहा है...</string>
-    <string name="client_status_attached">%1$s (%2$s) अटैच हुआ!</string>
+    <string name="client_status_attached">%1$s (%2$s) आरक्षित किया गया। डिवाइस की जाँच जारी है...</string>
     <string name="client_status_attach_failed">रिमोट डिवाइस %1$s अटैच नहीं हुआ।</string>
     <string name="client_status_reconnecting">कनेक्शन टूट गया। %1$s से फिर कनेक्ट हो रहा है (प्रयास %2$d/%3$d)...</string>
     <string name="client_status_reconnected">%1$s से फिर कनेक्ट हो गया!</string>
@@ -77,10 +77,10 @@
     <string name="client_detach">अलग करें</string>
     <string name="client_server_selected">चयनित</string>
     <string name="client_server_inspect">जांचें</string>
-    <string name="client_attached">जुड़ा हुआ</string>
+    <string name="client_attached">कनेक्टेड</string>
     <string name="client_attach">अटैच करें</string>
     <string name="client_instructions_title">रिमोट USB सर्वर से कनेक्ट करें</string>
-    <string name="client_instructions_body">अपने PC या Linux होस्ट पर एक ही नेटवर्क में USBAnywhere शुरू करें, फिर साझा USB पेरिफेरल देखने और अटैच करने के लिए \'Auto-Scan\' टैप करें या उसका IP पता दर्ज करें।</string>
+    <string name="client_instructions_body">उसी नेटवर्क पर अपने PC या Linux होस्ट पर USBAnywhere शुरू करें, फिर रिमोट गेमपैड, माउस, कीबोर्ड, USB सीरियल एडॉप्टर या RAW प्रिंटर का उपयोग करने के लिए ऑटो-स्कैन टैप करें या उसका IP पता दर्ज करें।</string>
 
     <!-- Gamepad tab -->
     <string name="gamepad_stop">रोकें</string>
@@ -226,4 +226,24 @@
     <string name="bg_sharing_subtitle">स्क्रीन बंद होने पर 12 घंटे के बाद भी सर्वर को सक्रिय रखता है। बैटरी अधिक खर्च हो सकती है।</string>
     <string name="bg_sharing_btn_battery">बैटरी सेटिंग्स</string>
     <string name="bg_sharing_btn_notifications">सूचनाएँ</string>
+    <string name="client_usb_starting">रिमोट USB डिवाइस तैयार किया जा रहा है...</string>
+    <string name="client_usb_receiving_data">डेटा प्राप्त हो रहा है</string>
+    <string name="client_usb_system_input_active">पूरे Android में सक्रिय</string>
+    <string name="client_usb_reports_count">%1$d रिपोर्ट</string>
+    <string name="client_usb_app_only_explain">अभी यह केवल इस ऐप के भीतर काम करता है। इसे पूरे Android में उपयोग करने के लिए, USB डिबगिंग सक्षम PC से हर रीबूट के बाद यह कमांड एक बार चलाएँ, या root से सक्रिय करें।</string>
+    <string name="client_usb_copy_adb_cmd">PC कमांड कॉपी करें</string>
+    <string name="client_usb_cmd_copied">कमांड कॉपी हो गया। इसे अपने PC से एक बार चलाएँ।</string>
+    <string name="client_usb_cmd_unavailable">PC कमांड तैयार नहीं किया जा सका।</string>
+    <string name="client_usb_enable_root">root से सक्रिय करें</string>
+    <string name="client_usb_root_failed">root अनुमति नहीं मिली या उपलब्ध नहीं है।</string>
+    <string name="client_usb_serial_title">USB सीरियल ब्रिज (3D प्रिंटर / CNC)</string>
+    <string name="client_usb_baud_label">बॉड दर:</string>
+    <string name="client_usb_printer_title">नेटवर्क RAW प्रिंटर</string>
+    <string name="client_usb_raw_badge">RAW</string>
+    <string name="client_usb_copy_address">कॉपी करें</string>
+    <string name="client_usb_copied">क्लिपबोर्ड पर कॉपी हो गया।</string>
+    <string name="client_usb_bytes_rx_tx">RX: %1$d B • TX: %2$d B</string>
+    <string name="client_usb_unsupported">Android इस प्रकार के USB डिवाइस का रिमोट उपयोग नहीं कर सकता। इसके बजाय Windows या Linux PC से कनेक्ट करें।</string>
+    <string name="client_usb_class_code">USB वर्ग %1$s</string>
+    <string name="client_usb_failed">रिमोट USB डिवाइस उत्तर नहीं दे रहा है। डिस्कनेक्ट करके फिर से प्रयास करें।</string>
 </resources>

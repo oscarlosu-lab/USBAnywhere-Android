@@ -54,7 +54,7 @@
     <string name="client_status_connected">%1$s sunucusuna bağlandı! %2$d cihaz bulundu.</string>
     <string name="client_status_no_devices">%1$s üzerinde dışa aktarılan cihaz bulunamadı.</string>
     <string name="client_status_attaching">Uzak cihaz %1$s bağlanıyor...</string>
-    <string name="client_status_attached">%1$s (%2$s) bağlandı!</string>
+    <string name="client_status_attached">%1$s (%2$s) ayrıldı. Cihaz kontrol ediliyor...</string>
     <string name="client_status_attach_failed">Uzak cihaz %1$s bağlanamadı.</string>
     <string name="client_status_reconnecting">Bağlantı koptu. %1$s sunucusuna yeniden bağlanılıyor (Deneme %2$d/%3$d)...</string>
     <string name="client_status_reconnected">%1$s sunucusuna yeniden bağlandı!</string>
@@ -77,10 +77,10 @@
     <string name="client_detach">Ayır</string>
     <string name="client_server_selected">Seçili</string>
     <string name="client_server_inspect">İncele</string>
-    <string name="client_attached">Bağlı</string>
+    <string name="client_attached">Bağlandı</string>
     <string name="client_attach">Bağla</string>
     <string name="client_instructions_title">Uzak USB Sunucusuna Bağlan</string>
-    <string name="client_instructions_body">Aynı ağdaki PC veya Linux ana bilgisayarınızda USBAnywhere\'i başlatın, ardından paylaşılan USB çevre birimlerini görüntülemek ve bağlamak için \'Otomatik Tara\'ya dokunun veya IP adresini girin.</string>
+    <string name="client_instructions_body">Aynı ağdaki PC veya Linux ana bilgisayarında USBAnywhere uygulamasını başlatın, ardından uzaktan oyun kumandaları, fare, klavye, USB seri adaptörleri veya RAW yazıcıları kullanmak için Otomatik Tara\'ya dokunun veya IP adresini girin.</string>
 
     <!-- Gamepad tab -->
     <string name="gamepad_stop">Durdur</string>
@@ -226,4 +226,24 @@
     <string name="bg_sharing_subtitle">Ekran kapalıyken 12 saatten sonra da sunucuyu uyanık tutar. Daha fazla pil tüketebilir.</string>
     <string name="bg_sharing_btn_battery">Pil ayarları</string>
     <string name="bg_sharing_btn_notifications">Bildirimler</string>
+    <string name="client_usb_starting">Uzak USB cihazı hazırlanıyor...</string>
+    <string name="client_usb_receiving_data">Veri alınıyor</string>
+    <string name="client_usb_system_input_active">Tüm Android genelinde çalışıyor</string>
+    <string name="client_usb_reports_count">%1$d rapor</string>
+    <string name="client_usb_app_only_explain">Şu anda yalnızca bu uygulama içinde çalışır. Tüm Android genelinde kullanmak için USB hata ayıklama açık bir PC\'den her yeniden başlatmada bir kez bu komutu çalıştırın veya root ile etkinleştirin.</string>
+    <string name="client_usb_copy_adb_cmd">PC komutunu kopyala</string>
+    <string name="client_usb_cmd_copied">Komut kopyalandı. PC\'nizden bir kez çalıştırın.</string>
+    <string name="client_usb_cmd_unavailable">PC komutu hazırlanamadı.</string>
+    <string name="client_usb_enable_root">Root ile etkinleştir</string>
+    <string name="client_usb_root_failed">Root izni verilmedi veya kullanılamıyor.</string>
+    <string name="client_usb_serial_title">USB Seri Köprü (3B Yazıcı / CNC)</string>
+    <string name="client_usb_baud_label">Baud hızı:</string>
+    <string name="client_usb_printer_title">Ağ RAW Yazıcı</string>
+    <string name="client_usb_raw_badge">RAW</string>
+    <string name="client_usb_copy_address">Kopyala</string>
+    <string name="client_usb_copied">Panoya kopyalandı.</string>
+    <string name="client_usb_bytes_rx_tx">RX: %1$d B • TX: %2$d B</string>
+    <string name="client_usb_unsupported">Android bu tür USB cihazlarını uzaktan kullanamaz. Bunun yerine Windows veya Linux PC\'den bağlanın.</string>
+    <string name="client_usb_class_code">USB sınıfı %1$s</string>
+    <string name="client_usb_failed">Uzak USB cihazı yanıt vermiyor. Bağlantıyı kesip tekrar deneyin.</string>
 </resources>

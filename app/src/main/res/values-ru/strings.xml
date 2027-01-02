@@ -54,7 +54,7 @@
     <string name="client_status_connected">Подключено к %1$s! Найдено %2$d устройств.</string>
     <string name="client_status_no_devices">На %1$s не найдено экспортированных устройств.</string>
     <string name="client_status_attaching">Подключение удалённого устройства %1$s...</string>
-    <string name="client_status_attached">Подключено %1$s (%2$s)!</string>
+    <string name="client_status_attached">Зарезервировано %1$s (%2$s). Проверка устройства...</string>
     <string name="client_status_attach_failed">Не удалось подключить удалённое устройство %1$s.</string>
     <string name="client_status_reconnecting">Соединение потеряно. Повторное подключение к %1$s (попытка %2$d/%3$d)...</string>
     <string name="client_status_reconnected">Повторное подключение к %1$s успешно!</string>
@@ -80,7 +80,7 @@
     <string name="client_attached">Подключено</string>
     <string name="client_attach">Подключить</string>
     <string name="client_instructions_title">Подключение к удалённому USB-серверу</string>
-    <string name="client_instructions_body">Запустите USBAnywhere на ПК или хосте Linux в той же сети, затем нажмите «Авто-сканирование» или введите его IP-адрес, чтобы просмотреть и подключить общие USB-устройства.</string>
+    <string name="client_instructions_body">Запустите USBAnywhere на ПК или Linux-хосте в той же сети, затем нажмите автопоиск или введите IP-адрес, чтобы использовать удалённые геймпады, мыши, клавиатуры, USB-последовательные адаптеры или RAW-принтеры.</string>
 
     <!-- Gamepad tab -->
     <string name="gamepad_stop">Стоп</string>
@@ -226,4 +226,24 @@
     <string name="bg_sharing_subtitle">Не даёт серверу уснуть дольше 12 часов при выключенном экране. Может расходовать больше батареи.</string>
     <string name="bg_sharing_btn_battery">Батарея</string>
     <string name="bg_sharing_btn_notifications">Уведомления</string>
+    <string name="client_usb_starting">Подготовка удалённого USB-устройства...</string>
+    <string name="client_usb_receiving_data">Получение данных</string>
+    <string name="client_usb_system_input_active">Работает во всём Android</string>
+    <string name="client_usb_reports_count">%1$d отчётов</string>
+    <string name="client_usb_app_only_explain">Сейчас устройство работает только внутри этого приложения. Чтобы оно работало во всём Android, выполните команду ниже один раз после каждой перезагрузки с ПК с отладкой по USB или включите через root.</string>
+    <string name="client_usb_copy_adb_cmd">Копировать команду ПК</string>
+    <string name="client_usb_cmd_copied">Команда скопирована. Выполните её один раз на ПК.</string>
+    <string name="client_usb_cmd_unavailable">Не удалось подготовить команду для ПК.</string>
+    <string name="client_usb_enable_root">Включить с root</string>
+    <string name="client_usb_root_failed">Права root не получены или недоступны.</string>
+    <string name="client_usb_serial_title">USB-последовательный мост (3D-принтер / ЧПУ)</string>
+    <string name="client_usb_baud_label">Скорость (бод):</string>
+    <string name="client_usb_printer_title">Сетевой RAW-принтер</string>
+    <string name="client_usb_raw_badge">RAW</string>
+    <string name="client_usb_copy_address">Копировать</string>
+    <string name="client_usb_copied">Скопировано в буфер обмена.</string>
+    <string name="client_usb_bytes_rx_tx">RX: %1$d Б • TX: %2$d Б</string>
+    <string name="client_usb_unsupported">Android не позволяет удалённо использовать этот тип USB-устройства. Подключитесь с ПК Windows или Linux.</string>
+    <string name="client_usb_class_code">Класс USB %1$s</string>
+    <string name="client_usb_failed">Удалённое USB-устройство не отвечает. Отключите его и попробуйте снова.</string>
 </resources>

@@ -54,7 +54,7 @@
     <string name="client_status_connected">تم الاتصال بـ %1$s! تم العثور على %2$d جهاز.</string>
     <string name="client_status_no_devices">لم يتم العثور على أجهزة مُصدَّرة على %1$s.</string>
     <string name="client_status_attaching">جارٍ إرفاق الجهاز البعيد %1$s...</string>
-    <string name="client_status_attached">تم إرفاق %1$s (%2$s)!</string>
+    <string name="client_status_attached">تم حجز %1$s (%2$s). جارٍ فحص الجهاز...</string>
     <string name="client_status_attach_failed">فشل إرفاق الجهاز البعيد %1$s.</string>
     <string name="client_status_reconnecting">فُقد الاتصال. جارٍ إعادة الاتصال بـ %1$s (المحاولة %2$d/%3$d)...</string>
     <string name="client_status_reconnected">تمت إعادة الاتصال بـ %1$s بنجاح!</string>
@@ -77,10 +77,10 @@
     <string name="client_detach">فصل</string>
     <string name="client_server_selected">محدد</string>
     <string name="client_server_inspect">فحص</string>
-    <string name="client_attached">مرتبط</string>
+    <string name="client_attached">متصل</string>
     <string name="client_attach">ربط</string>
     <string name="client_instructions_title">الاتصال بخادم USB بعيد</string>
-    <string name="client_instructions_body">ابدأ USBAnywhere على مضيف PC أو Linux في الشبكة نفسها، ثم اضغط «المسح التلقائي» أو أدخل عنوان IP لعرض الأجهزة USB المشتركة وربطها.</string>
+    <string name="client_instructions_body">شغّل USBAnywhere على جهاز PC أو Linux في نفس الشبكة، ثم اضغط على الفحص التلقائي أو أدخل عنوان IP لاستخدام أذرع التحكم والفأرة ولوحة المفاتيح ومحولات USB التسلسلية أو طابعات RAW عن بُعد.</string>
 
     <!-- Gamepad tab -->
     <string name="gamepad_stop">إيقاف</string>
@@ -226,4 +226,24 @@
     <string name="bg_sharing_subtitle">يبقي الخادم نشطًا لأكثر من 12 ساعة مع إطفاء الشاشة. قد يستهلك طاقة أكبر.</string>
     <string name="bg_sharing_btn_battery">إعدادات البطارية</string>
     <string name="bg_sharing_btn_notifications">الإشعارات</string>
+    <string name="client_usb_starting">جارٍ تجهيز جهاز USB البعيد...</string>
+    <string name="client_usb_receiving_data">جارٍ استقبال البيانات</string>
+    <string name="client_usb_system_input_active">يعمل في نظام Android بالكامل</string>
+    <string name="client_usb_reports_count">%1$d تقارير</string>
+    <string name="client_usb_app_only_explain">يعمل حاليًا داخل هذا التطبيق فقط. لاستخدامه في نظام Android بالكامل، شغّل هذا الأمر مرة واحدة بعد كل إعادة تشغيل من كمبيوتر مفعّل عليه تصحيح أخطاء USB، أو فعّله بصلاحية root.</string>
+    <string name="client_usb_copy_adb_cmd">نسخ أمر الكمبيوتر</string>
+    <string name="client_usb_cmd_copied">تم نسخ الأمر. شغّله مرة واحدة من جهاز الكمبيوتر.</string>
+    <string name="client_usb_cmd_unavailable">تعذر تجهيز أمر الكمبيوتر.</string>
+    <string name="client_usb_enable_root">التفعيل بصلاحية root</string>
+    <string name="client_usb_root_failed">لم يتم منح صلاحية root أو أنها غير متوفرة.</string>
+    <string name="client_usb_serial_title">جسر USB التسلسلي (طابعة ثلاثية الأبعاد / CNC)</string>
+    <string name="client_usb_baud_label">معدل البود:</string>
+    <string name="client_usb_printer_title">طابعة RAW عبر الشبكة</string>
+    <string name="client_usb_raw_badge">RAW</string>
+    <string name="client_usb_copy_address">نسخ</string>
+    <string name="client_usb_copied">تم النسخ إلى الحافظة.</string>
+    <string name="client_usb_bytes_rx_tx">RX: %1$d B • TX: %2$d B</string>
+    <string name="client_usb_unsupported">لا يسمح Android باستخدام هذا النوع من أجهزة USB عن بُعد. اتصل به من كمبيوتر Windows أو Linux.</string>
+    <string name="client_usb_class_code">فئة USB %1$s</string>
+    <string name="client_usb_failed">جهاز USB البعيد لا يستجيب. افصله وحاول مرة أخرى.</string>
 </resources>

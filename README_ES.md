@@ -80,7 +80,7 @@ flowchart LR
 ```
 
 1. **Android como Servidor USB de Salón**: Conecta volantes de carreras (Logitech G29, Fanatec, Thrustmaster), joysticks HOTAS o mandos DualSense a tu Nvidia Shield o Android TV box. Transmite el juego con Sunshine/Moonlight mientras el [Cliente Windows de USBAnywhere](https://github.com/oscarlosu-lab/USBAnywhere) recibe los paquetes USB nativos con force feedback completo y gatillos adaptativos.
-2. **Android como Cliente para Periféricos Remotos**: Accede a impresoras 3D (OctoPrint), máquinas CNC, receptores SDR o escáneres conectados a un PC con [Servidor Windows USBAnywhere](https://github.com/oscarlosu-lab/USBAnywhere-Server) o a una Raspberry Pi con Linux.
+2. **Android como Cliente para Periféricos Remotos**: Usa **mandos, ratones y teclados HID** remotos en vivo dentro de la app (con comando `adb` opcional una vez por reinicio desde un PC o acceso root para usarlos en todo Android), enlaza **adaptadores serie USB** (`CDC-ACM`, `CH340`, `CP210x`, `FTDI`) mediante puente TCP local en `127.0.0.1` para impresoras 3D/CNC y envía trabajos a **impresoras USB RAW** por `127.0.0.1`. El resto de clases USB (cámaras, almacenamiento, audio, SDR, etc.) no pueden exponerse a otras apps de Android sin root: para esos dispositivos usa Windows o Linux.
 3. **Sinergia con Sunshine**: Sunshine dispara `POST /api/stream/start` al iniciar la partida y `POST /api/stream/stop` al cerrar el juego, transfiriendo el control del gamepad entre la tele y el PC de forma 100% transparente.
 
 ### 🔗 Componentes del Ecosistema USBAnywhere
@@ -158,7 +158,7 @@ La interfaz de usuario está desarrollada íntegramente en **Jetpack Compose Mat
 | Pestaña | Icono | Propósito |
 |---|:---:|---|
 | **Servidor** | 🔌 | Control del servidor USB/IP rootless con un toque, detección OTG en tiempo real y tarjeta principal de estado. |
-| **Cliente** | 💻 | Auto-descubrimiento de servidores USB/IP por mDNS y UDP 3241, conexión manual por IP y tarjeta de asistencia. |
+| **Cliente** | 💻 | Auto-descubrimiento (escaneo TCP 3240, UDP 3241 y mDNS), conexión manual por IP, entrada HID remota en vivo (más modo global opcional por `adb`/root), puente TCP local `127.0.0.1` para serie (`CDC-ACM`/`CH340`/`CP210x`/`FTDI`) e impresoras RAW, y aviso claro para clases no soportadas. |
 | **Gamepad** | 🎮 | Monitor de sondeo en vivo (Hz, jitter, mín/máx), simulador a 1000/8000 Hz, alternancia Sunshine y slots multijugador fijos. |
 | **Ajustes** | ⚙️ | Optimización de baja latencia (`TCP_NODELAY`, búfers circulares), arranque opcional en inicio/USB, modo kiosco y puertos (:3240, :3242). |
 

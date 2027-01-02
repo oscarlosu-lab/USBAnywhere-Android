@@ -54,7 +54,7 @@
     <string name="client_status_connected">%1$s에 연결됨! 장치 %2$d개를 찾았습니다.</string>
     <string name="client_status_no_devices">%1$s에서 내보낸 장치를 찾을 수 없습니다.</string>
     <string name="client_status_attaching">원격 장치 %1$s 연결 중...</string>
-    <string name="client_status_attached">%1$s (%2$s) 연결됨!</string>
+    <string name="client_status_attached">%1$s (%2$s) 예약됨. 장치 확인 중...</string>
     <string name="client_status_attach_failed">원격 장치 %1$s 연결에 실패했습니다.</string>
     <string name="client_status_reconnecting">연결이 끊어졌습니다. %1$s에 다시 연결 중 (시도 %2$d/%3$d)...</string>
     <string name="client_status_reconnected">%1$s에 다시 연결되었습니다!</string>
@@ -80,7 +80,7 @@
     <string name="client_attached">연결됨</string>
     <string name="client_attach">연결</string>
     <string name="client_instructions_title">원격 USB 서버에 연결</string>
-    <string name="client_instructions_body">같은 네트워크의 PC 또는 Linux 호스트에서 USBAnywhere를 실행한 뒤 \'자동 스캔\'을 탭하거나 IP 주소를 입력해 공유 USB 주변기기를 확인하고 연결하세요.</string>
+    <string name="client_instructions_body">같은 네트워크의 PC 또는 Linux 호스트에서 USBAnywhere를 실행한 뒤 자동 스캔을 누르거나 IP 주소를 입력해 원격 게임패드, 마우스, 키보드, USB 시리얼 어댑터 또는 RAW 프린터를 사용하세요.</string>
 
     <!-- Gamepad tab -->
     <string name="gamepad_stop">중지</string>
@@ -226,4 +226,24 @@
     <string name="bg_sharing_subtitle">화면이 꺼진 상태로 12시간이 지나도 서버를 깨워 둡니다. 배터리를 더 사용할 수 있습니다.</string>
     <string name="bg_sharing_btn_battery">배터리 설정</string>
     <string name="bg_sharing_btn_notifications">알림</string>
+    <string name="client_usb_starting">원격 USB 장치 준비 중...</string>
+    <string name="client_usb_receiving_data">데이터 수신 중</string>
+    <string name="client_usb_system_input_active">Android 전체에서 작동 중</string>
+    <string name="client_usb_reports_count">리포트 %1$d개</string>
+    <string name="client_usb_app_only_explain">현재는 이 앱 안에서만 작동합니다. Android 전체에서 사용하려면 USB 디버깅이 켜진 PC에서 아래 명령을 재부팅마다 한 번 실행하거나 root로 활성화하세요.</string>
+    <string name="client_usb_copy_adb_cmd">PC 명령 복사</string>
+    <string name="client_usb_cmd_copied">명령을 복사했습니다. PC에서 한 번 실행하세요.</string>
+    <string name="client_usb_cmd_unavailable">PC 명령을 준비할 수 없습니다.</string>
+    <string name="client_usb_enable_root">root로 활성화</string>
+    <string name="client_usb_root_failed">root 권한이 거부되었거나 사용할 수 없습니다.</string>
+    <string name="client_usb_serial_title">USB 시리얼 브리지 (3D 프린터 / CNC)</string>
+    <string name="client_usb_baud_label">보드레이트:</string>
+    <string name="client_usb_printer_title">네트워크 RAW 프린터</string>
+    <string name="client_usb_raw_badge">RAW</string>
+    <string name="client_usb_copy_address">복사</string>
+    <string name="client_usb_copied">클립보드에 복사되었습니다.</string>
+    <string name="client_usb_bytes_rx_tx">RX: %1$d B • TX: %2$d B</string>
+    <string name="client_usb_unsupported">Android에서는 이 유형의 USB 장치를 원격으로 사용할 수 없습니다. Windows 또는 Linux PC에서 연결하세요.</string>
+    <string name="client_usb_class_code">USB 클래스 %1$s</string>
+    <string name="client_usb_failed">원격 USB 장치가 응답하지 않습니다. 연결을 끊고 다시 시도하세요.</string>
 </resources>

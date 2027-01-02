@@ -155,6 +155,16 @@ object GamepadInputManager {
         return true
     }
 
+    /** Shows a controller used through USB/IP, already decoded. */
+    fun updateRemoteState(state: GamepadState) {
+        _pollingStats.value = tracker.recordEvent(state.timestampNs)
+        _gamepadState.value = state
+    }
+
+    fun clearRemoteState() {
+        _gamepadState.value = GamepadState()
+    }
+
     fun handleRemoteReport(report: ByteArray) {
         if (report.size < 6) return
         val now = System.nanoTime()

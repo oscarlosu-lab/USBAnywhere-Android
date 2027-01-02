@@ -54,6 +54,7 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.usbanywhere.R
 import com.usbanywhere.catalog.UsbCategory
+import com.usbanywhere.client.urb.RemoteUsbPhase
 import com.usbanywhere.data.RemoteServer
 import com.usbanywhere.data.TunnelState
 import com.usbanywhere.data.UsbExportedDevice
@@ -76,6 +77,7 @@ fun ClientTab(viewModel: ClientViewModel) {
     val remoteDevices by viewModel.remoteDevices.collectAsStateWithLifecycle()
     val selectedServer by viewModel.selectedServer.collectAsStateWithLifecycle()
     val attachedDevice by viewModel.attachedDevice.collectAsStateWithLifecycle()
+    val remoteUsb by viewModel.remoteUsb.collectAsStateWithLifecycle()
     val tunnelState by viewModel.tunnelState.collectAsStateWithLifecycle()
     val reconnectAttempt by viewModel.reconnectAttempt.collectAsStateWithLifecycle()
     val statusMessage by viewModel.statusMessage.collectAsStateWithLifecycle()
@@ -124,6 +126,16 @@ fun ClientTab(viewModel: ClientViewModel) {
                     reconnectAttempt = reconnectAttempt,
                     onDisconnect = { viewModel.detachCurrentDevice() }
                 )
+            }
+            if (remoteUsb.phase != RemoteUsbPhase.IDLE) {
+                item {
+                    RemoteUsbCard(
+                        state = remoteUsb,
+                        onSetSerialBaud = { viewModel.setSerialBaud(it) },
+                        onPrepareSystemInputCommand = { viewModel.systemInputCommand() },
+                        onStartSystemInputWithRoot = { viewModel.startSystemInputWithRoot() }
+                    )
+                }
             }
         }
 

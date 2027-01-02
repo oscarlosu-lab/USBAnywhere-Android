@@ -54,7 +54,7 @@
     <string name="client_status_connected">已连接到 %1$s！发现 %2$d 个设备。</string>
     <string name="client_status_no_devices">%1$s 上未找到导出设备。</string>
     <string name="client_status_attaching">正在附加远程设备 %1$s...</string>
-    <string name="client_status_attached">已附加 %1$s (%2$s)！</string>
+    <string name="client_status_attached">已保留 %1$s (%2$s)，正在检查设备...</string>
     <string name="client_status_attach_failed">附加远程设备 %1$s 失败。</string>
     <string name="client_status_reconnecting">连接丢失。重新连接到 %1$s (尝试 %2$d/%3$d)...</string>
     <string name="client_status_reconnected">成功重新连接到 %1$s！</string>
@@ -80,7 +80,7 @@
     <string name="client_attached">已连接</string>
     <string name="client_attach">连接</string>
     <string name="client_instructions_title">连接到远程 USB 服务器</string>
-    <string name="client_instructions_body">在同一网络的 PC 或 Linux 主机上启动 USBAnywhere，然后点按“自动扫描”或输入其 IP 地址，以查看并连接共享的 USB 外设。</string>
+    <string name="client_instructions_body">在同一网络的 PC 或 Linux 主机上启动 USBAnywhere，然后点击“自动扫描”或输入其 IP 地址，即可使用远程手柄、鼠标、键盘、USB 串口适配器或 RAW 打印机。</string>
 
     <!-- Gamepad tab -->
     <string name="gamepad_stop">停止</string>
@@ -226,4 +226,24 @@
     <string name="bg_sharing_subtitle">息屏超过 12 小时后仍保持服务器唤醒，可能会增加耗电。</string>
     <string name="bg_sharing_btn_battery">电池设置</string>
     <string name="bg_sharing_btn_notifications">通知</string>
+    <string name="client_usb_starting">正在准备远程 USB 设备...</string>
+    <string name="client_usb_receiving_data">正在接收数据</string>
+    <string name="client_usb_system_input_active">可在整个 Android 系统中生效</string>
+    <string name="client_usb_reports_count">%1$d 次读取</string>
+    <string name="client_usb_app_only_explain">当前仅在本应用内生效。要在整个 Android 系统中使用，请从已开启 USB 调试的电脑执行一次以下命令（每次重启后），或通过 root 启用。</string>
+    <string name="client_usb_copy_adb_cmd">复制电脑命令</string>
+    <string name="client_usb_cmd_copied">命令已复制，请在电脑上运行一次。</string>
+    <string name="client_usb_cmd_unavailable">无法准备电脑命令。</string>
+    <string name="client_usb_enable_root">使用 root 启用</string>
+    <string name="client_usb_root_failed">未获得 root 权限或当前不可用。</string>
+    <string name="client_usb_serial_title">USB 串口桥接（3D 打印机 / CNC）</string>
+    <string name="client_usb_baud_label">波特率：</string>
+    <string name="client_usb_printer_title">网络 RAW 打印机</string>
+    <string name="client_usb_raw_badge">RAW</string>
+    <string name="client_usb_copy_address">复制</string>
+    <string name="client_usb_copied">已复制到剪贴板。</string>
+    <string name="client_usb_bytes_rx_tx">RX: %1$d B • TX: %2$d B</string>
+    <string name="client_usb_unsupported">Android 无法远程使用此类 USB 设备，请改用 Windows 或 Linux 电脑连接。</string>
+    <string name="client_usb_class_code">USB 类型 %1$s</string>
+    <string name="client_usb_failed">远程 USB 设备无响应，请断开后重试。</string>
 </resources>

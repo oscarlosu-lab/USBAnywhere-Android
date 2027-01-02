@@ -54,7 +54,7 @@
     <string name="client_status_connected">Connesso a %1$s! Trovati %2$d dispositivi.</string>
     <string name="client_status_no_devices">Nessun dispositivo esportato trovato su %1$s.</string>
     <string name="client_status_attaching">Collegamento del dispositivo remoto %1$s...</string>
-    <string name="client_status_attached">Collegato %1$s (%2$s)!</string>
+    <string name="client_status_attached">Prenotato %1$s (%2$s). Controllo dispositivo...</string>
     <string name="client_status_attach_failed">Impossibile collegare il dispositivo remoto %1$s.</string>
     <string name="client_status_reconnecting">Connessione persa. Riconnessione a %1$s (tentativo %2$d/%3$d)...</string>
     <string name="client_status_reconnected">Riconnesso a %1$s con successo!</string>
@@ -77,10 +77,10 @@
     <string name="client_detach">Scollega</string>
     <string name="client_server_selected">Selezionato</string>
     <string name="client_server_inspect">Ispeziona</string>
-    <string name="client_attached">Collegato</string>
+    <string name="client_attached">Connesso</string>
     <string name="client_attach">Collega</string>
     <string name="client_instructions_title">Connetti a un server USB remoto</string>
-    <string name="client_instructions_body">Avvia USBAnywhere sul PC o host Linux sulla stessa rete, poi tocca \'Auto-Scan\' o inserisci il suo indirizzo IP per visualizzare e collegare le periferiche USB condivise.</string>
+    <string name="client_instructions_body">Avvia USBAnywhere sul tuo PC o host Linux nella stessa rete, poi tocca Scansione automatica o inserisci l\'indirizzo IP per usare gamepad, mouse, tastiere, adattatori seriali USB o stampanti RAW remoti.</string>
 
     <!-- Gamepad tab -->
     <string name="gamepad_stop">Stop</string>
@@ -226,4 +226,24 @@
     <string name="bg_sharing_subtitle">Mantiene il server sveglio oltre 12 ore a schermo spento. Può consumare più batteria.</string>
     <string name="bg_sharing_btn_battery">Batteria</string>
     <string name="bg_sharing_btn_notifications">Notifiche</string>
+    <string name="client_usb_starting">Preparazione del dispositivo USB remoto...</string>
+    <string name="client_usb_receiving_data">Ricezione dati</string>
+    <string name="client_usb_system_input_active">Funziona in tutto Android</string>
+    <string name="client_usb_reports_count">%1$d letture</string>
+    <string name="client_usb_app_only_explain">Al momento funziona solo in questa app. Per usarlo in tutto Android, esegui questo comando una volta a ogni riavvio da un PC con debug USB attivo, oppure attivalo con root.</string>
+    <string name="client_usb_copy_adb_cmd">Copia comando PC</string>
+    <string name="client_usb_cmd_copied">Comando copiato. Eseguilo una volta dal tuo PC.</string>
+    <string name="client_usb_cmd_unavailable">Impossibile preparare il comando PC.</string>
+    <string name="client_usb_enable_root">Attiva con root</string>
+    <string name="client_usb_root_failed">Accesso root non concesso o non disponibile.</string>
+    <string name="client_usb_serial_title">Bridge seriale USB (Stampante 3D / CNC)</string>
+    <string name="client_usb_baud_label">Velocità (baud):</string>
+    <string name="client_usb_printer_title">Stampante RAW di rete</string>
+    <string name="client_usb_raw_badge">RAW</string>
+    <string name="client_usb_copy_address">Copia</string>
+    <string name="client_usb_copied">Copiato negli appunti.</string>
+    <string name="client_usb_bytes_rx_tx">RX: %1$d B • TX: %2$d B</string>
+    <string name="client_usb_unsupported">Android non può usare questo tipo di dispositivo USB da remoto. Collegati da un PC Windows o Linux.</string>
+    <string name="client_usb_class_code">Classe USB %1$s</string>
+    <string name="client_usb_failed">Il dispositivo USB remoto non risponde. Disconnettilo e riprova.</string>
 </resources>

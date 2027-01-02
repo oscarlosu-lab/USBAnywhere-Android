@@ -13,15 +13,24 @@ import androidx.lifecycle.viewModelScope
 import com.usbanywhere.R
 import com.usbanywhere.client.UsbDiscovery
 import com.usbanywhere.client.UsbIpClient
+import com.usbanywhere.client.hid.UhidDevice
+import com.usbanywhere.client.urb.RemoteUsbPhase
+import com.usbanywhere.client.urb.RemoteUsbState
 import com.usbanywhere.data.RemoteServer
 import com.usbanywhere.data.TunnelState
 import com.usbanywhere.data.UsbExportedDevice
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.distinctUntilChangedBy
+import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 class ClientViewModel(application: Application) : AndroidViewModel(application) {
 
@@ -31,7 +40,21 @@ class ClientViewModel(application: Application) : AndroidViewModel(application) 
     }
 
     private val discovery = UsbDiscovery(application)
-    private val client = UsbIpClient()
+    private val client = UsbIpClient().apply {
+        openSystemInput = { UhidDevice.open(application.applicationInfo.uid) }
+    }
+
+    /** What the attached device is doing. A mouse changes it up to 1000 times a second; the screen needs about 10. */
+    val remoteUsb: StateFlow<RemoteUsbState> = flow {
+        client.remoteUsb.collect { emit(it); delay(100) }
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), RemoteUsbState())
+
+    fun setSerialBaud(baud: Int) = client.setSerialBaud(baud)
+
+    /** Command that lets the whole phone use the remote mouse, keyboard or controller. */
+    fun systemInputCommand(): String = UhidDevice.startCommand(getApplication())
+
+    suspend fun startSystemInputWithRoot(): Boolean = withContext(Dispatchers.IO) { UhidDevice.startWithRoot(getApplication()) }
 
     val discoveredServers: StateFlow<List<RemoteServer>> = discovery.discoveredServers
     val tunnelState: StateFlow<TunnelState> = client.tunnelState
@@ -89,6 +112,21 @@ class ClientViewModel(application: Application) : AndroidViewModel(application) 
             connectivityManager?.registerNetworkCallback(request, networkCallback)
         } catch (e: Exception) {
             Log.w(TAG, "Failed to register network callback: ${e.message}")
+        }
+        viewModelScope.launch {
+            client.remoteUsb.distinctUntilChangedBy { it.phase }.collect { usb ->
+                val dev = _attachedDevice.value ?: return@collect
+                when (usb.phase) {
+                    RemoteUsbPhase.READY -> _statusMessage.value = "${str(R.string.client_attached)}: ${dev.displayName}"
+                    RemoteUsbPhase.FAILED -> _statusMessage.value = str(R.string.client_usb_failed)
+                    RemoteUsbPhase.UNSUPPORTED -> {
+                        // Android cannot use it, so let another computer have it right away.
+                        detachCurrentDevice()
+                        _statusMessage.value = str(R.string.client_usb_unsupported)
+                    }
+                    else -> {}
+                }
+            }
         }
     }
 

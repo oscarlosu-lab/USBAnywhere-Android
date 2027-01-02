@@ -54,7 +54,7 @@
     <string name="client_status_connected">Connecté à %1$s ! %2$d périphérique(s) trouvé(s).</string>
     <string name="client_status_no_devices">Aucun périphérique exporté trouvé sur %1$s.</string>
     <string name="client_status_attaching">Attachement du périphérique distant %1$s...</string>
-    <string name="client_status_attached">Périphérique attaché : %1$s (%2$s) !</string>
+    <string name="client_status_attached">Réservé %1$s (%2$s). Vérification du périphérique...</string>
     <string name="client_status_attach_failed">Échec de l\'attachement du périphérique distant %1$s.</string>
     <string name="client_status_reconnecting">Connexion perdue. Reconnexion à %1$s (tentative %2$d/%3$d)...</string>
     <string name="client_status_reconnected">Reconnecté à %1$s avec succès !</string>
@@ -77,10 +77,10 @@
     <string name="client_detach">Détacher</string>
     <string name="client_server_selected">Sélectionné</string>
     <string name="client_server_inspect">Inspecter</string>
-    <string name="client_attached">Attaché</string>
+    <string name="client_attached">Connecté</string>
     <string name="client_attach">Attacher</string>
     <string name="client_instructions_title">Se connecter à un serveur USB distant</string>
-    <string name="client_instructions_body">Démarrez USBAnywhere sur votre PC ou hôte Linux sur le même réseau, puis appuyez sur « Auto-Scan » ou saisissez son adresse IP pour afficher et attacher les périphériques USB partagés.</string>
+    <string name="client_instructions_body">Lancez USBAnywhere sur votre PC ou hôte Linux sur le même réseau, puis touchez Analyse auto ou saisissez son adresse IP pour utiliser manettes, souris, claviers, adaptateurs série USB ou imprimantes RAW à distance.</string>
 
     <!-- Gamepad tab -->
     <string name="gamepad_stop">Arrêter</string>
@@ -226,4 +226,24 @@
     <string name="bg_sharing_subtitle">Maintient le serveur éveillé au-delà de 12 heures écran éteint. Peut consommer plus de batterie.</string>
     <string name="bg_sharing_btn_battery">Paramètres batterie</string>
     <string name="bg_sharing_btn_notifications">Notifications</string>
+    <string name="client_usb_starting">Préparation du périphérique USB distant...</string>
+    <string name="client_usb_receiving_data">Réception de données</string>
+    <string name="client_usb_system_input_active">Fonctionne dans tout Android</string>
+    <string name="client_usb_reports_count">%1$d rapports</string>
+    <string name="client_usb_app_only_explain">Pour l\'instant, cela fonctionne uniquement dans cette application. Pour l\'utiliser dans tout Android, exécutez cette commande une fois par redémarrage depuis un PC avec débogage USB, ou activez-la avec root.</string>
+    <string name="client_usb_copy_adb_cmd">Copier la commande PC</string>
+    <string name="client_usb_cmd_copied">Commande copiée. Exécutez-la une fois depuis votre PC.</string>
+    <string name="client_usb_cmd_unavailable">Impossible de préparer la commande PC.</string>
+    <string name="client_usb_enable_root">Activer avec root</string>
+    <string name="client_usb_root_failed">Accès root refusé ou indisponible.</string>
+    <string name="client_usb_serial_title">Pont série USB (Imprimante 3D / CNC)</string>
+    <string name="client_usb_baud_label">Débit (bauds) :</string>
+    <string name="client_usb_printer_title">Imprimante RAW réseau</string>
+    <string name="client_usb_raw_badge">RAW</string>
+    <string name="client_usb_copy_address">Copier</string>
+    <string name="client_usb_copied">Copié dans le presse-papiers.</string>
+    <string name="client_usb_bytes_rx_tx">RX : %1$d o • TX : %2$d o</string>
+    <string name="client_usb_unsupported">Android ne peut pas utiliser ce type de périphérique USB à distance. Connectez-le depuis un PC Windows ou Linux.</string>
+    <string name="client_usb_class_code">Classe USB %1$s</string>
+    <string name="client_usb_failed">Le périphérique USB distant ne répond pas. Déconnectez-le et réessayez.</string>
 </resources>

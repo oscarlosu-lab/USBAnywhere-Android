@@ -54,7 +54,7 @@
     <string name="client_status_connected">Połączono z %1$s! Znaleziono urządzeń: %2$d.</string>
     <string name="client_status_no_devices">Brak udostępnionych urządzeń na %1$s.</string>
     <string name="client_status_attaching">Podłączanie zdalnego urządzenia %1$s...</string>
-    <string name="client_status_attached">Podłączono %1$s (%2$s)!</string>
+    <string name="client_status_attached">Zarezerwowano %1$s (%2$s). Sprawdzanie urządzenia...</string>
     <string name="client_status_attach_failed">Nie udało się podłączyć zdalnego urządzenia %1$s.</string>
     <string name="client_status_reconnecting">Utracono połączenie. Ponowne łączenie z %1$s (próba %2$d/%3$d)...</string>
     <string name="client_status_reconnected">Ponownie połączono z %1$s!</string>
@@ -77,10 +77,10 @@
     <string name="client_detach">Odłącz</string>
     <string name="client_server_selected">Wybrany</string>
     <string name="client_server_inspect">Sprawdź</string>
-    <string name="client_attached">Podłączone</string>
+    <string name="client_attached">Połączono</string>
     <string name="client_attach">Podłącz</string>
     <string name="client_instructions_title">Połącz ze zdalnym serwerem USB</string>
-    <string name="client_instructions_body">Uruchom USBAnywhere na komputerze PC lub hoście Linux w tej samej sieci, a następnie dotknij „Automatyczne skanowanie” lub wpisz jego adres IP, aby zobaczyć i podłączyć udostępnione urządzenia USB.</string>
+    <string name="client_instructions_body">Uruchom USBAnywhere na komputerze PC lub hoście Linux w tej samej sieci, a następnie dotknij Autoskanowanie lub wpisz adres IP, aby korzystać ze zdalnych padów, myszy, klawiatur, adapterów szeregowych USB lub drukarek RAW.</string>
 
     <!-- Gamepad tab -->
     <string name="gamepad_stop">Zatrzymaj</string>
@@ -226,4 +226,24 @@
     <string name="bg_sharing_subtitle">Utrzymuje serwer aktywny dłużej niż 12 godzin przy wyłączonym ekranie. Może zużywać więcej baterii.</string>
     <string name="bg_sharing_btn_battery">Ustawienia baterii</string>
     <string name="bg_sharing_btn_notifications">Powiadomienia</string>
+    <string name="client_usb_starting">Przygotowywanie zdalnego urządzenia USB...</string>
+    <string name="client_usb_receiving_data">Odbieranie danych</string>
+    <string name="client_usb_system_input_active">Działa w całym Androidzie</string>
+    <string name="client_usb_reports_count">Raporty: %1$d</string>
+    <string name="client_usb_app_only_explain">Obecnie działa tylko w tej aplikacji. Aby używać urządzenia w całym Androidzie, uruchom raz po każdym restarcie poniższe polecenie z komputera z debugowaniem USB albo włącz je przez root.</string>
+    <string name="client_usb_copy_adb_cmd">Kopiuj polecenie PC</string>
+    <string name="client_usb_cmd_copied">Skopiowano polecenie. Uruchom je raz na komputerze.</string>
+    <string name="client_usb_cmd_unavailable">Nie udało się przygotować polecenia PC.</string>
+    <string name="client_usb_enable_root">Włącz z rootem</string>
+    <string name="client_usb_root_failed">Nie przyznano dostępu root lub jest niedostępny.</string>
+    <string name="client_usb_serial_title">Most szeregowy USB (Drukarka 3D / CNC)</string>
+    <string name="client_usb_baud_label">Prędkość (baud):</string>
+    <string name="client_usb_printer_title">Sieciowa drukarka RAW</string>
+    <string name="client_usb_raw_badge">RAW</string>
+    <string name="client_usb_copy_address">Kopiuj</string>
+    <string name="client_usb_copied">Skopiowano do schowka.</string>
+    <string name="client_usb_bytes_rx_tx">RX: %1$d B • TX: %2$d B</string>
+    <string name="client_usb_unsupported">Android nie pozwala zdalnie używać tego typu urządzenia USB. Połącz się z komputera Windows lub Linux.</string>
+    <string name="client_usb_class_code">Klasa USB %1$s</string>
+    <string name="client_usb_failed">Zdalne urządzenie USB nie odpowiada. Odłącz je i spróbuj ponownie.</string>
 </resources>

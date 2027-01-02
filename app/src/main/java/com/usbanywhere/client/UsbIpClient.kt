@@ -6,6 +6,11 @@ import com.usbanywhere.data.TunnelState
 import com.usbanywhere.data.UsbExportedDevice
 import com.usbanywhere.protocol.UsbIpConstants
 import com.usbanywhere.protocol.UsbIpPackets
+import com.usbanywhere.client.hid.UhidDevice
+import com.usbanywhere.client.urb.RemoteUsbSession
+import com.usbanywhere.client.urb.RemoteUsbState
+import com.usbanywhere.client.urb.UrbClient
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -92,6 +97,20 @@ class UsbIpClient(
     private var presenceJob: Job? = null
     @Volatile private var activePresenceSocket: Socket? = null
     private val clientScope = CoroutineScope(Dispatchers.IO)
+
+    @Volatile private var session: RemoteUsbSession? = null
+    private var sessionJob: Job? = null
+    private val _remoteUsb = MutableStateFlow(RemoteUsbState())
+
+    /** What the attached device is being used for. */
+    val remoteUsb: StateFlow<RemoteUsbState> = _remoteUsb.asStateFlow()
+
+    /** Opens an input device for the whole system; set by whoever has an Android context. */
+    var openSystemInput: () -> UhidDevice? = { null }
+
+    fun setSerialBaud(baud: Int) {
+        session?.setBaud(baud)
+    }
 
     private val _tunnelState = MutableStateFlow(TunnelState.DISCONNECTED)
     val tunnelState: StateFlow<TunnelState> = _tunnelState.asStateFlow()
@@ -353,7 +372,9 @@ class UsbIpClient(
                 onAttached(dev)
                 Log.i(TAG, "Successfully attached remote device $busId ($vendorId:$productId)")
 
-                startSocketMonitor(socket, onUnexpectedDisconnect)
+                val urbs = UrbClient(input, output, (busNum shl 16) or devNum, clientScope)
+                startSocketMonitor(socket, urbs, onUnexpectedDisconnect)
+                startSession(urbs, dev)
                 startPresenceHeartbeat(socket, host, port)
                 true
             } else {
@@ -372,20 +393,14 @@ class UsbIpClient(
 
     private fun startSocketMonitor(
         socket: Socket,
+        urbs: UrbClient,
         onUnexpectedDisconnect: () -> Unit
     ) {
         socketMonitorJob?.cancel()
         socketMonitorJob = clientScope.launch {
             try {
-                val inputStream = socket.getInputStream()
-                val buffer = ByteArray(1)
-                while (isActive && !socket.isClosed) {
-                    val read = inputStream.read(buffer)
-                    if (read < 0) {
-                        Log.w(TAG, "Remote host closed connection for $attachedBusId")
-                        break
-                    }
-                }
+                urbs.readLoop()
+                Log.w(TAG, "Remote host closed connection for $attachedBusId")
             } catch (e: SocketException) {
                 Log.d(TAG, "SocketException in monitor: ${e.message}")
             } catch (e: Exception) {
@@ -393,6 +408,7 @@ class UsbIpClient(
             } finally {
                 if (activeSocket === socket) {
                     stopPresenceHeartbeat()
+                    stopSession()
                 }
                 if (!isExplicitDisconnect.get() && activeSocket === socket && _tunnelState.value == TunnelState.ACTIVE) {
                     Log.w(TAG, "Triggering unexpected disconnect callback")
@@ -455,6 +471,26 @@ class UsbIpClient(
         socketMonitorJob = null
     }
 
+    private fun startSession(urbs: UrbClient, dev: UsbExportedDevice) {
+        val job = SupervisorJob()
+        val scope = CoroutineScope(Dispatchers.IO + job)
+        val s = RemoteUsbSession(
+            urbs, dev.busId, dev.vendorId, dev.productId, dev.bcdDevice, dev.displayName, scope, openSystemInput
+        )
+        session = s
+        sessionJob = job
+        scope.launch { s.state.collect { if (session === s) _remoteUsb.value = it } }
+        scope.launch { s.start() }
+    }
+
+    private fun stopSession() {
+        sessionJob?.cancel()
+        sessionJob = null
+        session?.close()
+        session = null
+        _remoteUsb.value = RemoteUsbState()
+    }
+
     fun setTunnelState(state: TunnelState) {
         _tunnelState.value = state
     }
@@ -465,6 +501,7 @@ class UsbIpClient(
         val prevPort = attachedPort
         isExplicitDisconnect.set(true)
         stopPresenceHeartbeat()
+        stopSession()
         stopSocketMonitor()
         try {
             activeSocket?.close()

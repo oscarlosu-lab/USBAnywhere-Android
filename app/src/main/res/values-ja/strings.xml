@@ -54,7 +54,7 @@
     <string name="client_status_connected">%1$s に接続しました。%2$d 個のデバイスが見つかりました。</string>
     <string name="client_status_no_devices">%1$s にエクスポートされたデバイスが見つかりません。</string>
     <string name="client_status_attaching">リモートデバイス %1$s をアタッチ中...</string>
-    <string name="client_status_attached">%1$s (%2$s) をアタッチしました。</string>
+    <string name="client_status_attached">%1$s (%2$s) を予約しました。デバイスを確認中...</string>
     <string name="client_status_attach_failed">リモートデバイス %1$s のアタッチに失敗しました。</string>
     <string name="client_status_reconnecting">接続が切断されました。%1$s に再接続中 (試行 %2$d/%3$d)...</string>
     <string name="client_status_reconnected">%1$s に再接続しました。</string>
@@ -80,7 +80,7 @@
     <string name="client_attached">接続済み</string>
     <string name="client_attach">接続</string>
     <string name="client_instructions_title">リモート USB サーバーに接続</string>
-    <string name="client_instructions_body">同じネットワーク上の PC または Linux ホストで USBAnywhere を起動し、\'自動スキャン\' をタップするか IP アドレスを入力して、共有 USB 周辺機器を表示して接続します。</string>
+    <string name="client_instructions_body">同じネットワーク上の PC または Linux ホストで USBAnywhere を起動し、自動スキャンをタップするか IP アドレスを入力して、リモートのゲームパッド、マウス、キーボード、USB シリアル変換器、RAW プリンターを利用できます。</string>
 
     <!-- Gamepad tab -->
     <string name="gamepad_stop">停止</string>
@@ -226,4 +226,24 @@
     <string name="bg_sharing_subtitle">画面オフで12時間を超えてもサーバーを起動状態に保ちます。電池消費が増える場合があります。</string>
     <string name="bg_sharing_btn_battery">バッテリー設定</string>
     <string name="bg_sharing_btn_notifications">通知</string>
+    <string name="client_usb_starting">リモート USB デバイスを準備中...</string>
+    <string name="client_usb_receiving_data">データ受信中</string>
+    <string name="client_usb_system_input_active">Android 全体で動作中</string>
+    <string name="client_usb_reports_count">%1$d 件のレポート</string>
+    <string name="client_usb_app_only_explain">現在はアプリ内でのみ動作します。Android 全体で使用するには、USB デバッグを有効にした PC から次のコマンドを一度（再起動ごと）実行するか、root で有効にしてください。</string>
+    <string name="client_usb_copy_adb_cmd">PC コマンドをコピー</string>
+    <string name="client_usb_cmd_copied">コマンドをコピーしました。PC から一度実行してください。</string>
+    <string name="client_usb_cmd_unavailable">PC コマンドを準備できませんでした。</string>
+    <string name="client_usb_enable_root">root で有効化</string>
+    <string name="client_usb_root_failed">root 権限が付与されていないか利用できません。</string>
+    <string name="client_usb_serial_title">USB シリアルブリッジ（3D プリンター / CNC）</string>
+    <string name="client_usb_baud_label">ボーレート:</string>
+    <string name="client_usb_printer_title">ネットワーク RAW プリンター</string>
+    <string name="client_usb_raw_badge">RAW</string>
+    <string name="client_usb_copy_address">コピー</string>
+    <string name="client_usb_copied">クリップボードにコピーしました。</string>
+    <string name="client_usb_bytes_rx_tx">RX: %1$d B • TX: %2$d B</string>
+    <string name="client_usb_unsupported">Android ではこの種類の USB デバイスをリモート使用できません。Windows または Linux PC から接続してください。</string>
+    <string name="client_usb_class_code">USB クラス %1$s</string>
+    <string name="client_usb_failed">リモート USB デバイスが応答しません。切断してやり直してください。</string>
 </resources>

@@ -64,3 +64,6 @@
 # ------------------------------------------------------------------------------
 -dontwarn androidx.compose.**
 -keep class androidx.compose.ui.platform.** { *; }
+
+# Started by name from the Android shell, never referenced by the app itself
+-keep class com.usbanywhere.client.hid.UhidHelper { public static void main(java.lang.String[]); }

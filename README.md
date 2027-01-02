@@ -80,7 +80,7 @@ flowchart LR
 ```
 
 1. **Android as Living Room USB Server**: Plug racing wheels (Logitech G29, Fanatec), flight sticks, or DualSense gamepads into your Nvidia Shield or Android TV box. Stream your game with Sunshine/Moonlight while the [USBAnywhere Windows Client](https://github.com/oscarlosu-lab/USBAnywhere) receives raw USB packets with full force feedback and adaptive triggers.
-2. **Android as Client for Remote Peripherals**: Access 3D printers (OctoPrint), CNCs, SDR dongles, or office scanners connected to a Windows host running [USBAnywhere Windows Server](https://github.com/oscarlosu-lab/USBAnywhere-Server).
+2. **Android as Client for Remote Peripherals**: Use remote **HID gamepads, mice, and keyboards** live inside the app (with an optional one-time PC `adb` command per reboot or root to expose them across all of Android), connect to remote **USB serial adapters** (`CDC-ACM`, `CH340`, `CP210x`, `FTDI`) via a local `127.0.0.1` TCP bridge for 3D printers/CNC controllers, and send jobs to **RAW USB printers** over `127.0.0.1`. Other USB classes (such as webcams, storage, audio, or SDR dongles) cannot be exposed to Android apps without root — use Windows or Linux for those.
 3. **Sunshine Auto-Handoff**: Sunshine triggers `POST /api/stream/start` on launch and `POST /api/stream/stop` on exit, automatically toggling controller ownership without manual intervention.
 
 ### 🔗 USBAnywhere Ecosystem Components
@@ -158,7 +158,7 @@ The user interface is built on **Jetpack Compose Material 3** with native 10-foo
 | Tab | Icon | Purpose |
 |---|:---:|---|
 | **Server** | 🔌 | One-tap rootless USB/IP server start/stop, real-time USB-OTG peripheral discovery, and connection status hero card. |
-| **Client** | 💻 | Multi-tier auto-discovery of remote USB/IP servers (Parallel TCP 3240 subnet scan, UDP 3241 probe & mDNS), manual host IP connection, and connection guide. |
+| **Client** | 💻 | Multi-tier auto-discovery (TCP 3240 subnet scan, UDP 3241 & mDNS), manual host IP connection, live remote HID input (plus optional `adb`/root system-wide input), local `127.0.0.1` TCP bridge for serial adapters (`CDC-ACM`/`CH340`/`CP210x`/`FTDI`) and RAW printers, and clear unsupported-class notice for other devices. |
 | **Gamepad** | 🎮 | Live polling rate monitor in Hz, jitter ($\sigma$ in ms), 1000/8000 Hz simulator, Sunshine auto-handoff, and multiplayer slot locks. |
 | **Settings** | ⚙️ | Esports low-latency tuning (`TCP_NODELAY`, ring buffers), opt-in auto-start on boot/USB, TV kiosk mode, and port configuration (:3240, :3242). |
 
