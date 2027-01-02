@@ -14,6 +14,9 @@ object UhidProtocol {
     const val SET_REPORT = 13
     const val SET_REPORT_REPLY = 14
 
+    const val BUS_USB = 3
+    const val BUS_VIRTUAL = 6
+
     const val DATA_MAX = 4096
     const val EVENT_MAX = 4 + 128 + 64 + 64 + 2 + 2 + 16 + DATA_MAX
     val FROM_APP = setOf(DESTROY, CREATE2, INPUT2, GET_REPORT_REPLY, SET_REPORT_REPLY)
@@ -32,12 +35,14 @@ object UhidProtocol {
 
     private fun event(type: Int, size: Int) = ByteBuffer.allocate(4 + size).order(ByteOrder.LITTLE_ENDIAN).putInt(type)
 
-    fun create(name: String, busId: String, vendor: Int, product: Int, version: Int, descriptor: ByteArray): ByteArray {
+    fun create(
+        name: String, busId: String, vendor: Int, product: Int, version: Int, descriptor: ByteArray, bus: Int = BUS_USB
+    ): ByteArray {
         require(descriptor.size in 1..DATA_MAX) { "Invalid report descriptor" }
         fun text(s: String, size: Int) = s.toByteArray(Charsets.UTF_8).let { it.copyOf(minOf(it.size, size - 1)).copyOf(size) }
         return event(CREATE2, EVENT_MAX - 4)
             .put(text(name, 128)).put(text("usbanywhere/$busId", 64)).put(ByteArray(64))
-            .putShort(descriptor.size.toShort()).putShort(3) // BUS_USB
+            .putShort(descriptor.size.toShort()).putShort(bus.toShort())
             .putInt(vendor).putInt(product).putInt(version).putInt(0)
             .put(descriptor).array()
     }

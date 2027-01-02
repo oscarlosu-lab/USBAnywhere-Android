@@ -16,6 +16,8 @@
     <string name="common_category_mouse">Мышь</string>
     <string name="common_category_keyboard">Клавиатура</string>
     <string name="common_category_camera">Камера</string>
+    <string name="common_category_printer">Принтер</string>
+    <string name="common_category_serial">Последовательный порт</string>
     <string name="common_category_printer_3d">3D-принтер</string>
     <string name="common_category_audio">Аудио</string>
     <string name="common_category_storage">Накопитель</string>

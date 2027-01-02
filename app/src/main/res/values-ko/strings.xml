@@ -16,6 +16,8 @@
     <string name="common_category_mouse">마우스</string>
     <string name="common_category_keyboard">키보드</string>
     <string name="common_category_camera">카메라</string>
+    <string name="common_category_printer">프린터</string>
+    <string name="common_category_serial">시리얼 포트</string>
     <string name="common_category_printer_3d">3D 프린터</string>
     <string name="common_category_audio">오디오</string>
     <string name="common_category_storage">저장소</string>

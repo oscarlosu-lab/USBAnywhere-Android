@@ -176,7 +176,7 @@ class UsbIpClient(
     )
 
     private fun queryDynamicInventory(host: String, usbipPort: Int): DynamicInventory {
-        val result = mutableListOf<UsbExportedDevice>()
+        var result = emptyList<UsbExportedDevice>()
         var descriptorNames: Map<String, DescriptorName> = emptyMap()
         if (localTunnelDetector(host, usbipPort)) {
             return DynamicInventory(result, descriptorNames)
@@ -194,36 +194,8 @@ class UsbIpClient(
                 val root = org.json.JSONObject(jsonStr)
                 // Optional iManufacturer/iProduct names (newer servers); a naming fallback only.
                 descriptorNames = try { DescriptorNames.parse(root) } catch (_: Exception) { emptyMap() }
-                val arr = root.optJSONArray("devices")
-                if (arr != null) {
-                    for (i in 0 until arr.length()) {
-                        val obj = arr.getJSONObject(i)
-                        val busId = obj.optString("busid", "")
-                        if (busId.isBlank()) continue
-                        val vid = obj.optString("vid", "0000").toIntOrNull(16) ?: 0
-                        val pid = obj.optString("pid", "0000").toIntOrNull(16) ?: 0
-                        val desc = obj.optString("description", "USB Device")
-                        val shared = obj.optBoolean("shared", false)
-                        val busNum = busId.substringBefore("-", "1").toIntOrNull() ?: 1
-                        result.add(
-                            UsbExportedDevice(
-                                busId = busId,
-                                path = "/sys/bus/usb/devices/$busId",
-                                busNum = busNum,
-                                devNum = i + 1,
-                                speed = 3,
-                                vendorId = vid,
-                                productId = pid,
-                                deviceClass = 0,
-                                deviceSubclass = 0,
-                                deviceProtocol = 0,
-                                interfaces = emptyList(),
-                                productName = desc,
-                                isShared = shared
-                            )
-                        )
-                    }
-                }
+                // Desktop servers send text lines; Android ones send objects.
+                result = DynamicInventoryParser.parse(root)
             }
         } catch (e: Exception) {
             Log.d(TAG, "Dynamic inventory query on $host:$controlPort skipped: ${e.message}")

@@ -29,6 +29,8 @@ fun categoryTitle(category: UsbCategory): String = when (category) {
     UsbCategory.MOUSE -> stringResource(R.string.common_category_mouse)
     UsbCategory.KEYBOARD -> stringResource(R.string.common_category_keyboard)
     UsbCategory.CAMERA -> stringResource(R.string.common_category_camera)
+    UsbCategory.PRINTER -> stringResource(R.string.common_category_printer)
+    UsbCategory.SERIAL -> stringResource(R.string.common_category_serial)
     UsbCategory.PRINTER_3D -> stringResource(R.string.common_category_printer_3d)
     UsbCategory.AUDIO -> stringResource(R.string.common_category_audio)
     UsbCategory.STORAGE -> stringResource(R.string.common_category_storage)

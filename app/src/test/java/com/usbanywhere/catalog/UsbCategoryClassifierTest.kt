@@ -26,7 +26,7 @@ class UsbCategoryClassifierTest {
     }
 
     @Test
-    fun testCh340SerialPrinterClassification() {
+    fun testCh340SerialClassification() {
         // CH340 Serial: DeviceClass 0xFF, InterfaceClass 0xFF
         val ifaces = listOf(
             UsbInterfaceInfo(0, 0xFF, 1, 2)
@@ -39,7 +39,19 @@ class UsbCategoryClassifierTest {
             productName = "CH340 serial converter",
             vendorName = "QinHeng Electronics"
         )
-        assertEquals(UsbCategory.PRINTER_3D, cat)
+        assertEquals(UsbCategory.SERIAL, cat)
+    }
+
+    private fun classify(cls: Int, name: String, vendor: String = "") =
+        UsbCategoryClassifier.classify(0, 0, 0, listOf(UsbInterfaceInfo(0, cls, 1, 0)), name, vendor)
+
+    @Test
+    fun testPrintersAndSerialAdaptersAreNotMixed() {
+        assertEquals(UsbCategory.SERIAL, classify(0xFF, "FT232 Serial (UART) IC", "Future Technology Devices International"))
+        assertEquals(UsbCategory.SERIAL, classify(0x02, "Uno R3", "Arduino"))
+        assertEquals(UsbCategory.SERIAL, classify(0xFF, "", "FTDI"))
+        assertEquals(UsbCategory.PRINTER, classify(0x07, "TM-T88", "Seiko Epson Corp."))
+        assertEquals(UsbCategory.PRINTER_3D, classify(0x02, "Original Prusa i3 MK3", "Prusa Research"))
     }
 
     @Test
@@ -112,6 +124,6 @@ class UsbCategoryClassifierTest {
             deviceProtocol = 0,
             interfaces = listOf(UsbInterfaceInfo(0, 0xFF, 1, 2))
         )
-        assertEquals(UsbCategory.PRINTER_3D, identitySerial.category)
+        assertEquals(UsbCategory.SERIAL, identitySerial.category)
     }
 }

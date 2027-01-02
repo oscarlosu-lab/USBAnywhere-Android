@@ -16,6 +16,8 @@
     <string name="common_category_mouse">فأرة</string>
     <string name="common_category_keyboard">لوحة مفاتيح</string>
     <string name="common_category_camera">كاميرا</string>
+    <string name="common_category_printer">طابعة</string>
+    <string name="common_category_serial">منفذ تسلسلي</string>
     <string name="common_category_printer_3d">طابعة ثلاثية الأبعاد</string>
     <string name="common_category_audio">صوت</string>
     <string name="common_category_storage">تخزين</string>

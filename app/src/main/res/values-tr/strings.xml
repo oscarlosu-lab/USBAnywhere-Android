@@ -16,6 +16,8 @@
     <string name="common_category_mouse">Fare</string>
     <string name="common_category_keyboard">Klavye</string>
     <string name="common_category_camera">Kamera</string>
+    <string name="common_category_printer">Yazıcı</string>
+    <string name="common_category_serial">Seri port</string>
     <string name="common_category_printer_3d">3D Yazıcı</string>
     <string name="common_category_audio">Ses</string>
     <string name="common_category_storage">Depolama</string>

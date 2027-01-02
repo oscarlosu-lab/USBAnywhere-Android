@@ -12,7 +12,12 @@
 - **Opt-in background sharing and notification controls**: added a **Keep running in background** toggle (off by default, available in all server modes) with bounded wake-lock renewals past 12 hours, a quick **Stop** button and active client count in the server notification, and one-tap **Battery settings** / **Notifications** shortcuts (automatically hidden on devices without those screens, such as some Android TV builds).
 - **Community Credits**: Thanks to **[@Syntax-Read3r](https://github.com/Syntax-Read3r)** for inspiring the native TCP keepalive, pre-import `bcdDevice` revision, and extended background sharing controls.
 
+- **Clearer device labels**: printers and serial adapters (Arduino, laser and CNC boards) now have their own label instead of a generic one.
+
 ### Fixed
+- **Devices on Windows and Linux servers are all listed**: the app only showed the devices that were already shared on the server. It now also shows the ones you can share by connecting to them.
+- **Logitech joysticks and wheels**: some Android versions refused them as system-wide input devices. The app now hands them to the generic driver when that happens.
+- **Device list header**: with long addresses, the number of devices was drawn one letter per line and pushed the list off the screen.
 - **Client presence heartbeat for Linux servers**: while a remote USB device is attached, the Android client now sends `POLL_REQUESTS <device>` to TCP `3241` every 10 seconds (non-blocking, ignored if the server does not respond, stopped on disconnect, and skipped on local loopback tunnels).
 - **Dynamic server version fallback**: the TCP `3241` `STATUS` reply now falls back to `BuildConfig.VERSION_NAME` instead of a hardcoded version string.
 

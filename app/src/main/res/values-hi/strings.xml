@@ -16,6 +16,8 @@
     <string name="common_category_mouse">माउस</string>
     <string name="common_category_keyboard">कीबोर्ड</string>
     <string name="common_category_camera">कैमरा</string>
+    <string name="common_category_printer">प्रिंटर</string>
+    <string name="common_category_serial">सीरियल पोर्ट</string>
     <string name="common_category_printer_3d">3D प्रिंटर</string>
     <string name="common_category_audio">ऑडियो</string>
     <string name="common_category_storage">स्टोरेज</string>

@@ -30,8 +30,11 @@ object UsbCategoryClassifier {
         if (matchesAny(combinedName, "camera", "webcam", "cam ", "uvc", "capture", "cam link", "c920", "kiyo", "brio")) {
             return UsbCategory.CAMERA
         }
-        if (matchesAny(combinedName, "ch340", "ch341", "cp210", "ft232", "arduino", "ender", "marlin", "prusa", "voron", "cnc", "uart", "serial")) {
+        if (matchesAny(combinedName, "ender", "marlin", "prusa", "voron", "3d printer")) {
             return UsbCategory.PRINTER_3D
+        }
+        if (matchesAny(combinedName, "ch340", "ch341", "cp210", "ft232", "arduino", "cnc", "uart", "serial")) {
+            return UsbCategory.SERIAL
         }
         if (matchesAny(combinedName, "audio", "dac", "headset", "headphone", "microphone", "soundcard", "yeti", "rode", "focusrite", "schiit")) {
             return UsbCategory.AUDIO
@@ -51,7 +54,10 @@ object UsbCategoryClassifier {
         if (hasStorage) return UsbCategory.STORAGE
 
         val hasCdc = deviceClass == 0x02 || deviceClass == 0x0A || interfaces.any { it.interfaceClass == 0x02 || it.interfaceClass == 0x0A }
-        if (hasCdc) return UsbCategory.PRINTER_3D
+        if (hasCdc) return UsbCategory.SERIAL
+
+        val hasPrinter = deviceClass == 0x07 || interfaces.any { it.interfaceClass == 0x07 }
+        if (hasPrinter) return UsbCategory.PRINTER
 
         val hidInterface = interfaces.firstOrNull { it.interfaceClass == 0x03 }
         if (deviceClass == 0x03 || hidInterface != null) {
@@ -67,7 +73,7 @@ object UsbCategoryClassifier {
         if (deviceClass == 0xFF || interfaces.any { it.interfaceClass == 0xFF }) {
             // Check for known maker vendor ranges (WCH 0x1A86, FTDI 0x0403, SiLabs 0x10C4)
             if (matchesAny(combinedName, "qinheng", "wch", "ftdi", "silicon labs", "prolific")) {
-                return UsbCategory.PRINTER_3D
+                return UsbCategory.SERIAL
             }
         }
 

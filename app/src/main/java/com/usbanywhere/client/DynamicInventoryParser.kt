@@ -15,6 +15,7 @@ internal object DynamicInventoryParser {
     private val busIdPattern = Regex("""\d+-[\d.]+""")
     private val entryPattern = Regex("""^\s*([0-9A-Za-z][0-9A-Za-z.-]*)\s*:\s*(.*?)\s*$""")
     private val vidPidPattern = Regex("""\(([0-9a-fA-F]{4}):([0-9a-fA-F]{4})\)\s*$""")
+    private val revisionPattern = Regex("""\s*\[Rev:[^\]]*\]\s*$""", RegexOption.IGNORE_CASE)
     private val sharedStatusPattern =
         Regex("""\[(?:Shared(?:\s*\(forced\))?|Attached[^\]]*)\]""", RegexOption.IGNORE_CASE)
     private val inactiveStatusPattern =
@@ -22,8 +23,8 @@ internal object DynamicInventoryParser {
     private val statusSuffixPattern =
         Regex("""\s*\[(?:Local|Not shared|Shared(?:\s*\(forced\))?|Attached[^\]]*)\]\s*$""", RegexOption.IGNORE_CASE)
 
-    fun parse(response: String): List<UsbExportedDevice> {
-        val entries = JSONObject(response).optJSONArray("devices") ?: return emptyList()
+    fun parse(root: JSONObject): List<UsbExportedDevice> {
+        val entries = root.optJSONArray("devices") ?: return emptyList()
         val parsedEntries = mutableListOf<DynamicInventoryEntry>()
 
         for (index in 0 until entries.length()) {
@@ -78,7 +79,7 @@ internal object DynamicInventoryParser {
         val busId = match.groupValues[1]
         if (!busIdPattern.matches(busId)) return null
 
-        val rawDescription = match.groupValues[2].trim()
+        val rawDescription = revisionPattern.replace(match.groupValues[2], "").trim()
         val vidPidMatch = vidPidPattern.find(rawDescription)
         val vendorId = vidPidMatch?.groupValues?.get(1)?.toIntOrNull(16) ?: 0
         val productId = vidPidMatch?.groupValues?.get(2)?.toIntOrNull(16) ?: 0

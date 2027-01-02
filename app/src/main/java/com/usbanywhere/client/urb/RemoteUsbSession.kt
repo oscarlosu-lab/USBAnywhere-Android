@@ -9,6 +9,7 @@ import com.usbanywhere.gamepad.GamepadInputManager
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.NonCancellable
 
 import kotlinx.coroutines.channels.Channel
@@ -23,6 +24,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.Closeable
 import java.io.IOException
+import java.util.concurrent.atomic.AtomicInteger
 import java.util.concurrent.CopyOnWriteArrayList
 
 enum class RemoteUse { GAMEPAD, MOUSE, KEYBOARD, OTHER_INPUT, SERIAL, PRINTER }
@@ -180,29 +182,43 @@ class RemoteUsbSession(
         }
 
         suspend fun run() = withContext(Dispatchers.IO) {
+            // Some brand drivers of the system, such as the Logitech one for joysticks and wheels, refuse devices
+            // that are not physically plugged in and leave them unusable. Any accepted device gets a first message
+            // at once; without it, the device is offered again so that the generic driver takes it.
+            var bus = UhidProtocol.BUS_USB
             while (isActive && !closed) {
                 val d = openSystemInput()?.let { own(it) }
+                // Decided once, by whichever comes first: the first message or the timeout.
+                val answer = AtomicInteger(WAITING)
+                var watchdog: Job? = null
                 if (d != null) try {
-                    d.send(UhidProtocol.create(name, busId, vendor, product, bcdDevice, descriptor))
+                    d.send(UhidProtocol.create(name, busId, vendor, product, bcdDevice, descriptor, bus))
+                    if (bus == UhidProtocol.BUS_USB) watchdog = launch {
+                        delay(DRIVER_TIMEOUT_MS)
+                        if (answer.compareAndSet(WAITING, REFUSED)) d.close()
+                    }
                     device = d
                     _state.update { it.copy(systemInputActive = true) }
                     while (true) {
-                        val r = d.nextRequest() ?: continue
-                        val answer = try { onRequest(r) } catch (_: UsbTransferException) { null }
+                        val r = d.nextRequest()
+                        if (answer.compareAndSet(WAITING, ACCEPTED)) watchdog?.cancel()
+                        if (r == null) continue
+                        val data = try { onRequest(r) } catch (_: UsbTransferException) { null }
                         when (r.kind) {
-                            UhidProtocol.GET_REPORT -> d.send(UhidProtocol.getReportReply(r.id, if (answer == null) EIO else 0, answer ?: ByteArray(0)))
-                            UhidProtocol.SET_REPORT -> d.send(UhidProtocol.setReportReply(r.id, if (answer == null) EIO else 0))
+                            UhidProtocol.GET_REPORT -> d.send(UhidProtocol.getReportReply(r.id, if (data == null) EIO else 0, data ?: ByteArray(0)))
+                            UhidProtocol.SET_REPORT -> d.send(UhidProtocol.setReportReply(r.id, if (data == null) EIO else 0))
                         }
                     }
                 } catch (_: IOException) {
                     // The helper stopped.
                 } finally {
+                    watchdog?.cancel()
                     device = null
                     resources -= d
                     d.close()
                     _state.update { it.copy(systemInputActive = false) }
                 }
-                delay(HELPER_RETRY_MS)
+                if (answer.get() == REFUSED) bus = UhidProtocol.BUS_VIRTUAL else delay(HELPER_RETRY_MS)
             }
         }
     }
@@ -352,6 +368,10 @@ class RemoteUsbSession(
         const val SERIAL_PORT = 3245
         const val PRINTER_PORT = 9100
         const val HELPER_RETRY_MS = 2000L
+        const val DRIVER_TIMEOUT_MS = 2_000L
+        const val WAITING = 0
+        const val ACCEPTED = 1
+        const val REFUSED = 2
         const val EIO = 5
     }
 }

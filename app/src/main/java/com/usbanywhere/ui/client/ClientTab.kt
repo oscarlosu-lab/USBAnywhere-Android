@@ -267,6 +267,7 @@ fun ClientTab(viewModel: ClientViewModel) {
                 ) {
                     Text(
                         text = stringResource(R.string.client_exported_devices_on, selectedServer?.ipAddress ?: ""),
+                        modifier = Modifier.weight(1f),
                         color = NeonGreen,
                         fontSize = 13.sp,
                         fontWeight = FontWeight.Bold,
@@ -274,6 +275,8 @@ fun ClientTab(viewModel: ClientViewModel) {
                     )
                     Text(
                         text = stringResource(R.string.client_devices_available, remoteDevices.size),
+                        modifier = Modifier.padding(start = 8.dp),
+                        softWrap = false,
                         color = Color.Gray,
                         fontSize = 12.sp,
                         fontFamily = FontFamily.Monospace

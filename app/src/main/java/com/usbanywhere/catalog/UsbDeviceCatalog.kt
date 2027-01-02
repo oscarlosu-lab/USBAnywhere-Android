@@ -18,7 +18,7 @@ object UsbDeviceCatalog {
     // Curated instant-fallback table for key gaming and maker devices
     private val CURATED_OVERRIDES = mapOf(
         (0x0BDA to 0x5100) to ("Realtek USB Camera" to "Realtek Semiconductor Corp."),
-        (0x1A86 to 0x7523) to ("CH340 Serial Converter (3D Printer)" to "QinHeng Electronics"),
+        (0x1A86 to 0x7523) to ("CH340 Serial Converter" to "QinHeng Electronics"),
         (0x054C to 0x0CE6) to ("DualSense Wireless Controller" to "Sony Corp."),
         (0x054C to 0x05C4) to ("DualShock 4 Wireless Controller" to "Sony Corp."),
         (0x045E to 0x0B12) to ("Xbox Wireless Controller" to "Microsoft Corp."),

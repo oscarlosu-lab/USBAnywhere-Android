@@ -16,6 +16,8 @@
     <string name="common_category_mouse">鼠标</string>
     <string name="common_category_keyboard">键盘</string>
     <string name="common_category_camera">摄像头</string>
+    <string name="common_category_printer">打印机</string>
+    <string name="common_category_serial">串口</string>
     <string name="common_category_printer_3d">3D 打印机</string>
     <string name="common_category_audio">音频</string>
     <string name="common_category_storage">存储</string>

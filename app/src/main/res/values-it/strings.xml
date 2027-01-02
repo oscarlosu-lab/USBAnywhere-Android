@@ -16,6 +16,8 @@
     <string name="common_category_mouse">Mouse</string>
     <string name="common_category_keyboard">Tastiera</string>
     <string name="common_category_camera">Fotocamera</string>
+    <string name="common_category_printer">Stampante</string>
+    <string name="common_category_serial">Porta seriale</string>
     <string name="common_category_printer_3d">Stampante 3D</string>
     <string name="common_category_audio">Audio</string>
     <string name="common_category_storage">Archiviazione</string>

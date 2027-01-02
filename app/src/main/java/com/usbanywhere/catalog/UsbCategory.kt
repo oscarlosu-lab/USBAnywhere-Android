@@ -12,7 +12,9 @@ enum class UsbCategory(
     MOUSE("Ratón", "🖱️", 0xFFA1A1AA, "mouse"),
     KEYBOARD("Teclado", "⌨️", 0xFFCBD5E1, "keyboard"),
     CAMERA("Cámara", "📷", 0xFFE2E8F0, "camera"),
-    PRINTER_3D("Impresora 3D", "🖨️", 0xFFF59E0B, "serial"),
+    PRINTER("Impresora", "🖨️", 0xFFCBD5E1, "printer"),
+    PRINTER_3D("Impresora 3D", "🖨️", 0xFFF59E0B, "printer3d"),
+    SERIAL("Puerto serie", "📟", 0xFFF59E0B, "serial"),
     AUDIO("Audio", "🎧", 0xFFD2F800, "audio"),
     STORAGE("Almacenamiento", "💾", 0xFFA1A1AA, "storage"),
     GENERIC("USB", "🔌", 0xFF71717A, "generic")

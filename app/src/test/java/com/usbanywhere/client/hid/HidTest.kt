@@ -73,6 +73,10 @@ class HidTest {
         assertEquals(keyboard.size, b.getShort(260).toInt())
         assertEquals(3, b.getShort(262).toInt())
         assertEquals(0x258A, b.getInt(264))
+        // For the generic driver only the bus changes: the brand and model stay.
+        val generic = UhidProtocol.create("Mouse", "1-8", 0x258A, 0x29, 0x100, keyboard, UhidProtocol.BUS_VIRTUAL)
+        assertEquals(6, generic[262].toInt())
+        assertArrayEquals(c, generic.copyOf().also { it[262] = 3 })
         assertArrayEquals(keyboard, c.copyOfRange(280, 280 + keyboard.size))
         assertArrayEquals(bytes(12, 0, 0, 0, 2, 0, 7, 8), UhidProtocol.input(bytes(7, 8)))
         val out = ByteArray(4376).also { it[0] = 6; it[4] = 2; it[5] = 1; it[4100] = 2; it[4102] = 1 }

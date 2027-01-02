@@ -16,6 +16,8 @@
     <string name="common_category_mouse">マウス</string>
     <string name="common_category_keyboard">キーボード</string>
     <string name="common_category_camera">カメラ</string>
+    <string name="common_category_printer">プリンター</string>
+    <string name="common_category_serial">シリアルポート</string>
     <string name="common_category_printer_3d">3Dプリンター</string>
     <string name="common_category_audio">オーディオ</string>
     <string name="common_category_storage">ストレージ</string>
