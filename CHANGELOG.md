@@ -8,6 +8,10 @@
 - **Opt-in background sharing and notification controls**: added a **Keep running in background** toggle (off by default, available in all server modes) with bounded wake-lock renewals past 12 hours, a quick **Stop** button and active client count in the server notification, and one-tap **Battery settings** / **Notifications** shortcuts (automatically hidden on devices without those screens, such as some Android TV builds).
 - **Community Credits**: Thanks to **[@Syntax-Read3r](https://github.com/Syntax-Read3r)** for inspiring the native TCP keepalive, pre-import `bcdDevice` revision, and extended background sharing controls.
 
+### Fixed
+- **Client presence heartbeat for Linux servers**: while a remote USB device is attached, the Android client now sends `POLL_REQUESTS <device>` to TCP `3241` every 10 seconds (non-blocking, ignored if the server does not respond, stopped on disconnect, and skipped on local loopback tunnels).
+- **Dynamic server version fallback**: the TCP `3241` `STATUS` reply now falls back to `BuildConfig.VERSION_NAME` instead of a hardcoded version string.
+
 ## [4.0.1] - 2027-01-01
 
 ### Added

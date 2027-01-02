@@ -1,5 +1,6 @@
 package com.usbanywhere.server
 
+import com.usbanywhere.BuildConfig
 import com.usbanywhere.R
 import android.app.Notification
 import android.app.NotificationChannel
@@ -748,9 +749,9 @@ class UsbIpServerService : Service() {
                                 "STATUS" -> {
                                     val versionName = try {
                                         @Suppress("DEPRECATION")
-                                        packageManager.getPackageInfo(packageName, 0).versionName ?: "4.0.1"
+                                        packageManager.getPackageInfo(packageName, 0).versionName ?: BuildConfig.VERSION_NAME
                                     } catch (_: Exception) {
-                                        "4.0.1"
+                                        BuildConfig.VERSION_NAME
                                     }
                                     org.json.JSONObject()
                                         .put("status", "OK")

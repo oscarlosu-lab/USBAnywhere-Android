@@ -1,5 +1,6 @@
 package com.usbanywhere.client
 
+import android.os.Build
 import android.util.Log
 import com.usbanywhere.data.TunnelState
 import com.usbanywhere.data.UsbExportedDevice
@@ -8,6 +9,7 @@ import com.usbanywhere.protocol.UsbIpPackets
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -18,30 +20,77 @@ import java.io.BufferedInputStream
 import java.io.BufferedOutputStream
 import java.io.DataInputStream
 import java.io.DataOutputStream
+import java.net.InetAddress
 import java.net.InetSocketAddress
 import java.net.Socket
 import java.net.SocketException
 import java.util.concurrent.atomic.AtomicBoolean
 
-class UsbIpClient {
+class UsbIpClient(
+    private val controlPort: Int = DYNAMIC_CONTROL_PORT,
+    private val presenceIntervalMs: Long = PRESENCE_INTERVAL_MS,
+    private val clientNameProvider: () -> String = { defaultClientName() },
+    private val controlTimeoutMs: Int = CONTROL_TIMEOUT_MS,
+    private val localTunnelDetector: (String, Int) -> Boolean = ::isLocalTunnel
+) {
 
     companion object {
         private const val TAG = "UsbIpClient"
         private const val CONNECT_TIMEOUT_MS = 3000
         private const val READ_TIMEOUT_MS = 5000
         private const val DYNAMIC_CONTROL_PORT = 3241
+        private const val PRESENCE_INTERVAL_MS = 10_000L
+        private const val CONTROL_TIMEOUT_MS = 1500
+        private val IPV4_LITERAL = Regex("""^\d+\.\d+\.\d+\.\d+$""")
+
+        internal fun sanitizeClientName(raw: String?): String {
+            val cleaned = raw
+                ?.replace('\r', ' ')
+                ?.replace('\n', ' ')
+                ?.replace(Regex("""\s+"""), " ")
+                ?.trim()
+                ?.take(64)
+                ?.trim()
+            return if (cleaned.isNullOrEmpty()) "Android" else cleaned
+        }
+
+        internal fun defaultClientName(): String =
+            try {
+                sanitizeClientName(Build.MODEL)
+            } catch (_: Throwable) {
+                "Android"
+            }
+
+        internal fun isLoopbackHost(host: String?): Boolean {
+            val bare = host?.trim()?.removePrefix("[")?.removeSuffix("]")?.trim() ?: return false
+            if (bare.isEmpty()) return false
+            if (bare.equals("localhost", ignoreCase = true)) return true
+            val isNumericIp = IPV4_LITERAL.matches(bare) ||
+                (bare.contains(':') && bare.all { it.isDigit() || it in 'a'..'f' || it in 'A'..'F' || it == ':' || it == '.' })
+            if (!isNumericIp) return false
+            return try {
+                InetAddress.getByName(bare).isLoopbackAddress
+            } catch (_: Exception) {
+                false
+            }
+        }
+
+        internal fun isLocalTunnel(host: String?, usbipPort: Int): Boolean =
+            usbipPort != UsbIpConstants.DEFAULT_PORT && isLoopbackHost(host)
     }
 
     var lastError: String? = null
         private set
 
-    private var activeSocket: Socket? = null
-    private var attachedBusId: String? = null
-    private var attachedHost: String? = null
-    private var attachedPort: Int = UsbIpConstants.DEFAULT_PORT
+    @Volatile private var activeSocket: Socket? = null
+    @Volatile private var attachedBusId: String? = null
+    @Volatile private var attachedHost: String? = null
+    @Volatile private var attachedPort: Int = UsbIpConstants.DEFAULT_PORT
 
     private val isExplicitDisconnect = AtomicBoolean(false)
     private var socketMonitorJob: Job? = null
+    private var presenceJob: Job? = null
+    @Volatile private var activePresenceSocket: Socket? = null
     private val clientScope = CoroutineScope(Dispatchers.IO)
 
     private val _tunnelState = MutableStateFlow(TunnelState.DISCONNECTED)
@@ -86,7 +135,7 @@ class UsbIpClient {
                     Log.w(TAG, "Invalid response from $host: ver=$version, op=$opcode, status=$status")
                     mutableListOf()
                 }
-                val dynamic = queryDynamicInventory(host)
+                val dynamic = queryDynamicInventory(host, port)
                 for (dyn in dynamic.devices) {
                     if (exported.none { it.busId == dyn.busId }) {
                         exported.add(dyn)
@@ -95,7 +144,7 @@ class UsbIpClient {
                 DescriptorNames.apply(exported, dynamic.descriptorNames)
             } catch (e: Exception) {
                 Log.e(TAG, "Failed to list devices from $host:$port: ${e.message}")
-                val dynamic = queryDynamicInventory(host)
+                val dynamic = queryDynamicInventory(host, port)
                 DescriptorNames.apply(dynamic.devices, dynamic.descriptorNames)
             } finally {
                 try { socket.close() } catch (_: Exception) {}
@@ -107,13 +156,16 @@ class UsbIpClient {
         val descriptorNames: Map<String, DescriptorName>
     )
 
-    private fun queryDynamicInventory(host: String): DynamicInventory {
+    private fun queryDynamicInventory(host: String, usbipPort: Int): DynamicInventory {
         val result = mutableListOf<UsbExportedDevice>()
         var descriptorNames: Map<String, DescriptorName> = emptyMap()
+        if (localTunnelDetector(host, usbipPort)) {
+            return DynamicInventory(result, descriptorNames)
+        }
         val sock = Socket()
         try {
             sock.tcpNoDelay = true
-            sock.connect(InetSocketAddress(host, DYNAMIC_CONTROL_PORT), 1200)
+            sock.connect(InetSocketAddress(host, controlPort), 1200)
             sock.soTimeout = 1500
             val out = sock.getOutputStream()
             out.write("LIST\n".toByteArray(Charsets.UTF_8))
@@ -155,18 +207,21 @@ class UsbIpClient {
                 }
             }
         } catch (e: Exception) {
-            Log.d(TAG, "Dynamic inventory query on $host:$DYNAMIC_CONTROL_PORT skipped: ${e.message}")
+            Log.d(TAG, "Dynamic inventory query on $host:$controlPort skipped: ${e.message}")
         } finally {
             try { sock.close() } catch (_: Exception) {}
         }
         return DynamicInventory(result, descriptorNames)
     }
 
-    private fun tryDynamicBind(host: String, busId: String): Boolean {
+    private fun tryDynamicBind(host: String, usbipPort: Int, busId: String): Boolean {
+        if (localTunnelDetector(host, usbipPort)) {
+            return true
+        }
         val sock = Socket()
         try {
             sock.tcpNoDelay = true
-            sock.connect(InetSocketAddress(host, DYNAMIC_CONTROL_PORT), 1500)
+            sock.connect(InetSocketAddress(host, controlPort), 1500)
             sock.soTimeout = 2500
             val out = sock.getOutputStream()
             out.write("BIND $busId\n".toByteArray(Charsets.UTF_8))
@@ -191,12 +246,12 @@ class UsbIpClient {
         return true
     }
 
-    private fun tryDynamicUnbind(host: String, busId: String) {
-        if (host.isBlank() || busId.isBlank()) return
+    private fun tryDynamicUnbind(host: String, usbipPort: Int, busId: String) {
+        if (host.isBlank() || busId.isBlank() || localTunnelDetector(host, usbipPort)) return
         val sock = Socket()
         try {
             sock.tcpNoDelay = true
-            sock.connect(InetSocketAddress(host, DYNAMIC_CONTROL_PORT), 700)
+            sock.connect(InetSocketAddress(host, controlPort), 700)
             sock.soTimeout = 1500
             val out = sock.getOutputStream()
             out.write("UNBIND $busId\n".toByteArray(Charsets.UTF_8))
@@ -224,7 +279,7 @@ class UsbIpClient {
         isExplicitDisconnect.set(false)
         _tunnelState.value = TunnelState.CONNECTING
 
-        if (!tryDynamicBind(host, busId)) {
+        if (!tryDynamicBind(host, port, busId)) {
             _tunnelState.value = TunnelState.DISCONNECTED
             return@withContext false
         }
@@ -299,6 +354,7 @@ class UsbIpClient {
                 Log.i(TAG, "Successfully attached remote device $busId ($vendorId:$productId)")
 
                 startSocketMonitor(socket, onUnexpectedDisconnect)
+                startPresenceHeartbeat(socket, host, port)
                 true
             } else {
                 Log.w(TAG, "Attach failed with status: $status")
@@ -335,7 +391,10 @@ class UsbIpClient {
             } catch (e: Exception) {
                 Log.d(TAG, "Monitor exception: ${e.message}")
             } finally {
-                if (!isExplicitDisconnect.get() && _tunnelState.value == TunnelState.ACTIVE) {
+                if (activeSocket === socket) {
+                    stopPresenceHeartbeat()
+                }
+                if (!isExplicitDisconnect.get() && activeSocket === socket && _tunnelState.value == TunnelState.ACTIVE) {
                     Log.w(TAG, "Triggering unexpected disconnect callback")
                     onUnexpectedDisconnect()
                 }
@@ -343,7 +402,55 @@ class UsbIpClient {
         }
     }
 
+    private fun sendPresencePoll(host: String, usbipPort: Int) {
+        if (host.isBlank() || localTunnelDetector(host, usbipPort)) return
+        val sock = Socket()
+        try {
+            activePresenceSocket = sock
+            sock.tcpNoDelay = true
+            sock.connect(InetSocketAddress(host, controlPort), controlTimeoutMs)
+            sock.soTimeout = controlTimeoutMs
+            val name = sanitizeClientName(clientNameProvider())
+            val out = sock.getOutputStream()
+            out.write("POLL_REQUESTS $name\n".toByteArray(Charsets.UTF_8))
+            out.flush()
+            sock.getInputStream().bufferedReader(Charsets.UTF_8).readLine()
+        } catch (e: Exception) {
+            Log.d(TAG, "Presence poll to $host:$controlPort skipped: ${e.message}")
+        } finally {
+            if (activePresenceSocket === sock) {
+                activePresenceSocket = null
+            }
+            try { sock.close() } catch (_: Exception) {}
+        }
+    }
+
+    private fun startPresenceHeartbeat(socket: Socket, host: String, port: Int) {
+        stopPresenceHeartbeat()
+        if (localTunnelDetector(host, port)) return
+        presenceJob = clientScope.launch {
+            while (isActive && !socket.isClosed && activeSocket === socket && _tunnelState.value == TunnelState.ACTIVE) {
+                delay(presenceIntervalMs)
+                if (!isActive || socket.isClosed || activeSocket !== socket || _tunnelState.value != TunnelState.ACTIVE) {
+                    break
+                }
+                sendPresencePoll(host, port)
+            }
+        }
+    }
+
+    private fun stopPresenceHeartbeat() {
+        presenceJob?.cancel()
+        presenceJob = null
+        val sock = activePresenceSocket
+        activePresenceSocket = null
+        if (sock != null) {
+            try { sock.close() } catch (_: Exception) {}
+        }
+    }
+
     fun stopSocketMonitor() {
+        stopPresenceHeartbeat()
         socketMonitorJob?.cancel()
         socketMonitorJob = null
     }
@@ -355,7 +462,9 @@ class UsbIpClient {
     fun disconnect() {
         val prevHost = attachedHost
         val prevBusId = attachedBusId
+        val prevPort = attachedPort
         isExplicitDisconnect.set(true)
+        stopPresenceHeartbeat()
         stopSocketMonitor()
         try {
             activeSocket?.close()
@@ -363,11 +472,12 @@ class UsbIpClient {
         activeSocket = null
         attachedBusId = null
         attachedHost = null
+        attachedPort = UsbIpConstants.DEFAULT_PORT
         _tunnelState.value = TunnelState.DISCONNECTED
 
         if (!prevHost.isNullOrBlank() && !prevBusId.isNullOrBlank()) {
             clientScope.launch {
-                tryDynamicUnbind(prevHost, prevBusId)
+                tryDynamicUnbind(prevHost, prevPort, prevBusId)
             }
         }
     }
