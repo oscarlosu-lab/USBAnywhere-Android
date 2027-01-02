@@ -149,7 +149,7 @@ class UsbIpServerService : Service() {
     private val lockSync = Any()
     private var wakeLock: PowerManager.WakeLock? = null
     private var backgroundPolicy: BackgroundSessionPolicy? = null
-    private var lastNotificationText: String? = null
+    private val notificationTracker = ServerNotificationTracker()
     private var wifiLock: WifiManager.WifiLock? = null
 
     private val activeWorkers = CopyOnWriteArrayList<UsbIpServerWorker>()
@@ -289,9 +289,8 @@ class UsbIpServerService : Service() {
 
         val text = notificationText(activePort, activeWorkers.size)
         val notification = buildNotification(text)
-        synchronized(lockSync) {
-            lastNotificationText = text
-        }
+        val notificationsEnabled = getSystemService(NotificationManager::class.java)?.areNotificationsEnabled() == true
+        notificationTracker.markInitial(text, notificationsEnabled)
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             startForeground(
@@ -333,15 +332,26 @@ class UsbIpServerService : Service() {
     private fun refreshNotificationIfNeeded(activePort: Int, activeClients: Int) {
         if (stopping || activePort <= 0) return
         val text = notificationText(activePort, activeClients)
-        synchronized(lockSync) {
-            if (text == lastNotificationText) return
-            lastNotificationText = text
-        }
-        val manager = getSystemService(NotificationManager::class.java) ?: return
-        if (!manager.areNotificationsEnabled()) return
-        val notification = buildNotification(text)
-        runCatching { manager.notify(NOTIFICATION_ID, notification) }
-            .onFailure { e -> Log.w(TAG, "Failed to refresh notification: ${e.message}") }
+        notificationTracker.refreshIfNeeded(
+            text = text,
+            areNotificationsEnabled = {
+                getSystemService(NotificationManager::class.java)?.areNotificationsEnabled() == true
+            },
+            post = { updatedText ->
+                val manager = getSystemService(NotificationManager::class.java)
+                if (manager == null) {
+                    false
+                } else {
+                    runCatching {
+                        manager.notify(NOTIFICATION_ID, buildNotification(updatedText))
+                        true
+                    }.onFailure { e ->
+                        Log.w(TAG, "Failed to refresh notification: ${e.message}")
+                    }.getOrDefault(false)
+                }
+            },
+            shouldCommit = { !stopping }
+        )
     }
 
     private fun acquireLocks() {
@@ -380,7 +390,7 @@ class UsbIpServerService : Service() {
         try {
             synchronized(lockSync) {
                 backgroundPolicy = null
-                lastNotificationText = null
+                notificationTracker.reset()
                 wakeLock?.let { if (it.isHeld) it.release() }
                 wakeLock = null
                 wifiLock?.let { if (it.isHeld) it.release() }
