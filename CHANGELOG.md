@@ -3,6 +3,10 @@
 ## [Unreleased]
 
 ### Added
+- **Use remote USB devices on Android**: connecting to a remote device now makes it work on the phone, tablet or TV, without root.
+  - **Gamepads, mice and keyboards** work live inside the app. To use them in every app and game, run the `adb` command shown in the app once after each restart, or use root.
+  - **USB serial adapters** (`CDC-ACM`, `CH340`, `CP210x`, `FTDI`) and **RAW printers** are offered to other apps on the same device as a local port on `127.0.0.1`.
+  - Devices that Android cannot use this way, such as disks, webcams or audio, are released at once and the app explains why.
 - **Native TCP keepalive on Android 10+**: client connections in both classic LAN and mTLS modes now apply kernel TCP keepalive probes (`60s` idle, `10s` interval, `4` retries) so dead Wi-Fi peers release USB devices quickly instead of waiting ~2 hours. Android 8–9 keeps the safe system fallback.
 - **Initial `bcdDevice` before import**: `OP_REP_DEVLIST` now reports the device revision from `UsbDevice.version` before the first attach (falling back to `0x0100` when unavailable or malformed).
 - **Opt-in background sharing and notification controls**: added a **Keep running in background** toggle (off by default, available in all server modes) with bounded wake-lock renewals past 12 hours, a quick **Stop** button and active client count in the server notification, and one-tap **Battery settings** / **Notifications** shortcuts (automatically hidden on devices without those screens, such as some Android TV builds).
